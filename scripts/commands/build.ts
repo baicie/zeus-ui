@@ -1,8 +1,11 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
 
 import { execa } from 'execa'
 import pc from 'picocolors'
+
+import { resolveExactBuildTargets } from '../release/demo-candidates'
 
 const ROOT = process.cwd()
 
@@ -289,20 +292,20 @@ async function runPackageBuild(pkg: PkgInfo): Promise<void> {
   })
 }
 
-async function buildFull(pkg: PkgInfo): Promise<void> {
+async function buildFull(pkg: PkgInfo, force: boolean): Promise<void> {
   if (isComponentPackage(pkg)) {
     await runPackageBuild(pkg)
     return
   }
 
-  if (hasAllExportTargets(pkg)) {
+  if (!force && hasAllExportTargets(pkg)) {
     return
   }
 
   await runPackageBuild(pkg)
 }
 
-async function buildDeclarations(pkg: PkgInfo): Promise<void> {
+async function buildDeclarations(pkg: PkgInfo, force: boolean): Promise<void> {
   if (isComponentPackage(pkg)) {
     // advanced component output: 'dist', 'wc', 'index.js'
     await execa(
@@ -328,7 +331,7 @@ async function buildDeclarations(pkg: PkgInfo): Promise<void> {
     return
   }
 
-  await buildFull(pkg)
+  await buildFull(pkg, force)
 }
 
 function logSection(title: string): void {
@@ -359,22 +362,75 @@ function parseBuildMode(args: string[]): BuildMode {
 }
 
 function parseTargetName(args: string[]): string | undefined {
-  const cleanArgs = args.filter((arg, index) => {
-    return arg !== '-t' && args[index - 1] !== '-t'
-  })
+  const cleanArgs: string[] = []
+
+  for (let index = 0; index < args.length; index += 1) {
+    const arg = args[index]
+
+    if (arg === '-t' || arg === '--exact') {
+      index += 1
+      continue
+    }
+
+    if (arg === '--force') {
+      continue
+    }
+
+    cleanArgs.push(arg)
+  }
 
   return cleanArgs[0]
+}
+
+function parseExactTargetNames(args: string[]): string[] | undefined {
+  const index = args.indexOf('--exact')
+
+  if (index === -1) return undefined
+
+  const value = args[index + 1]
+
+  if (!value || value.startsWith('--')) {
+    throw new Error('--exact needs a comma-separated package list')
+  }
+
+  return value
+    .split(',')
+    .map(item => item.trim())
+    .filter(Boolean)
+}
+
+function expandTargets(roots: PkgInfo[], allPkgs: PkgInfo[]): PkgInfo[] {
+  const names = new Set<string>()
+
+  for (const root of roots) {
+    for (const pkg of collectPackageClosure(root, allPkgs)) {
+      names.add(pkg.fullName)
+    }
+  }
+
+  return sortPackagesByWorkspaceDependencies(
+    allPkgs.filter(pkg => names.has(pkg.fullName)),
+  )
 }
 
 async function main(): Promise<void> {
   const args = process.argv.slice(2)
   const buildMode = parseBuildMode(args)
   const targetName = parseTargetName(args)
+  const exactTargetNames = parseExactTargetNames(args)
+  const force = args.includes('--force')
   const allPkgs = discoverPackages()
+
+  if (exactTargetNames && targetName) {
+    throw new Error('--exact cannot be combined with a positional target')
+  }
 
   let targets: PkgInfo[]
 
-  if (targetName) {
+  if (exactTargetNames) {
+    const exactTargets = resolveExactBuildTargets(allPkgs, exactTargetNames)
+    targets = expandTargets(exactTargets, allPkgs)
+  } else if (targetName) {
     const pkg = resolveTarget(targetName, allPkgs)
 
     if (!pkg) {
@@ -401,9 +457,9 @@ async function main(): Promise<void> {
 
     try {
       if (buildMode === 'dts') {
-        await buildDeclarations(pkg)
+        await buildDeclarations(pkg, force)
       } else {
-        await buildFull(pkg)
+        await buildFull(pkg, force)
       }
 
       process.stdout.write(`${pc.green('✓')}\n`)
@@ -419,7 +475,13 @@ async function main(): Promise<void> {
   logSection('完成')
 }
 
-main().catch((err: unknown) => {
-  console.error(pc.red(`✘ ${err instanceof Error ? err.message : String(err)}`))
-  process.exit(1)
-})
+const entryPath = process.argv[1]
+
+if (entryPath && import.meta.url === pathToFileURL(entryPath).href) {
+  main().catch((err: unknown) => {
+    console.error(
+      pc.red(`✘ ${err instanceof Error ? err.message : String(err)}`),
+    )
+    process.exit(1)
+  })
+}
