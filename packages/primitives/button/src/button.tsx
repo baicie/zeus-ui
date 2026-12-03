@@ -150,7 +150,7 @@ export const Button = defineElement<ButtonProps, ButtonElement, ButtonEmits>(
       }>(),
     },
     meta: {
-      description: 'Headless button primitive.',
+      description: 'Accessible headless button primitive.',
     },
   },
   setup,
