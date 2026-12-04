@@ -326,6 +326,18 @@ importers:
       '@zeus-web/ai-wc':
         specifier: workspace:*
         version: link:../../packages/ai-wc
+      '@zeus-web/button':
+        specifier: workspace:*
+        version: link:../../packages/primitives/button
+      '@zeus-web/card':
+        specifier: workspace:*
+        version: link:../../packages/primitives/card
+      '@zeus-web/genui':
+        specifier: workspace:*
+        version: link:../../packages/genui
+      '@zeus-web/input':
+        specifier: workspace:*
+        version: link:../../packages/primitives/input
       react:
         specifier: ^19.2.7
         version: 19.2.7
@@ -1343,6 +1355,33 @@ importers:
       picocolors:
         specifier: ^1.1.1
         version: 1.1.1
+
+  packages/genui:
+    dependencies:
+      '@zeus-web/ai-primitives':
+        specifier: workspace:*
+        version: link:../ai-primitives
+      '@zeus-web/ai-wc':
+        specifier: workspace:*
+        version: link:../ai-wc
+      '@zeus-web/button':
+        specifier: workspace:*
+        version: link:../primitives/button
+      '@zeus-web/card':
+        specifier: workspace:*
+        version: link:../primitives/card
+      '@zeus-web/data-grid':
+        specifier: workspace:*
+        version: link:../advanced/data-grid
+      '@zeus-web/input':
+        specifier: workspace:*
+        version: link:../primitives/input
+      '@zeus-web/select':
+        specifier: workspace:*
+        version: link:../primitives/select
+      '@zeus-web/zeus-compat':
+        specifier: workspace:*
+        version: link:../zeus-compat
 
   packages/headless:
     dependencies:

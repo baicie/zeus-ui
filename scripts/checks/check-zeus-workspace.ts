@@ -185,6 +185,7 @@ export const ZEUS_IMPORT_CHECKED_ROOTS = [
   'packages/ai-react',
   'packages/ai-vue',
   'packages/ai-wc',
+  'packages/genui',
 ] as const
 
 const DATA_GRID_COMPILER_CONTRACT =

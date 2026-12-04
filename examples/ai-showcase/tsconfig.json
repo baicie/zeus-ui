@@ -12,6 +12,34 @@
         "../../packages/ai-primitives/src/extensions/index.ts"
       ],
       "@zeus-web/ai-wc/define": ["../../packages/ai-wc/src/define.ts"],
+      "@zeus-web/genui/wc": ["../../packages/genui/src/wc.ts"],
+      "@zeus-web/genui": ["../../packages/genui/src/index.ts"],
+      "@zeus-web/button/wc": [
+        "../../packages/primitives/button/dist/wc/index.d.ts"
+      ],
+      "@zeus-web/card/wc": [
+        "../../packages/primitives/card/dist/wc/index.d.ts"
+      ],
+      "@zeus-web/input/wc": [
+        "../../packages/primitives/input/dist/wc/index.d.ts"
+      ],
+      "@zeus-web/select/wc": [
+        "../../packages/primitives/select/dist/wc/index.d.ts"
+      ],
+      "@zeus-web/data-grid/wc": [
+        "../../packages/advanced/data-grid/dist/wc/index.d.ts"
+      ],
+      "@zeus-web/button": [
+        "../../packages/primitives/button/dist/wc/index.d.ts"
+      ],
+      "@zeus-web/card": ["../../packages/primitives/card/dist/wc/index.d.ts"],
+      "@zeus-web/input": ["../../packages/primitives/input/dist/wc/index.d.ts"],
+      "@zeus-web/select": [
+        "../../packages/primitives/select/dist/wc/index.d.ts"
+      ],
+      "@zeus-web/data-grid": [
+        "../../packages/advanced/data-grid/dist/wc/index.d.ts"
+      ],
       "@zeus-web/*": ["../../packages/*/src/index.ts"]
     },
     "types": ["vite/client"],

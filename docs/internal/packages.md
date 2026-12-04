@@ -886,6 +886,42 @@ interface DataGridColumnVirtualizer {
 `ai-core` ← `ai-adapters` / `ai-primitives` ← `ai-react` / `ai-vue` / `ai-wc`；React、Vue 只是各自适配器的可选
 peer，`ai-wc` 不依赖任何框架（由 `pnpm ai:pack-check` 校验）。
 
+### `@zeus-web/genui`
+
+状态：MVP 实验包，不承诺向后兼容。实现 A2UI 1.0 的 Zeus 子集，提供受信目录、
+JSON Pointer 数据绑定、Surface 生命周期和按需注册的 `zw-genui-surface`。
+
+入口：
+
+- `@zeus-web/genui`
+- `@zeus-web/genui/wc`
+
+根入口值：`createGenUiController`、`BASIC_CATALOG_ID`、`ZEUS_CATALOG_ID`、`tokens`、`pointer`。
+
+根入口类型：`AgentActionEnvelope`、`CreateSurfacePayload`、`Diagnostic`、`GenUiController`、
+`GenUiControllerOptions`、`GenUiSurfaceBinding`、`GenUiSurfaceElement`、`JsonObject`、
+`JsonPrimitive`、`JsonValue`、`Result`、`SurfaceId`。
+
+`./wc` 值：`defineGenUiElements`、`mountSurface`。
+
+```ts
+function createGenUiController(
+  options?: GenUiControllerOptions,
+): GenUiController
+function defineGenUiElements(registry?: CustomElementRegistry): void
+function mountSurface(
+  element: GenUiSurfaceElement,
+  controller: GenUiController,
+  surfaceId: SurfaceId,
+): Result<() => void>
+```
+
+`GenUiController` 提供 `createSurface`、`mount`、`applyMessage`、`updateData`、
+`dispatchAction` 与幂等 `dispose`。宿主通过单一对象 property
+`binding = { controller, surfaceId }` 挂载 `zw-genui-surface`；元素在 disconnect 或换绑时
+释放当次挂载，宿主持有并销毁 controller。Data Model 更新只写受影响路径，
+输入控件保持 DOM、焦点、选区和输入法组合态。
+
 ### `@zeus-web/ai-core`
 
 零依赖、无 DOM 的领域、协议、Store 与控制器。

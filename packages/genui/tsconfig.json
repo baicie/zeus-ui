@@ -1,0 +1,23 @@
+{
+  "extends": "../../scripts/config/tsconfig.base.json",
+  "compilerOptions": {
+    "composite": false,
+    "rootDir": "../..",
+    "types": ["node"],
+    "outDir": "dist",
+    "jsx": "preserve",
+    "jsxImportSource": "@zeus-js/zeus",
+    "isolatedDeclarations": false,
+    "paths": {
+      "@zeus-web/ai-primitives": ["../ai-primitives/src/index.ts"],
+      "@zeus-web/ai-wc": ["../ai-wc/src/index.ts"],
+      "@zeus-web/button": ["../primitives/button/dist/wc/index.d.ts"],
+      "@zeus-web/card": ["../primitives/card/dist/wc/index.d.ts"],
+      "@zeus-web/data-grid": ["../advanced/data-grid/dist/wc/index.d.ts"],
+      "@zeus-web/input": ["../primitives/input/dist/wc/index.d.ts"],
+      "@zeus-web/select": ["../primitives/select/dist/wc/index.d.ts"],
+      "@zeus-web/zeus-compat": ["../zeus-compat/src/index.ts"]
+    }
+  },
+  "include": ["src", "../../scripts/config/jsx.d.ts"]
+}
