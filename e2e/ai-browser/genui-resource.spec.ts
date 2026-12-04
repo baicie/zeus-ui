@@ -8,9 +8,18 @@ function host(page: Page) {
   return page.getByTestId('genui-host')
 }
 
+async function openGenUi(page: Page): Promise<void> {
+  await page.waitForFunction(
+    () =>
+      typeof (window as unknown as { __genuiDemo?: unknown }).__genuiDemo ===
+      'object',
+  )
+}
+
 describe.each(BROWSERS)('genui resource card · %s', engine => {
   it('keeps the note node, focus and selection while a data patch lands', async () => {
     const page = await openStory(engine, 'genui')
+    await openGenUi(page)
     const field = page.getByRole('textbox', { name: '本地备注' })
     await field.fill('值班中')
     await field.evaluate(element => {
@@ -59,6 +68,7 @@ describe.each(BROWSERS)('genui resource card · %s', engine => {
 
   it('reports exactly one action from one refresh click', async () => {
     const page = await openStory(engine, 'genui')
+    await openGenUi(page)
     await page.getByRole('button', { name: '刷新' }).click()
     await expectPage(page.getByTestId('genui-action-count')).toContainText('1')
     await page.getByRole('button', { name: '刷新' }).click()
@@ -69,6 +79,7 @@ describe.each(BROWSERS)('genui resource card · %s', engine => {
 
   it('updates the catalog card and preserves orders', async () => {
     const page = await openStory(engine, 'genui')
+    await openGenUi(page)
     await page.getByTestId('genui-catalog-message').click()
     const catalogHost = page.getByTestId('genui-catalog-host')
     await expectPage(catalogHost).toContainText('64')
@@ -191,6 +202,7 @@ describe.each(BROWSERS)('genui resource card · %s', engine => {
 
   it('degrades only the unknown component and recovers on replacement', async () => {
     const page = await openStory(engine, 'genui')
+    await openGenUi(page)
     const result = await page.evaluate(() => {
       const demo = (
         window as unknown as {
@@ -264,6 +276,7 @@ describe.each(BROWSERS)('genui resource card · %s', engine => {
 
   it('does not duplicate listeners for repeated identical messages', async () => {
     const page = await openStory(engine, 'genui')
+    await openGenUi(page)
     const repeated = {
       version: '1.0',
       updateComponents: {
