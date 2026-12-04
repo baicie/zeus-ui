@@ -241,4 +241,39 @@ describe('server resource card', () => {
     )
     expect(blocked.ok).toBe(false)
   })
+
+  it('releases created instances and listeners when mount reconciliation fails', () => {
+    const onAction = vi.fn()
+    const controller = createGenUiController({ onAction })
+    expect(controller.createSurface(BOUNDARY.createSurface).ok).toBe(true)
+    const container = document.createElement('div')
+    document.body.append(container)
+
+    const originalAppend = Element.prototype.append
+    let captured: HTMLElement | null = null
+    Element.prototype.append = function (...nodes: (Node | string)[]) {
+      for (const node of nodes) {
+        if (node instanceof Element && node.tagName === 'ZW-BUTTON') {
+          captured = node as HTMLElement
+          throw new Error('factory failed after registering its listener')
+        }
+      }
+      return originalAppend.apply(this, nodes as never[])
+    }
+    try {
+      const mounted = controller.mount('resource-example', container)
+      expect(mounted.ok).toBe(false)
+      if (mounted.ok) throw new Error('expected mount to fail')
+      expect(mounted.error.code).toBe('GENUI_RENDER_FAILED')
+    } finally {
+      Element.prototype.append = originalAppend
+    }
+
+    expect(container.querySelector('[data-zw-genui-surface]')).toBeNull()
+    expect(captured).not.toBeNull()
+    captured!.dispatchEvent(new CustomEvent('press'))
+    expect(onAction).not.toHaveBeenCalled()
+    controller.dispose()
+    controller.dispose()
+  })
 })

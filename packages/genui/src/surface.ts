@@ -224,8 +224,11 @@ export function mountSurface(
   try {
     reconcile(surface, host, options)
   } catch (error) {
-    host.remove()
-    surface.mount = null
+    // `reconcile` may have created a root and some children before a factory
+    // threw. Removing only the host would leave those instances, their roots and
+    // their path subscriptions alive against a detached tree. Release them through
+    // the same owner path used by a normal unmount, then drop this mount record.
+    unmountSurface(surface)
     return fail(
       'GENUI_RENDER_FAILED',
       error instanceof Error ? error.message : String(error),
