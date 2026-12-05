@@ -8,14 +8,14 @@
 
 | 仓库           | 调查版本                                                 | 本期变更                                                                                       |
 | -------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| Zeus Core      | `main@4645cd00`                                          | 修复现有依赖审计。Signal、DOM、Compiler、SSR 和 WC 公共 API 沿用当前版本                       |
+| Zeus Core      | `main@99cfdd4f`                                          | 响应式同步和依赖审计修复已合入，沿用现有 Signal、DOM、Compiler、SSR 和 WC 公共 API             |
 | zeus-ui        | `main@dd9d164`                                           | 实现 `@zeus-web/genui`、受支持的组件目录、独立 WC 和 ai-showcase 可运行页面                    |
 | zeus-ecosystem | `main@740069b`                                           | 保留应用、Playground 和现有 main → Demo 通道。共享 Playground 接入 Studio 时再声明 UI 消费关系 |
 | Terminal       | 远端 `main@f0bdfb04`；本地 `08b4c8e8` 工作树另有在途修改 | 在 React 的 AI 结果区增加一个 WC 和本地数据适配器，复用实际集成基线的 Inspector                |
 
 表中 SHA 是调查快照。Terminal 首个集成以已提交的 `f0bdfb04` 为准，入口和取消语义见第 6 节。AI Ops、性能优化与 Studio 的启动条件见第 8 节。
 
-**GenUI 与响应式内核可分别交付。** GenUI 的路径绑定只用 UI 兼容包公开的 Signal、effect、batch、root 和 cleanup。Zeus Core 已在本地提交 `3654b709` 对齐 Vue 3.5.47 的三项内部 watch 行为，详细对照在 Core 仓库 `docs/adr/reactivity-upstream-sync-2026-12.md`。在 UI 当前锁定的 Core 上即可实现并验证本设计，无需引入 Vue watcher、调整 peer 或等待新版本发布。[响应式语义](https://github.com/baicie/zeus/blob/4645cd00/docs/adr/ADR-001-reactivity-engine.md)
+**GenUI 与响应式内核可分别交付。** GenUI 的路径绑定只用 UI 兼容包公开的 Signal、effect、batch、root 和 cleanup。Zeus Core 已在 `main@99cfdd4f` 对齐 Vue 3.5.47 的三项内部 watch 行为，详细对照在 Core 仓库 `docs/adr/reactivity-upstream-sync-2026-12.md`。在 UI 当前锁定的 Core 上即可实现并验证本设计，无需引入 Vue watcher、调整 peer 或等待新版本发布。[响应式语义](https://github.com/baicie/zeus/blob/4645cd00/docs/adr/ADR-001-reactivity-engine.md)
 
 ## 2. 从哪些代码开始
 
@@ -28,11 +28,13 @@
 | 跨框架与清理      | `defineElement` 集成 WC 生命周期。UI 的 `defineAiElement` 处理注册、升级前 property、连接和退订；普通 property 换引用会 reconnect。React 已有 property/event wrapper。`@zeus-web/ai-adapters` 提供 SSE/WebSocket。[WC](../../packages/ai-wc/src/element.ts) · [React 桥接](https://github.com/baicie/zeus/blob/4645cd00/packages/web-c/output-react-wrapper/src/runtime/createComponent.ts) · [传输](../../packages/ai-adapters/src/index.ts) | Terminal 使用一个 WC、一个稳定 property 和一个 action 接收方。现有 IPC 承担 SSH 探测。React 卸载时退订和取消在途任务                                                                                                                                                             |
 | 编译              | Rust `transform_module` 共用于 Native/WASM。JSX 降级、IR 分析及 DOM/SSR 发射已有实现。[Compiler pipeline](https://github.com/baicie/zeus/blob/4645cd00/crates/zeus_compiler/src/pipeline.rs)                                                                                                                                                                                                                                                  | 目录工厂随包预编译。WebView 只解释声明式消息                                                                                                                                                                                                                                     |
 
-**Core 现有 CI 修复单。** `4645cd00` 的 `lint-and-check` 失败于 `pnpm audit:prod`；Canary 的 `release-preflight` 同样失败。`eslint-plugin → eslint → cross-spawn@7.0.6` 命中 critical 公告；Rust、浏览器 Runtime/WC、packed consumers 和测试 job 已通过。独立临时副本已验证仅刷新 lockfile 中该依赖至 `7.1.2`，冻结安装和原有 audit 通过，两项 moderate 仍低于现行门槛。ds41-f 单独提交此改动，核对 `pnpm why --prod -r cross-spawn`，执行 `pnpm install --frozen-lockfile`、`pnpm audit:prod`、`pnpm check` 和 `pnpm check:structure`，再看新提交的 CI。该修复与 UI 开发可并行。[Core 失败步骤](https://github.com/baicie/zeus/actions/runs/47180546391/job/144518522522) · [Canary 失败步骤](https://github.com/baicie/zeus/actions/runs/47180546788/job/144518270026) · [依赖公告](https://github.com/advisories/GHSA-ghv9-86vm-4v8m)
+**Core 工单已关闭。** PR #430 已将三项 watch 修复、回归用例及 `cross-spawn@7.1.0` override 和锁文件合入 `99cfdd4f`。该提交的 main CI 与 Canary dry-run 均已通过。ds41-f 直接从 UI 的浏览器切片开工。[合并记录](https://github.com/baicie/zeus/pull/430) · [main CI](https://github.com/baicie/zeus/actions/runs/47283652404) · [Canary](https://github.com/baicie/zeus/actions/runs/47283652437)
 
 ## 3. A2UI 1.0 的首版支持范围
 
 固定官方规范快照 `07cedd297cea06a0c0a6ce29469e222b893884c9`。使用其 JSON Schema 2020-12、Basic Catalog 和上游示例做实现依据。实现时固定 schema 输入和许可证，用现有构建工具生成或编译离线验证器。`catalogId` 只用于本地查表。验证分两步，先检查 envelope，再按每个组件实际的 `@catalogId` 或 Surface 默认目录验证组件；在本地绑定相对的 `common_types.json` 与所选 `catalog.json`。[协议](https://github.com/a2ui-project/a2ui/blob/07cedd297cea06a0c0a6ce29469e222b893884c9/specification/v1_0/docs/a2ui_protocol.md) · [输入 schema](https://github.com/a2ui-project/a2ui/blob/07cedd297cea06a0c0a6ce29469e222b893884c9/specification/v1_0/json/agent_to_renderer.json) · [输出 schema](https://github.com/a2ui-project/a2ui/blob/07cedd297cea06a0c0a6ce29469e222b893884c9/specification/v1_0/json/renderer_to_agent.json) · [Basic Catalog](https://github.com/a2ui-project/a2ui/blob/07cedd297cea06a0c0a6ce29469e222b893884c9/catalogs/basic/v1/catalog.json)
+
+**实现状态（2026-12-05）。** UI 包已提交固定快照 `agent_to_renderer.json`、`common_types.json`、Basic `catalog.json` 与 Apache-2.0 许可证，并用 Ajv 2020 standalone 在构建期生成四个 envelope validator；浏览器运行时不编译 schema、不调用 `new Function`。未知组件在官方 Schema 校验前按同一数组下标替换为最小合法定义，通过 envelope 后由本地目录降级为只读占位；已知组件的字段仍由官方 Schema 与本地支持 profile 双重校验。规模上限集中在 `GENUI_LIMITS`，消息字节、JSON 节点/深度、组件数、图深度、children、options、表格行列、日志条数与图表点数均在协议或字段入口拒绝。
 
 | 入站消息或功能     | 首版处理                                                                                                                                                                                                        |
 | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -146,6 +148,128 @@ interface GenUiController {
 - 未知组件首次出现时渲染该 ID 的本地诊断占位，兄弟节点可继续显示；未知工厂仅由本地占位处理，不加载外部资源。已挂载节点若收到无效替换则保留旧视图，报告错误。Envelope、图结构和协议版本错误整条拒绝。路径合法但数据尚未到达时等待，值类型错误时标明字段，禁止将未知类型传给组件。错误只含定位与原因。模型内容按数据处理，禁止 HTML 直插、字符串执行或动态导入。
 - `zw-genui-surface` 的唯一对象 property 为 `binding = {controller, surfaceId}`。元素在 connect 时挂载，binding 替换或 disconnect 时丢弃该次 mount；数据更新不更换 binding。React effect 绑定稳定对象，清理时解除绑定。宿主负责销毁 controller；React StrictMode 再次 setup 应创建新 controller 或重用仍存活的 owner。Node/SSR 导入只注册类型与函数，浏览器显式调用 `defineGenUiElements()`。
 
+### 4.1 代码草案 · 整条组件消息的提交点
+
+一个容易漏掉的情况是子节点从 A 移到 B。消息可以先列 B、再列 A；若逐项修改已挂载的树，在处理第一项时就会误报双父，或者先拆掉仍在使用的输入框。这段内部函数先覆盖整条消息的定义，再查最终父子关系。它也检查尚未连接到 `root` 的定义，让迟到的子树在挂入前就能报告环。
+
+事务边界的理由和复核条件见 [ADR-GENUI-002](./adr/genui-mvp-decisions.md#atomic-model-local-dom)。
+
+**调用前提。** 协议入口校验版本、唯一操作键和目录。更新指向活跃 Surface；创建操作的内联 components 从空候选表开始，连同初始数据一起通过才登记新 Surface。已知组件按完整字段校验。在已协商目录中首次遇到未知类型时，只接纳通过公共字段校验的只读占位，归一为无子边、无动作；用未知类型替换有效定义则拒绝。复制输入得到只读定义。`children` 是归一化的子 ID 列表，包含 Basic 的 `child` 或 `children`。泛型 `T` 保有类型、属性、动作和目录；`sameDefinition` 对完整规范化值作结构相等比较，包括数组顺序。
+
+```ts
+interface Layout {
+  readonly id: string
+  readonly children: readonly string[]
+}
+
+type GraphResult<T> =
+  | {
+      ok: true
+      definitions: ReadonlyMap<string, T>
+      changed: ReadonlySet<string>
+    }
+  | {
+      ok: false
+      reason:
+        | 'duplicate-id'
+        | 'root-as-child'
+        | 'duplicate-child'
+        | 'two-parents'
+        | 'cycle'
+      id: string
+      related?: string
+      componentIndex?: number
+    }
+
+function stageDefinitions<T extends Layout>(
+  current: ReadonlyMap<string, T>,
+  incoming: readonly T[],
+  sameDefinition: (a: T, b: T) => boolean,
+): GraphResult<T> {
+  const seen = new Set<string>()
+  const changed = new Set<string>()
+  const next = new Map(current)
+
+  for (const [componentIndex, node] of incoming.entries()) {
+    if (seen.has(node.id)) {
+      return { ok: false, reason: 'duplicate-id', id: node.id, componentIndex }
+    }
+    seen.add(node.id)
+    const previous = current.get(node.id)
+    if (previous && sameDefinition(previous, node)) continue
+    next.set(node.id, node)
+    changed.add(node.id)
+  }
+  if (changed.size === 0) return { ok: true, definitions: current, changed }
+
+  function hadEdge(parent: string, child: string): boolean {
+    const old = current.get(parent)
+    return old !== undefined && old.children.includes(child)
+  }
+
+  const parentOf = new Map<string, string>()
+  for (const node of next.values()) {
+    for (const child of node.children) {
+      if (child === 'root')
+        return {
+          ok: false,
+          reason: 'root-as-child',
+          id: node.id,
+          related: child,
+        }
+      const parent = parentOf.get(child)
+      if (parent !== undefined) {
+        const reason = parent === node.id ? 'duplicate-child' : 'two-parents'
+        // 已提交图合法，双父中至少有一条边来自本次输入。
+        const id =
+          reason === 'two-parents' && hadEdge(node.id, child) ? parent : node.id
+        return { ok: false, reason, id, related: child }
+      }
+      parentOf.set(child, node.id) // 未到达的 child 也只能被一个父级引用
+    }
+  }
+
+  const checked = new Set<string>()
+  for (const start of next.keys()) {
+    if (checked.has(start)) continue
+    const path = new Set<string>()
+    let cursor: string | undefined = start
+    while (cursor !== undefined && !checked.has(cursor)) {
+      if (path.has(cursor)) {
+        // cursor 位于环中，每个节点都有父级；旧图无环，环中必有新增边。
+        let child: string = cursor
+        let parent = parentOf.get(child)!
+        while (hadEdge(parent, child)) {
+          child = parent
+          parent = parentOf.get(child)!
+        }
+        return { ok: false, reason: 'cycle', id: parent, related: child }
+      }
+      path.add(cursor)
+      cursor = parentOf.get(cursor)
+    }
+    for (const id of path) checked.add(id)
+  }
+  return { ok: true, definitions: next, changed }
+}
+```
+
+**定位诊断。** Adapter 保留本次输入的 ID → components 下标和引用字段位置。重复 ID 使用返回的 `componentIndex` 指向第二条定义的 `id`。边错误返回本次定义内的父 ID 和子 ID，按原始 `child` 或 `children[i]` 定位；同父重复引用指向第二次出现的位置。例如旧图 B 挂在 A 下，本次只写 `B.children = ["A"]`，则定位到本次 `/updateComponents/components/0/children/0`。
+
+**提交与恢复。** 以同一个受理顺序执行校验和提交。拒绝时返回定位诊断，保留原 Map、监听器和 DOM。成功且 `changed` 非空时，在一次 `batch` 中发布新 Map 并通知受影响的挂载。协调器用旧、新父子关系计算从 `root` 可达的受影响子树；之前等待某子 ID 的槽也要检查。健康实例收到相同定义时保持原样。如果本批 ID 对应上次挂载失败的占位，即使 `changed` 为空，也只对该实例重试挂载。单个工厂抛错时，已提交的模型保持有效，将该实例替换为可恢复的错误占位，其余继续。纯数据更新走绑定索引，不调用这段图校验。该草案在结构更新时扫描定义和边，时间与空间均为 O(V + E)，另计输入值的比较成本。
+
+| 从同一棵树开始的输入                                                  | 应能从调用处观测到                                                   |
+| --------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| root 同时包含 A、B，A 包含 input；一条消息先令 B 包含 input，再清空 A | 接受，input 最终只有 B 一个父级；若只改 B 则拒绝，旧 input 仍在 A    |
+| 同条先更新 Text，再令一对尚未挂上的定义互相引用                       | 整条拒绝，Text 保持原值，下一条有效更新可继续                        |
+| 父先引用 late，再收到 late 的定义；随后重复一份内容相同的新 JSON 对象 | 前向引用可补齐；重放时返回原定义表和空 changed，动作监听器仍只有一份 |
+
+协议提交、绑定、宿主是三个不同的故障位置。实现和验收时从这里进入各自的决策记录与代码草案。
+
+- [GenUI 架构决策记录](./adr/genui-mvp-decisions.md)
+- [路径绑定、输入控件与清理草案](./genui-binding-code-draft.md)
+- [Terminal 动作与请求归属草案](./genui-terminal-code-draft.md)
+
 ## 5. 十二种组件的实现契约
 
 首版采用官方 Basic 的七个组件名和 Zeus 自有目录的五个组件名。自有目录采用项目仓库下的 URI `https://github.com/baicie/zeus-ui/catalogs/genui/v1` 作为不透明标识；在包内提供 `protocolVersion:"1.0"`、`$id`、`catalogId` 和对应 schema。本地打包解析，无远程目录下载。混用时在扩展节点显式指定 `@catalogId`。声明可用的控件、属性及变体；其他变体返回带路径的诊断。
@@ -243,15 +367,15 @@ node scripts/run-gui-e2e.mjs --spec specs/genui-inspector.e2e.mjs
 
 ## 8. 后续批次的设计与启动条件
 
-| 批次         | 输入、处理与输出                                                                                                                                                                                                                                                                                                                                                                  | 开工条件与首个验证                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AI Ops       | 按总纲，Collector 保存原始记录，Analyzer 生成 ReportModel；现有 Jinja2 renderer 继续读取它。新增纯投影 `plan(report, evidenceIndex)`，输出组件定义和数据引用。Findings、Evidence、时序图和调用链用稳定业务 ID；大序列由宿主按引用装入 Data Model。用户点击“补证”发 `request_evidence` 和已知 finding ID；现有 Agent/Skill/Harness 校验、去重并执行，再按 evidence ID 更新对应路径 | 本轮未确定使用该 Python/Jinja2 链路的目标仓和版本。用一份脱敏真实报告先对齐类型、单位、时间范围、证据来源和调用入口。验收同一报告可生成 HTML 与交互视图，新增一次证据只更新相关指标/结论；LLM 不重新生成原始数组                                                                                                                                                                                                                                                |
-| Core 优化    | 取 Terminal 高频 patch、长日志、DOM 重排和反复挂载销毁的真实录制，在相同输入和机器记录更新耗时、主线程任务、变更节点数、活动订阅与释放后堆增长。先找出成本在宿主转换、UI 工厂还是 Core primitive                                                                                                                                                                                  | 出现可复现卡顿、身份丢失或资源增长才开优化。用同一录制做前后对比；现有虚拟列表能解决时先复用。仅在 Core 可定位时改 Core，保留语义和焦点回归                                                                                                                                                                                                                                                                                                                     |
-| GenUI Studio | 在 ecosystem Playground 内复用预览与现有 sandbox。Protocol Editor 输入 envelope，Data Model Editor 产生同一 `updateDataModel`；Catalog 来自包内实际 schema，Live Preview 复用本 renderer。Patch Timeline 顺序记录脱敏输入，Action Inspector 展示已解析意图，Session Replay 从空 controller 重放快照/消息，回放时禁用外部副作用                                                    | Terminal 或 AI Ops 出现需要重现的交互后先支持“导入一次会话 → 定位某个 patch → 看到同一 UI”。Playground 当前未被列入 UI 候选消费者，引入包时补充依赖识别与候选安装。动态 TSX 后续只走既有 sandbox。沿用 main → Demo，不另建部署治理。[候选构建](https://github.com/baicie/zeus-ecosystem/blob/740069b/scripts/release/demo-candidate-build.mjs) · [Playground](https://github.com/baicie/zeus-ecosystem/blob/740069b/apps/playground/src/playground/examples.ts) |
+| 批次         | 输入、处理与输出                                                                                                                                                                                                                                                                                                               | 开工条件与首个验证                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| AI Ops       | 东方巡检已定位至 Bonree `60f4a19f` 下的 `packages/skills/agents/dongfang3/skills/apm-inspection-ai/scripts/`。从 `reporting/view_model.py` 的 `ReportViewModel` 与允许展示的证据索引作纯投影，原有两份 Mustache HTML 继续归档。总纲所述 Jinja2 链路的生产者和样本另待确认。大序列由宿主按引用装入 Data Model。                 | Terminal 首片通过后，取一份脱敏的已封存报告对照问题、单位和来源。封存后只读；补证限于封存前调查，由已授权宿主调用 `inquiry.py` 的现有能力并校验目标、请求、revision 与预算。收到结果后只更新受影响数据。真实浏览器宿主、路由、身份与执行授权在接入时确认。                                                                                                                                                                                                      |
+| Core 优化    | 取 Terminal 高频 patch、长日志、DOM 重排和反复挂载销毁的真实录制，在相同输入和机器记录更新耗时、主线程任务、变更节点数、活动订阅与释放后堆增长。先找出成本在宿主转换、UI 工厂还是 Core primitive                                                                                                                               | 出现可复现卡顿、身份丢失或资源增长才开优化。用同一录制做前后对比；现有虚拟列表能解决时先复用。仅在 Core 可定位时改 Core，保留语义和焦点回归                                                                                                                                                                                                                                                                                                                     |
+| GenUI Studio | 在 ecosystem Playground 内复用预览与现有 sandbox。Protocol Editor 输入 envelope，Data Model Editor 产生同一 `updateDataModel`；Catalog 来自包内实际 schema，Live Preview 复用本 renderer。Patch Timeline 顺序记录脱敏输入，Action Inspector 展示已解析意图，Session Replay 从空 controller 重放快照/消息，回放时禁用外部副作用 | Terminal 或 AI Ops 出现需要重现的交互后先支持“导入一次会话 → 定位某个 patch → 看到同一 UI”。Playground 当前未被列入 UI 候选消费者，引入包时补充依赖识别与候选安装。动态 TSX 后续只走既有 sandbox。沿用 main → Demo，不另建部署治理。[候选构建](https://github.com/baicie/zeus-ecosystem/blob/740069b/scripts/release/demo-candidate-build.mjs) · [Playground](https://github.com/baicie/zeus-ecosystem/blob/740069b/apps/playground/src/playground/examples.ts) |
 
 AI Ops 的第一份对接样本应追到同一条证据：指标或 Finding 引用 evidenceId，宿主用它读取 Collector 条目和时间窗口，用户点击后能看见来源；重复补证按 requestId 去重。调用链的 spanId 和 parentId 保持原关系，大段原始日志按游标读取。Studio 的最小回放样本则共用第 3 节消息：依次显示初始读数、指标变化和一次出站意图，回退到上一条时从最近快照重放到指定位置。
 
-**本次交接的验收边界。** 文档中的源码入口、Core CI 故障与 A2UI 样例均可独立复核。下一轮签收需要可打开的浏览器界面、AI 结果区的真实探测和逐平台结果；UI 设计图、测试替身和协议样例只覆盖各自的验证范围。
+**本次交接的验收边界。** 文档中的源码入口、Core CI 修复与 A2UI 样例均可独立复核。下一轮签收需要可打开的浏览器界面、AI 结果区的真实探测和逐平台结果；UI 设计图、测试替身和协议样例只覆盖各自的验证范围。
 
 实施时同时使用以下两个附录。组件目录附录定义每个 wire 字段、允许的绑定值、DOM 事件和十二类组件的完整样例。实施手册定义文件所有者、逐步数据更新算法、Terminal 状态机、失败判据和真实 GUI 复验顺序。
 
