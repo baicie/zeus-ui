@@ -3,6 +3,7 @@ import type { SurfaceRuntime } from '../runtime'
 import type { JsonValue } from '../types'
 
 import { isRecord } from '../json'
+import { byteLength, GENUI_LIMITS } from '../limits'
 
 interface LogEntry {
   id: string
@@ -86,6 +87,13 @@ function normalizeEntries(
   if (!Array.isArray(value)) {
     return { ok: false, code: 'GENUI_LOGS', message: 'entries 必须是数组' }
   }
+  if (value.length > GENUI_LIMITS.maxLogEntries) {
+    return {
+      ok: false,
+      code: 'GENUI_LOG_LIMIT',
+      message: `entries 超过上限 ${GENUI_LIMITS.maxLogEntries}`,
+    }
+  }
   const seen = new Set<string>()
   const result: LogEntry[] = []
   for (let index = 0; index < value.length; index += 1) {
@@ -119,6 +127,13 @@ function normalizeEntries(
         ok: false,
         code: 'GENUI_LOGS',
         message: `entries/${index}/text 必须是字符串`,
+      }
+    }
+    if (byteLength(text) > GENUI_LIMITS.maxLogTextBytes) {
+      return {
+        ok: false,
+        code: 'GENUI_LOG_TEXT_LIMIT',
+        message: `entries/${index}/text 超过字节上限`,
       }
     }
     if (

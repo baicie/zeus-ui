@@ -60,7 +60,7 @@ export const CATALOG_CREATE = {
           { label: '全部', value: 'all' },
           { label: '告警', value: 'warn' },
         ],
-        value: { '@path': '/draft/filter' },
+        value: { '@path': '/draft/filters' },
       },
       {
         id: 'submit',
@@ -72,7 +72,7 @@ export const CATALOG_CREATE = {
             name: 'apply_filter',
             context: {
               note: { '@path': '/draft/note' },
-              filter: { '@path': '/draft/filter' },
+              filter: { '@path': '/draft/filters' },
             },
           },
         },
@@ -115,7 +115,7 @@ export const CATALOG_CREATE = {
     dataModel: {
       draft: {
         note: '',
-        filter: ['all'],
+        filters: ['all'],
       },
       readings: {
         memoryPercent: 0,

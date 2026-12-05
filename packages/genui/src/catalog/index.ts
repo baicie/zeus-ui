@@ -1,6 +1,7 @@
 import type { JsonObject, JsonValue, Result } from '../types'
 import { fail, succeed } from '../diagnostic'
 import { cloneJson, hasOwn, isJsonValue, isRecord } from '../json'
+import { GENUI_LIMITS } from '../limits'
 import { tokens } from '../pointer'
 
 export const BASIC_CATALOG_ID =
@@ -233,6 +234,12 @@ function validateAction(value: unknown, path: string): Result<true> {
 function validateOptions(value: unknown, path: string): Result<true> {
   if (!Array.isArray(value)) {
     return fail('GENUI_OPTIONS', 'options 必须是数组', {
+      source: 'protocol',
+      path,
+    })
+  }
+  if (value.length > GENUI_LIMITS.maxOptions) {
+    return fail('GENUI_OPTIONS_LIMIT', 'options 数量超过上限', {
       source: 'protocol',
       path,
     })
@@ -503,6 +510,12 @@ function validateKnown(
       }
       seen.add(column.field)
     }
+    if ((fields.columns as unknown[]).length > GENUI_LIMITS.maxTableColumns) {
+      return fail('GENUI_TABLE_COLUMN_LIMIT', 'columns 超过上限', {
+        source: 'protocol',
+        path: `${basePath}/columns`,
+      })
+    }
     const rows = binding(fields.rows, `${basePath}/rows`)
     if (!rows.ok) return rows
   }
@@ -598,6 +611,13 @@ export function normalizeComponent(
     }
     if (component === 'Row' || component === 'Column') {
       const list = input.children as unknown[]
+      if (list.length > GENUI_LIMITS.maxChildren) {
+        return fail('GENUI_CHILDREN_LIMIT', 'children 数量超过上限', {
+          source: 'protocol',
+          componentId: id,
+          path: `${basePath}/children`,
+        })
+      }
       const seen = new Set<string>()
       for (let index = 0; index < list.length; index += 1) {
         const child = list[index]
@@ -836,6 +856,12 @@ export function normalizeComponentList(
       path: basePath,
     })
   }
+  if (input.length > GENUI_LIMITS.maxComponents) {
+    return fail('GENUI_COMPONENT_LIMIT', '组件数量超过上限', {
+      source: 'protocol',
+      path: basePath,
+    })
+  }
   const result: NormalizedComponent[] = []
   for (let index = 0; index < input.length; index += 1) {
     const normalized = normalizeComponent(
@@ -847,4 +873,39 @@ export function normalizeComponentList(
     result.push(normalized.value)
   }
   return succeed(result)
+}
+
+export function componentGraphDepth(
+  definitions: ReadonlyMap<string, NormalizedComponent>,
+  maxDepth = GENUI_LIMITS.maxGraphDepth,
+): number {
+  // The graph has already passed the cycle check, so one traversal per root
+  // is enough; the graph may contain several disconnected subtrees.
+  const depths = new Map<string, number>()
+  let max = 0
+  for (const start of definitions.keys()) {
+    if (depths.has(start)) continue
+    const stack: Array<{ id: string; next: number }> = [{ id: start, next: 0 }]
+    while (stack.length > 0) {
+      const top = stack[stack.length - 1]
+      const node = definitions.get(top.id)
+      if (!node || top.next >= node.children.length) {
+        let depth = 1
+        if (node) {
+          for (const child of node.children) {
+            depth = Math.max(depth, (depths.get(child) || 0) + 1)
+          }
+        }
+        depths.set(top.id, depth)
+        max = Math.max(max, depth)
+        if (max > maxDepth) return max
+        stack.pop()
+        continue
+      }
+      const child = node.children[top.next]
+      top.next += 1
+      if (!depths.has(child)) stack.push({ id: child, next: 0 })
+    }
+  }
+  return max
 }

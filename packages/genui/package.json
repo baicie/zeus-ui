@@ -27,13 +27,14 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "LICENSE"
   ],
   "scripts": {
     "dev": "tsup src/index.ts src/wc.ts --format esm --dts --clean --watch",
     "build": "tsup src/index.ts src/wc.ts --format esm --dts --clean",
     "check": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest --root ../.. --project unit-jsdom packages/genui/__tests__"
+    "test": "pnpm --dir ../.. exec vitest --project unit-jsdom --run packages/genui/__tests__"
   },
   "dependencies": {
     "@zeus-web/ai-primitives": "workspace:*",
@@ -44,5 +45,8 @@
     "@zeus-web/input": "workspace:*",
     "@zeus-web/select": "workspace:*",
     "@zeus-web/zeus-compat": "workspace:*"
+  },
+  "devDependencies": {
+    "ajv": "8.17.1"
   }
 }

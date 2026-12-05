@@ -6,6 +6,8 @@ import type {
 } from './types'
 import { fail, succeed } from './diagnostic'
 import { cloneObject, isJsonValue, isRecord, ownValue } from './json'
+import { GENUI_LIMITS } from './limits'
+import { validateOfficialEnvelope } from './schema/validate'
 
 export interface CreateSurfaceCommand {
   kind: 'createSurface'
@@ -42,6 +44,7 @@ const operations = [
   'updateDataModel',
   'deleteSurface',
 ] as const
+const encoder = new TextEncoder()
 
 function nonEmptyString(value: unknown): value is string {
   return typeof value === 'string' && value.length > 0
@@ -98,6 +101,10 @@ export function parseCreateSurface(
 }
 
 export function parseEnvelope(input: unknown): Result<InboundCommand> {
+  const limit = checkEnvelopeLimits(input)
+  if (!limit.ok) return limit
+  const official = validateOfficialEnvelope(input, '/')
+  if (!official.ok) return official
   if (!isRecord(input)) {
     return fail('GENUI_ENVELOPE', '消息必须是 JSON 对象', {
       source: 'protocol',
@@ -182,4 +189,99 @@ export function parseEnvelope(input: unknown): Result<InboundCommand> {
   }
 
   return succeed({ kind: 'deleteSurface', surfaceId })
+}
+
+function checkEnvelopeLimits(input: unknown): Result<true> {
+  if (!isRecord(input)) {
+    return fail('GENUI_ENVELOPE', '消息必须是 JSON 对象', {
+      source: 'protocol',
+      path: '/',
+    })
+  }
+  const json = scanJson(input, '', 0, { nodes: 0 })
+  if (!json.ok) return json
+  let serialized: string | undefined
+  try {
+    serialized = JSON.stringify(input)
+  } catch {
+    return fail('GENUI_DATA_VALUE', '消息必须是 JSON 值', {
+      source: 'protocol',
+      path: '/',
+    })
+  }
+  if (serialized === undefined) {
+    return fail('GENUI_DATA_VALUE', '消息必须是 JSON 值', {
+      source: 'protocol',
+      path: '/',
+    })
+  }
+  if (encoder.encode(serialized).byteLength > GENUI_LIMITS.maxMessageBytes) {
+    return fail('GENUI_MESSAGE_LIMIT', '消息超过允许的最大字节数', {
+      source: 'protocol',
+      path: '/',
+    })
+  }
+  return succeed(true)
+}
+
+function scanJson(
+  value: unknown,
+  path: string,
+  depth: number,
+  budget: { nodes: number },
+): Result<true> {
+  budget.nodes += 1
+  if (budget.nodes > GENUI_LIMITS.maxJsonNodes) {
+    return fail('GENUI_JSON_NODE_LIMIT', 'JSON 值总数超过上限', {
+      source: 'protocol',
+      path,
+    })
+  }
+  if (depth > GENUI_LIMITS.maxJsonDepth) {
+    return fail('GENUI_NESTING_LIMIT', 'JSON 嵌套超过上限', {
+      source: 'protocol',
+      path,
+    })
+  }
+  if (typeof value === 'string') {
+    if (value.length > GENUI_LIMITS.maxStringLength) {
+      return fail('GENUI_STRING_LIMIT', '字符串超过上限', {
+        source: 'protocol',
+        path,
+      })
+    }
+    return succeed(true)
+  }
+  if (Array.isArray(value)) {
+    if (value.length > GENUI_LIMITS.maxArrayItems) {
+      return fail('GENUI_ARRAY_LIMIT', '数组项数超过上限', {
+        source: 'protocol',
+        path,
+      })
+    }
+    for (let index = 0; index < value.length; index += 1) {
+      const checked = scanJson(
+        value[index],
+        `${path}/${index}`,
+        depth + 1,
+        budget,
+      )
+      if (!checked.ok) return checked
+    }
+    return succeed(true)
+  }
+  if (isRecord(value)) {
+    const keys = Object.keys(value)
+    if (keys.length > GENUI_LIMITS.maxObjectKeys) {
+      return fail('GENUI_OBJECT_LIMIT', '对象字段数超过上限', {
+        source: 'protocol',
+        path,
+      })
+    }
+    for (const key of keys) {
+      const checked = scanJson(value[key], `${path}/${key}`, depth + 1, budget)
+      if (!checked.ok) return checked
+    }
+  }
+  return succeed(true)
 }

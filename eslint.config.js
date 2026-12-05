@@ -207,6 +207,14 @@ export default defineConfig(
       'dts-build/packages',
       'playground',
       '**/*.md',
+      // These are byte-for-byte upstream snapshots; their formatting is part
+      // of the pinned input, not a local style choice.
+      'packages/genui/src/schema/*.json',
+      'packages/genui/src/schema/LICENSE',
+      // Ajv standalone validators are generated single-line code; they are
+      // checked into `src/schema/generated` so no runtime code generation is
+      // needed in a CSP-constrained WebView. They are not hand-edited source.
+      'packages/genui/src/schema/generated/',
       '**/.vitepress/cache/',
       '**/.vitepress/dist/',
       'packages/napi',

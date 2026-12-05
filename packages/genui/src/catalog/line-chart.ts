@@ -3,6 +3,7 @@ import type { SurfaceRuntime } from '../runtime'
 import type { JsonValue } from '../types'
 
 import { isRecord } from '../json'
+import { GENUI_LIMITS } from '../limits'
 
 interface Point {
   t: number
@@ -44,7 +45,27 @@ export function mountLineChart(
   summary.setAttribute('data-zw-genui', 'chart-summary')
   figure.append(caption, svg, summary)
 
-  caption.textContent = stringValue(definition.label)
+  const label = bindingPointer(definition.label)
+  if (label === undefined) {
+    caption.textContent = stringValue(definition.label)
+  } else {
+    instance.stops.push(
+      runtime.paths.watch(label, value => {
+        if (typeof value !== 'string') {
+          runtime.report({
+            code: 'GENUI_CHART_LABEL',
+            message: 'LineChart.label 解析后必须是字符串',
+            surfaceId: runtime.id,
+            componentId: instance.id,
+            path: label,
+            source: 'render',
+          })
+          return
+        }
+        caption.textContent = value
+      }),
+    )
+  }
   const points = definition.points
   if (!isPath(points)) return
   instance.stops.push(
@@ -102,8 +123,12 @@ function paint(
   }
   const start = points[0].t
   const span = points[points.length - 1].t - start || 1
-  const min = Math.min(...valid.map(point => point.y))
-  const max = Math.max(...valid.map(point => point.y))
+  let min = Infinity
+  let max = -Infinity
+  for (const point of valid) {
+    if (point.y < min) min = point.y
+    if (point.y > max) max = point.y
+  }
   const range = max - min || 1
   const segments: string[] = []
   let segment: string[] = []
@@ -134,6 +159,13 @@ function normalizePoints(
   if (value === undefined) return { ok: true, value: [] }
   if (!Array.isArray(value)) {
     return { ok: false, code: 'GENUI_POINTS', message: 'points 必须是数组' }
+  }
+  if (value.length > GENUI_LIMITS.maxChartPoints) {
+    return {
+      ok: false,
+      code: 'GENUI_CHART_LIMIT',
+      message: `points 超过上限 ${GENUI_LIMITS.maxChartPoints}`,
+    }
   }
   const result: Point[] = []
   let last = -Infinity
@@ -183,6 +215,10 @@ function isPath(
     Object.keys(value).length === 1 &&
     typeof value['@path'] === 'string'
   )
+}
+
+function bindingPointer(value: JsonValue | undefined): string | undefined {
+  return isPath(value) ? value['@path'] : undefined
 }
 
 function stringValue(value: JsonValue | undefined): string {

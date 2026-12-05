@@ -14,6 +14,7 @@ import { mountLineChart } from './catalog/line-chart'
 import { mountLogViewer } from './catalog/log-viewer'
 import { paintMarkdown } from './catalog/zeus-markdown'
 import { isRecord } from './json'
+import { GENUI_LIMITS } from './limits'
 
 interface DataGridColumn {
   id: string
@@ -311,9 +312,11 @@ function createTextField(
   element.append(label)
 
   const instance = createBase(definition, parentId, 'text-field', element, null)
+  let bindingGeneration = 0
 
   const bind = (next: NormalizedComponent): void => {
     let composing = false
+    const bindGeneration = ++bindingGeneration
     const valuePointer = bindingPointer(next.raw.value)
     const labelPointer = bindingPointer(next.raw.label)
     const literalLabel =
@@ -414,7 +417,7 @@ function createTextField(
     if (typeof ready === 'function') {
       ready.call(input).then(
         () => {
-          if (instance.disposed) return
+          if (instance.disposed || bindingGeneration !== bindGeneration) return
           const native = input.querySelector('input')
           if (!native) return
           native.addEventListener('compositionstart', start)
@@ -425,6 +428,7 @@ function createTextField(
           })
         },
         () => {
+          if (instance.disposed || bindingGeneration !== bindGeneration) return
           reportOnce(
             runtime,
             instance,
@@ -497,12 +501,11 @@ function createMetric(
   const instance = createBase(definition, parentId, 'metric', element, null)
 
   const bind = (next: NormalizedComponent): void => {
-    const unitText = typeof next.raw.unit === 'string' ? next.raw.unit : ''
     const paint = (value: JsonValue | undefined): void => {
       const formatted = metricText(value)
       output.textContent = formatted.text
       element.setAttribute('data-missing', formatted.missing ? '' : 'false')
-      unit.textContent = formatted.missing ? '' : unitText
+      if (formatted.missing) unit.textContent = ''
     }
 
     instance.stops.push(
@@ -537,7 +540,9 @@ function createMetric(
             'GENUI_METRIC_UNIT',
             'Metric.unit 解析后必须是字符串',
           )
+          return
         }
+        unit.textContent = value ?? ''
       }),
     )
     instance.stops.push(
@@ -769,6 +774,13 @@ function normalizeColumns(value: JsonValue | undefined):
   if (!Array.isArray(value)) {
     return { ok: false, code: 'GENUI_TABLE_COLUMNS', message: 'columns 无效' }
   }
+  if (value.length > GENUI_LIMITS.maxTableColumns) {
+    return {
+      ok: false,
+      code: 'GENUI_TABLE_COLUMN_LIMIT',
+      message: `columns 超过上限 ${GENUI_LIMITS.maxTableColumns}`,
+    }
+  }
   const result: DataGridColumn[] = []
   const seen = new Set<string>()
   for (let index = 0; index < value.length; index += 1) {
@@ -814,6 +826,13 @@ function normalizeRows(
   if (value === undefined) return { ok: true, value: [] }
   if (!Array.isArray(value)) {
     return { ok: false, code: 'GENUI_TABLE_ROWS', message: 'rows 必须是数组' }
+  }
+  if (value.length > GENUI_LIMITS.maxTableRows) {
+    return {
+      ok: false,
+      code: 'GENUI_TABLE_ROW_LIMIT',
+      message: `rows 超过上限 ${GENUI_LIMITS.maxTableRows}`,
+    }
   }
   const seen = new Set<string>()
   const result: Record<string, unknown>[] = []

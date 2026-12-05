@@ -11,8 +11,13 @@ import type {
   SurfaceId,
 } from './types'
 
-import { normalizeComponentList, stageComponents } from './catalog'
+import {
+  componentGraphDepth,
+  normalizeComponentList,
+  stageComponents,
+} from './catalog'
 import { fail, succeed } from './diagnostic'
+import { GENUI_LIMITS } from './limits'
 import { parseCreateSurface, parseEnvelope } from './protocol'
 import {
   createSurface,
@@ -80,6 +85,14 @@ export function createGenUiController(
         })
       }
       definitions = staged.value.definitions
+      const depth = componentGraphDepth(definitions)
+      if (depth > GENUI_LIMITS.maxGraphDepth) {
+        return fail('GENUI_GRAPH_DEPTH_LIMIT', '组件图深度超过上限', {
+          source: 'protocol',
+          surfaceId: id,
+          path: '/createSurface/components',
+        })
+      }
     }
     const surface = createSurface(
       id,
@@ -151,6 +164,14 @@ export function createGenUiController(
             surfaceId: surface.id,
             componentId: staged.error.id,
             path: staged.error.path,
+          })
+        }
+        const depth = componentGraphDepth(staged.value.definitions)
+        if (depth > GENUI_LIMITS.maxGraphDepth) {
+          return fail('GENUI_GRAPH_DEPTH_LIMIT', '组件图深度超过上限', {
+            source: 'protocol',
+            surfaceId: surface.id,
+            path: '/updateComponents/components',
           })
         }
         updateDefinitions(
