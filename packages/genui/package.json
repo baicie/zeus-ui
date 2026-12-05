@@ -28,7 +28,14 @@
   },
   "files": [
     "dist",
-    "LICENSE"
+    "LICENSE",
+    "src/schema/agent_to_renderer.json",
+    "src/schema/common_types.json",
+    "src/schema/basic-catalog.json",
+    "src/schema/catalog.json",
+    "src/schema/LICENSE",
+    "src/schema/NOTICE.md",
+    "src/schema/README.md"
   ],
   "scripts": {
     "dev": "tsup src/index.ts src/wc.ts --format esm --dts --clean --watch",
