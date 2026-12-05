@@ -68,16 +68,16 @@ export const repositoryUrl = 'https://github.com/baicie/zeus-ui.git'
  * so the publish matrix stays exact.
  */
 export const expectedWorkspacePackageCounts: WorkspacePackageCounts = {
-  total: 46,
-  base: 17,
+  total: 47,
+  base: 18,
   primitive: 24,
   advanced: 5,
   private: 0,
 }
 
 export const expectedWorkspacePackageTotals: WorkspacePackageCounts = {
-  total: 46,
-  base: 17,
+  total: 47,
+  base: 18,
   primitive: 24,
   advanced: 5,
   private: 0,

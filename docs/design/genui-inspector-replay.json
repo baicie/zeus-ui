@@ -1,0 +1,173 @@
+{
+  "description": "设计用合成回放。输入沿用 Terminal ProbeResult 的字段；expect 是本地断言，不发送给 A2UI。时间使用毫秒。",
+  "active": {
+    "hostId": "fixture-host-a",
+    "sessionId": "fixture-session-a",
+    "surfaceId": "gui-example-a"
+  },
+  "events": [
+    {
+      "event": "open",
+      "at": 1796342409000,
+      "expect": {
+        "phase": "loading",
+        "requestCount": 1
+      }
+    },
+    {
+      "event": "resolved",
+      "request": 1,
+      "result": {
+        "hostId": "fixture-host-a",
+        "sessionId": "fixture-session-a",
+        "observedAt": 1796342410000,
+        "ttlMs": 60000,
+        "source": ["fixture"],
+        "samplingWindowMs": null,
+        "metrics": {
+          "load1": 0,
+          "load5": 0.1,
+          "load15": 0.2,
+          "uptimeSeconds": 90000,
+          "memoryUsedBytes": 512,
+          "memoryTotalBytes": 1024,
+          "diskUsedBytes": 768,
+          "diskTotalBytes": 1024,
+          "cpuPercent": null,
+          "os": "Linux"
+        },
+        "notes": []
+      },
+      "expect": {
+        "phase": "ready",
+        "memoryPercent": 50,
+        "diskPercent": 75,
+        "cpuPercent": null,
+        "load1": 0,
+        "observedAt": 1796342410000
+      }
+    },
+    {
+      "event": "userAction",
+      "button": "refresh",
+      "at": 1796342420000,
+      "expect": {
+        "phase": "refreshing",
+        "requestCount": 2,
+        "sameNode": "mem",
+        "memoryPercent": 50
+      }
+    },
+    {
+      "event": "userAction",
+      "button": "refresh",
+      "at": 1796342420001,
+      "expect": {
+        "phase": "refreshing",
+        "requestCount": 2
+      }
+    },
+    {
+      "event": "resolved",
+      "request": 2,
+      "result": {
+        "hostId": "fixture-host-a",
+        "sessionId": "fixture-session-a",
+        "observedAt": 1796342430000,
+        "ttlMs": 60000,
+        "source": ["fixture"],
+        "samplingWindowMs": null,
+        "metrics": {
+          "load1": 0,
+          "load5": 0.1,
+          "load15": 0.2,
+          "uptimeSeconds": 90020,
+          "memoryUsedBytes": 640,
+          "memoryTotalBytes": 1024,
+          "diskUsedBytes": 768,
+          "diskTotalBytes": 1024,
+          "cpuPercent": null,
+          "os": "Linux"
+        },
+        "notes": []
+      },
+      "expect": {
+        "phase": "ready",
+        "sameNode": "mem",
+        "memoryPercent": 63,
+        "diskPercent": 75,
+        "cpuPercent": null,
+        "observedAt": 1796342430000
+      }
+    },
+    {
+      "event": "clock",
+      "at": 1796342490000,
+      "expect": {
+        "phase": "ready",
+        "stale": true,
+        "requestCount": 2
+      }
+    },
+    {
+      "event": "userAction",
+      "button": "refresh",
+      "at": 1796342490001,
+      "expect": {
+        "phase": "refreshing",
+        "stale": true,
+        "requestCount": 3
+      }
+    },
+    {
+      "event": "rejected",
+      "request": 3,
+      "error": "denied",
+      "expect": {
+        "phase": "error",
+        "stale": true,
+        "memoryPercent": 63,
+        "observedAt": 1796342430000
+      }
+    },
+    {
+      "event": "userAction",
+      "button": "refresh",
+      "at": 1796342491000,
+      "expect": {
+        "phase": "refreshing",
+        "requestCount": 4
+      }
+    },
+    {
+      "event": "switch",
+      "to": {
+        "hostId": "fixture-host-b",
+        "sessionId": "fixture-session-b"
+      },
+      "expect": {
+        "phase": "idle",
+        "previousSurface": "disposed",
+        "readings": null,
+        "requestCount": 4
+      }
+    },
+    {
+      "event": "lateResolved",
+      "request": 4,
+      "replayResultFrom": 2,
+      "expect": {
+        "phase": "idle",
+        "readings": null,
+        "requestCount": 4
+      }
+    },
+    {
+      "event": "close",
+      "expect": {
+        "phase": "closed",
+        "mountedSurfaces": 0
+      }
+    }
+  ]
+}

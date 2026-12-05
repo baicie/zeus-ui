@@ -11,6 +11,54 @@ export default defineConfig({
   resolve: {
     alias: [
       {
+        find: '@zeus-web/genui/wc',
+        replacement: `${packages}/genui/src/wc.ts`,
+      },
+      {
+        find: '@zeus-web/genui',
+        replacement: `${packages}/genui/src/index.ts`,
+      },
+      {
+        find: /^@zeus-web\/button$/,
+        replacement: `${packages}/primitives/button/dist/wc/index.js`,
+      },
+      {
+        find: /^@zeus-web\/button\/wc$/,
+        replacement: `${packages}/primitives/button/dist/wc/index.js`,
+      },
+      {
+        find: /^@zeus-web\/input$/,
+        replacement: `${packages}/primitives/input/dist/wc/index.js`,
+      },
+      {
+        find: /^@zeus-web\/input\/wc$/,
+        replacement: `${packages}/primitives/input/dist/wc/index.js`,
+      },
+      {
+        find: /^@zeus-web\/select$/,
+        replacement: `${packages}/primitives/select/dist/wc/index.js`,
+      },
+      {
+        find: /^@zeus-web\/select\/wc$/,
+        replacement: `${packages}/primitives/select/dist/wc/index.js`,
+      },
+      {
+        find: /^@zeus-web\/data-grid$/,
+        replacement: `${packages}/advanced/data-grid/dist/wc/index.js`,
+      },
+      {
+        find: /^@zeus-web\/data-grid\/wc$/,
+        replacement: `${packages}/advanced/data-grid/dist/wc/index.js`,
+      },
+      {
+        find: /^@zeus-web\/card$/,
+        replacement: `${packages}/primitives/card/dist/wc/index.js`,
+      },
+      {
+        find: /^@zeus-web\/card\/wc$/,
+        replacement: `${packages}/primitives/card/dist/wc/index.js`,
+      },
+      {
         find: '@zeus-web/ai-primitives/extensions',
         replacement: `${packages}/ai-primitives/src/extensions/index.ts`,
       },
@@ -25,6 +73,7 @@ export default defineConfig({
         'ai-vue',
         'ai-wc',
         'ai-adapters',
+        'zeus-compat',
       ].map(name => ({
         find: `@zeus-web/${name}`,
         replacement: `${packages}/${name}/src/index.ts`,

@@ -15,6 +15,12 @@
     "@zeus-web/ai-react": "workspace:*",
     "@zeus-web/ai-vue": "workspace:*",
     "@zeus-web/ai-wc": "workspace:*",
+    "@zeus-web/button": "workspace:*",
+    "@zeus-web/card": "workspace:*",
+    "@zeus-web/data-grid": "workspace:*",
+    "@zeus-web/genui": "workspace:*",
+    "@zeus-web/input": "workspace:*",
+    "@zeus-web/select": "workspace:*",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "vue": "^3.5.38"
