@@ -1,5 +1,6 @@
-const fs = require('fs')
-const path = require('path')
+const fs = require('node:fs')
+const path = require('node:path')
+
 const repoRoot = path.resolve(__dirname, '..')
 const Ajv2020 = require(
   path.join(repoRoot, 'packages/genui/node_modules/ajv/dist/2020.js'),
@@ -142,14 +143,24 @@ basicForCatalog.$defs = {
 
 const agentSchema = JSON.parse(JSON.stringify(agent))
 const defs = agentSchema.$defs
-const byComponent = componentName => ({
-  type: 'object',
-  required: ['component'],
-  properties: { component: { const: componentName } },
-})
 
 function zeusRef(name) {
-  return { $ref: ZEUS_CATALOG_ID + '#/components/' + name }
+  return { $ref: `${ZEUS_CATALOG_ID}#/components/${name}` }
+}
+
+function zeusComponent(name) {
+  const properties = { component: { const: name } }
+  properties['@catalogId'] = { const: ZEUS_CATALOG_ID }
+  return {
+    type: 'object',
+    required: ['component', '@catalogId'],
+    properties,
+    allOf: [
+      { $ref: 'common_types.json#/$defs/ComponentCommon' },
+      zeusRef(name),
+    ],
+    unevaluatedProperties: false,
+  }
 }
 
 defs.Component = {
@@ -162,7 +173,7 @@ defs.Component = {
       properties: { component: { const: 'Text' } },
       allOf: [
         { $ref: 'common_types.json#/$defs/ComponentCommon' },
-        { $ref: basic.catalogId + '#/components/Text' },
+        { $ref: `${basic.catalogId}#/components/Text` },
       ],
       unevaluatedProperties: false,
     },
@@ -172,7 +183,7 @@ defs.Component = {
       properties: { component: { const: 'Row' } },
       allOf: [
         { $ref: 'common_types.json#/$defs/ComponentCommon' },
-        { $ref: basic.catalogId + '#/components/Row' },
+        { $ref: `${basic.catalogId}#/components/Row` },
       ],
       unevaluatedProperties: false,
     },
@@ -182,7 +193,7 @@ defs.Component = {
       properties: { component: { const: 'Column' } },
       allOf: [
         { $ref: 'common_types.json#/$defs/ComponentCommon' },
-        { $ref: basic.catalogId + '#/components/Column' },
+        { $ref: `${basic.catalogId}#/components/Column` },
       ],
       unevaluatedProperties: false,
     },
@@ -192,7 +203,7 @@ defs.Component = {
       properties: { component: { const: 'Card' } },
       allOf: [
         { $ref: 'common_types.json#/$defs/ComponentCommon' },
-        { $ref: basic.catalogId + '#/components/Card' },
+        { $ref: `${basic.catalogId}#/components/Card` },
       ],
       unevaluatedProperties: false,
     },
@@ -202,7 +213,7 @@ defs.Component = {
       properties: { component: { const: 'Button' } },
       allOf: [
         { $ref: 'common_types.json#/$defs/ComponentCommon' },
-        { $ref: basic.catalogId + '#/components/Button' },
+        { $ref: `${basic.catalogId}#/components/Button` },
       ],
       unevaluatedProperties: false,
     },
@@ -212,7 +223,7 @@ defs.Component = {
       properties: { component: { const: 'TextField' } },
       allOf: [
         { $ref: 'common_types.json#/$defs/ComponentCommon' },
-        { $ref: basic.catalogId + '#/components/TextField' },
+        { $ref: `${basic.catalogId}#/components/TextField` },
       ],
       unevaluatedProperties: false,
     },
@@ -222,23 +233,13 @@ defs.Component = {
       properties: { component: { const: 'ChoicePicker' } },
       allOf: [
         { $ref: 'common_types.json#/$defs/ComponentCommon' },
-        { $ref: basic.catalogId + '#/components/ChoicePicker' },
+        { $ref: `${basic.catalogId}#/components/ChoicePicker` },
       ],
       unevaluatedProperties: false,
     },
-    ...['Markdown', 'Table', 'Metric', 'LineChart', 'LogViewer'].map(name => ({
-      type: 'object',
-      required: ['component', '@catalogId'],
-      properties: {
-        component: { const: name },
-        '@catalogId': { const: ZEUS_CATALOG_ID },
-      },
-      allOf: [
-        { $ref: 'common_types.json#/$defs/ComponentCommon' },
-        zeusRef(name),
-      ],
-      unevaluatedProperties: false,
-    })),
+    ...['Markdown', 'Table', 'Metric', 'LineChart', 'LogViewer'].map(
+      zeusComponent,
+    ),
   ],
 }
 
@@ -266,7 +267,7 @@ const names = [
 ]
 const out = {}
 for (const name of names) {
-  const validate = ajv.getSchema(agent.$id + '#/$defs/' + name)
+  const validate = ajv.getSchema(`${agent.$id}#/$defs/${name}`)
   const code = standalone(ajv, validate, { esm: true })
   out[name] = code
 }
@@ -279,7 +280,7 @@ for (const [name, code] of Object.entries(out)) {
       'export default $1;',
     )
   fs.writeFileSync(
-    path.join(root, 'generated', name + '.js'),
+    path.join(root, 'generated', `${name}.js`),
     inlineAjvRuntime(esm),
   )
 }

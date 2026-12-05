@@ -27,15 +27,15 @@
     }
   },
   "files": [
-    "dist",
     "LICENSE",
-    "src/schema/agent_to_renderer.json",
-    "src/schema/common_types.json",
-    "src/schema/basic-catalog.json",
-    "src/schema/catalog.json",
+    "dist",
     "src/schema/LICENSE",
     "src/schema/NOTICE.md",
-    "src/schema/README.md"
+    "src/schema/README.md",
+    "src/schema/agent_to_renderer.json",
+    "src/schema/basic-catalog.json",
+    "src/schema/catalog.json",
+    "src/schema/common_types.json"
   ],
   "scripts": {
     "dev": "tsup src/index.ts src/wc.ts --format esm --dts --clean --watch",
