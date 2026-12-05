@@ -156,3 +156,50 @@ main {
 [role='treeitem'][aria-selected='true'] {
   font-weight: 600;
 }
+
+.genui-story {
+  max-width: 760px;
+}
+
+.genui-intro {
+  color: #57606a;
+}
+
+[data-testid='genui-host'] {
+  margin: 12px 0;
+}
+
+.genui-demo-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid #d0d7de;
+}
+
+.genui-demo-actions button {
+  font: inherit;
+  padding: 6px 12px;
+}
+
+[data-zw-genui='metric'] {
+  padding: 8px 12px;
+  background: #f6f8fa;
+  border-radius: 8px;
+}
+
+[data-zw-genui='metric-label'] {
+  color: #57606a;
+}
+
+[data-zw-genui='metric-value'] {
+  font-size: 1.75rem;
+}
+
+[data-zw-genui='text-field'] > label {
+  gap: 4px;
+}
+
+[data-zw-genui-surface][data-surface-id] {
+  display: block;
+}

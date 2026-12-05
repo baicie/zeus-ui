@@ -4,6 +4,7 @@ import { AgentPage } from './pages/AgentPage'
 import { ChatPage } from './pages/ChatPage'
 import { CodingPage } from './pages/CodingPage'
 import { FrameworksPage } from './pages/FrameworksPage'
+import { GenUiPage } from './pages/GenUiPage'
 import './styles.css'
 
 const ROUTES = {
@@ -11,6 +12,7 @@ const ROUTES = {
   agent: { label: 'S2 · Agent', page: AgentPage },
   coding: { label: 'S3 · Coding review', page: CodingPage },
   frameworks: { label: 'React · Vue · WC', page: FrameworksPage },
+  genui: { label: 'GenUI · 服务器资源', page: GenUiPage },
 } as const
 
 type Route = keyof typeof ROUTES

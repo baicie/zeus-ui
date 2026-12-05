@@ -1,0 +1,59 @@
+{
+  "name": "@zeus-web/genui",
+  "type": "module",
+  "version": "0.2.0-rc.8",
+  "description": "A2UI 1.0 subset renderer for Zeus: trusted catalog factories, path bindings and an on-demand Web Component host.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/baicie/zeus-ui.git",
+    "directory": "packages/genui"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "sideEffects": [
+    "./dist/wc.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./wc": {
+      "types": "./dist/wc.d.ts",
+      "import": "./dist/wc.js"
+    }
+  },
+  "files": [
+    "LICENSE",
+    "dist",
+    "src/schema/LICENSE",
+    "src/schema/NOTICE.md",
+    "src/schema/README.md",
+    "src/schema/agent_to_renderer.json",
+    "src/schema/basic-catalog.json",
+    "src/schema/catalog.json",
+    "src/schema/common_types.json"
+  ],
+  "scripts": {
+    "dev": "tsup src/index.ts src/wc.ts --format esm --dts --clean --minify --watch",
+    "build": "tsup src/index.ts src/wc.ts --format esm --dts --clean --minify",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "test": "pnpm --dir ../.. exec vitest --project unit-jsdom --run packages/genui/__tests__"
+  },
+  "dependencies": {
+    "@zeus-web/ai-primitives": "workspace:*",
+    "@zeus-web/ai-wc": "workspace:*",
+    "@zeus-web/button": "workspace:*",
+    "@zeus-web/card": "workspace:*",
+    "@zeus-web/data-grid": "workspace:*",
+    "@zeus-web/input": "workspace:*",
+    "@zeus-web/select": "workspace:*",
+    "@zeus-web/zeus-compat": "workspace:*"
+  },
+  "devDependencies": {
+    "ajv": "8.17.1"
+  }
+}
