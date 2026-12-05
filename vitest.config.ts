@@ -290,6 +290,9 @@ export default defineConfig({
             'packages/primitives/select/__tests__/**',
             // input WC runtime tests require jsdom, run in unit-jsdom instead.
             'packages/primitives/input/__tests__/input-runtime.spec.ts',
+            // GenUI mounts real custom elements and path bindings, so its tests
+            // belong to the jsdom project.
+            'packages/genui/__tests__/**',
             // dialog focus/outside-click tests require a DOM environment.
             'packages/primitives/dialog/__tests__/dialog-runtime.spec.ts',
             'packages/primitives/dialog/__tests__/dialog-interaction.spec.ts',

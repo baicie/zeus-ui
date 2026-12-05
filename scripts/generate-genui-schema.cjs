@@ -13,10 +13,56 @@ const standalone = require(
 ).default
 
 const root = path.join(repoRoot, 'packages/genui/src/schema')
-const read = name => JSON.parse(fs.readFileSync(path.join(root, name), 'utf8'))
+function read(name) {
+  return stripDocumentation(
+    JSON.parse(fs.readFileSync(path.join(root, name), 'utf8')),
+  )
+}
 const common = read('common_types.json')
 const basic = read('basic-catalog.json')
 const agent = read('agent_to_renderer.json')
+
+/** The Zeus MVP subset: only these Basic components and no catalog functions. */
+const SUPPORTED_BASIC = [
+  'Text',
+  'Row',
+  'Column',
+  'Card',
+  'Button',
+  'TextField',
+  'ChoicePicker',
+]
+
+const basicSupported = JSON.parse(JSON.stringify(basic))
+basicSupported.components = Object.fromEntries(
+  SUPPORTED_BASIC.map(name => [name, basic.components[name]]),
+)
+basicSupported.functions = {}
+basicSupported.$defs = {
+  ...(basicSupported.$defs || {}),
+  anyComponent: {
+    oneOf: SUPPORTED_BASIC.map(name => ({ $ref: `#/components/${name}` })),
+  },
+  anyFunction: false,
+}
+
+/**
+ * The pinned JSON stays byte-for-byte upstream. The compiled validator needs
+ * the constraints, not the prose: dropping annotations before Ajv sees a schema
+ * removes tens of kilobytes without changing any accept/reject decision.
+ */
+function stripDocumentation(value) {
+  if (Array.isArray(value)) return value.map(stripDocumentation)
+  if (!value || typeof value !== 'object') return value
+  const result = {}
+  for (const [key, child] of Object.entries(value)) {
+    if (key === 'title' || key === 'description' || key === 'instructions') {
+      continue
+    }
+    result[key] = stripDocumentation(child)
+  }
+  return result
+}
 
 const ZEUS_CATALOG_ID = 'https://github.com/baicie/zeus-ui/catalogs/genui/v1'
 
@@ -125,23 +171,21 @@ const zeus = {
 // That single pointer cannot express two catalogs. Expose Basic under that
 // name for the envelope's other references, and replace only the Component
 // union below with an explicit Basic-or-Zeus branch list.
-const basicForCatalog = JSON.parse(JSON.stringify(basic))
+const basicForCatalog = JSON.parse(JSON.stringify(basicSupported))
 basicForCatalog.$id = 'https://a2ui.org/specification/v1_0/catalog.json'
 basicForCatalog.$defs = {
   ...(basicForCatalog.$defs || {}),
   ...zeus.$defs,
   anyComponent: {
     oneOf: [
-      ...((basicForCatalog.$defs &&
-        basicForCatalog.$defs.anyComponent &&
-        basicForCatalog.$defs.anyComponent.oneOf) ||
-        []),
+      ...SUPPORTED_BASIC.map(name => ({ $ref: `#/components/${name}` })),
       ...zeus.$defs.anyComponent.oneOf,
     ],
   },
+  anyFunction: false,
 }
 
-const agentSchema = JSON.parse(JSON.stringify(agent))
+const agentSchema = stripDocumentation(JSON.parse(JSON.stringify(agent)))
 const defs = agentSchema.$defs
 
 function zeusRef(name) {
@@ -164,8 +208,6 @@ function zeusComponent(name) {
 }
 
 defs.Component = {
-  description:
-    'A UI component for the surface, combining baseline envelope properties with a selected catalog component definition.',
   oneOf: [
     {
       type: 'object',
