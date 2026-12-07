@@ -17,7 +17,10 @@ A release must name both identities:
 - `version` / `uiVersion`: the UI package version and its npm dist-tag.
 - `core_version` / `coreVersion`: the exact **published Core version**
   used to build, test and typecheck the UI workspace.
-- `uiCommit`: the UI release revision, which must be on the UI main branch.
+- `uiCommit`: the UI candidate that Core recorded. It is a declaration, not
+  an equality gate: a squash merge changes the SHA, and a lockfile that can
+  only resolve after Core publishes lands in a later commit. The release is
+  bound by its root tree and `pnpm-lock.yaml` sha256 instead.
 - `coreCommit`: the revision obtained **from Core's immutable tag**, never
   a free-form SHA supplied in place of verifying the tag.
 
@@ -27,11 +30,11 @@ chosen Core version; independently versioned packages (currently
 
 ## Three release channels
 
-| UI channel        | Core tag                        | Cross-repository pairing record | Rule                                                                                        |
-| ----------------- | ------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------- |
-| Beta              | Required at online release time | Not required                    | Exact published Core pins and real immutable Core tag                                       |
-| RC                | Required                        | Required                        | Tag and Core pairing record or a valid bootstrap attestation must identify the UI candidate |
-| Stable (`latest`) | Required                        | Required                        | Verified pair, no unpaired bootstrap acceptance                                             |
+| UI channel        | Core tag                        | Cross-repository pairing record | Rule                                                                                                                      |
+| ----------------- | ------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Beta              | Required at online release time | Not required                    | Exact published Core pins and real immutable Core tag                                                                     |
+| RC                | Required                        | Required                        | Core record versions/pins plus artifact binding (tree + lockfile + registry provenance), or a valid bootstrap attestation |
+| Stable (`latest`) | Required                        | Required                        | Verified pair, no unpaired bootstrap acceptance                                                                           |
 
 The **Beta exemption is only from a separate cross-repository pairing
 record**. It is not an exemption from proving the published Core tag exists.
@@ -52,8 +55,10 @@ unpaired Core bootstrap record (`uiCommit: null`) requires a later
 2. Commit the UI candidate and verify exact `@zeus-js/*` pins, lockfile,
    package exports, peer ranges, tests and the actual consumer build.
 3. For RC/stable, establish and verify the required Core record or protected
-   pairing attestation that names this UI commit. Beta needs the Core tag
-   but no separate pairing record.
+   pairing attestation. The Core record's `uiCommit` may differ from the final
+   squash commit; the release must still match its versions and pins, and the
+   pairing report records the release tree and lockfile digest. Beta needs the
+   Core tag but no separate pairing record.
 4. On **UI main**, run a read-only release dry-run with explicit UI version,
    Core version and dist-tag; inspect the generated reports and failures.
 5. Only with explicit approval, run the publishing release workflow. It must
@@ -94,8 +99,10 @@ registry behaviour and only a real release answers it.
 
 A passing static pairing check proves only that the declared version and
 package pins are internally consistent. An online Beta check additionally
-resolves the immutable published Core tag. An online RC/stable check also
-verifies the necessary cross-repository pairing record and UI revision.
+resolves the immutable published Core tag. An online RC/stable check verifies
+the Core record's versions and pins, then records the release tree and
+lockfile digest. The registry verification binds every published tarball to
+that release commit through its integrity and SLSA provenance.
 
 None of these checks prove that the UI works at runtime. The independent
 Core + UI published-package consumer and browser acceptance live in

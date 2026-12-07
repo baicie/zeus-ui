@@ -23,16 +23,33 @@ R25 的 rc.6–rc.9 连续四次卡在配对身份上，根因不是某个门禁
 
 ---
 
-## 2. 三种配对模式，按强度排序
+> 2026-12-07 起，rc/latest 的默认配对方式是 **Artifact binding**：Core 记录里的
+> `uiCommit` 只作为声明，不再要求等于 UI main 的最终 commit。发布门禁改为绑定
+> 发布树的根 tree、`pnpm-lock.yaml` 的 sha256，以及 registry 上每个 tarball 的
+> integrity + SLSA provenance。squash merge 和「Core 发布后才生成 lockfile」都
+> 不再需要 amendment。
 
-| 模式                      | 何时使用                             | 证据位置                                             | 强度                   |
-| ------------------------- | ------------------------------------ | ---------------------------------------------------- | ---------------------- |
-| **Direct pairing**        | UI commit 在 Core 发布前就已冻结     | Core tag 树内的 `pairing/v<version>.json`            | 最强：发布前已验证     |
-| **Bootstrap attestation** | Core 发布时 UI 还不存在              | Core tag 为 `uiCommit: null`，事后 `pair/v<version>` | 中：明确声明无配对     |
-| **Pairing amendment**     | 已配对，但那个 UI candidate 从未发布 | `pair-amendment/v<version>`                          | 最弱：需要完整重新验收 |
+## 2. 四种配对模式，按强度排序
 
-**选择规则**：能用上面的，就不要用下面的。amendment 只在「direct pairing 已经
-记录、但那个 UI 从未发布、且替换 candidate 已完整重新验收」时才适用。
+| 模式                      | 何时使用                                | 证据位置                                                          | 强度                   |
+| ------------------------- | --------------------------------------- | ----------------------------------------------------------------- | ---------------------- |
+| **Direct pairing**        | UI commit 在 Core 发布前就已冻结且未变  | Core tag 树内的 `pairing/v<version>.json`                         | 最强：commit 逐字一致  |
+| **Artifact binding**      | squash merge 或 lockfile 在 Core 后落定 | pairing 报告的 tree/lockfile 摘要 + registry integrity/provenance | 强：源码摘要与制品一致 |
+| **Bootstrap attestation** | Core 发布时 UI 还不存在                 | Core tag 为 `uiCommit: null`，事后 `pair/v<version>`              | 中：明确声明无配对     |
+| **Pairing amendment**     | 已配对，但那个 UI candidate 从未发布    | `pair-amendment/v<version>`                                       | 最弱：需要完整重新验收 |
+
+**选择规则**：能用上面的，就不要用下面的。Artifact binding 是正常发布路径；
+amendment 只保留给「已经被 direct pairing 记录、且替换 candidate 需要额外历史
+证据」的异常恢复。
+
+Artifact binding 仍然 fail-closed：
+
+- `uiVersion` 必须等于发布版本，`coreVersion` 必须等于 Core tag 版本；
+- 所有 `@zeus-js/*` pin 必须等于 `coreVersion`；
+- 发布 checkout 必须是 release SHA，且 `pnpm-lock.yaml` 必须存在；
+- pairing 报告必须写出根 tree 与 lockfile sha256；
+- 发布后每个包的 registry integrity 与 SLSA provenance 必须指向同一个 release
+  commit；同名版本已存在时 npm 本身拒绝覆盖。
 
 ---
 
@@ -48,10 +65,14 @@ R25 的 rc.6–rc.9 连续四次卡在配对身份上，根因不是某个门禁
 5. UI 发布，配对记录直接指向第 2 步的 commit
 ```
 
-第 2 步的关键约束：**该 commit 必须已经是 UI main 上的提交**，而不是发布分支的
-顶端。如果它还要经 PR 合并，就先用 squash 合并、拿到最终 SHA，再把它写进配对记录。
+第 2 步的 commit 是 Core 记录里的声明。即使它之后被 squash merge 或被最终
+lockfile 提交取代，也仍然可以发布；门禁绑定的是最终发布树的 tree 与 lockfile
+摘要。若团队希望保留最强的 direct pairing，仍可先 squash 合并、拿到最终 SHA
+再写记录，但这不再是必需条件。
 
-### 3.2 UI 必须等 Core 发布后才能完成的版本
+### 3.2 UI 必须等 Core 发布后才能完成的版本（Artifact binding）
+
+下面的 amendment 流程是历史做法，保留用于异常恢复；正常发布不再需要第 8–11 步。
 
 ```text
 1. 确定 Core candidate
@@ -61,18 +82,12 @@ R25 的 rc.6–rc.9 连续四次卡在配对身份上，根因不是某个门禁
 5. UI 重生成 lockfile —— 此时 Core 已在 registry
 6. 合并全部 UI 修复到 main，取得最终 commit
 7. 对最终 commit 重新执行完整 UI 验收，产出五份报告
-8. 写证据包并提交（`meta/release/evidence/v<version>/bundle.json`）
-9. 合并证据包 PR
-10. 生成 pairing amendment（`--change-reference` 指向第 9 步的 PR）
-11. 创建 `pair-amendment/v<version>` tag
-12. UI 发布
+8. 在 CI 发布主链上运行 pairing 检查：记录最终 tree + lockfile sha256
+9. UI 发布
+10. registry 验证：每个 tarball 的 integrity + SLSA provenance 必须指向第 6 步 commit
 ```
 
 第 7 步不可省略：第 3 步的验收针对的是**另一个 commit**，不能为最终 commit 背书。
-
-第 8–10 步的顺序仍然不可交换，但原因变了：amendment 的 `--amendment-commit`
-必须是证据包已经提交的那个 commit，而 tag 必须指向同一个 commit。三者指向不同
-的树，读者就无法从 tag 一路走到报告。
 
 ### 3.3 第 8–11 步的具体命令
 
@@ -124,10 +139,11 @@ commit 的树里，而 tag 必须指向同一个 commit。少了它，amendment 
 
 ## 5. 检查清单（Core 发布前）
 
-- [ ] 配对记录里的 `uiCommit` 是 UI **main 上已存在**的提交
+- [ ] 配对记录里的 `uiCommit` 是一个可追溯的 UI candidate（可以是 staging 提交）
 - [ ] 该提交的根 `package.json` 版本等于 `coreVersion`
 - [ ] 该提交的 `@zeus-js/*` pin 等于 `coreVersion`
 - [ ] 联合候选验收针对**这个** commit 跑过，报告已留档
+- [ ] 最终 UI release 的 tree / lockfile 摘要会在 CI pairing 报告中记录
 - [ ] 该 commit 不再需要任何修改
 
 最后一条是全部问题的源头。如果 UI 还需要改，就不要记录配对。

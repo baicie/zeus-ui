@@ -155,6 +155,34 @@ export interface CorePin {
 }
 
 /**
+ * The source identity of the tree being released.
+ *
+ * A squash merge changes the commit SHA without changing the tree. The pair
+ * therefore cannot be "this exact commit"; it has to be "this exact source",
+ * which is the tree plus the lockfile digest. The registry provenance check
+ * then carries that identity to every published tarball.
+ */
+export interface UiArtifactIdentity {
+  readonly commit: string
+  readonly tree: string
+  readonly lockfileSha256: string
+}
+
+export interface UiArtifactBinding extends UiArtifactIdentity {
+  /** The UI commit named by the immutable Core record. */
+  readonly declaredUiCommit: string
+  /**
+   * Whether the release commit is literally the declared commit.
+   *
+   * `false` is normal for a squash merge and for a candidate that gained its
+   * lockfile after the Core release. The authoritative artifact identity is
+   * the release tree plus lockfile digest, carried to the registry by SLSA
+   * provenance; the Core record's commit is a declaration, not a gate.
+   */
+  readonly commitMatchesDeclared: boolean
+}
+
+/**
  * What the UI can check without the network.
  *
  * `uiRoot` is the checkout under test; `uiVersion` comes from the manifest or
@@ -201,6 +229,16 @@ export interface OnlinePairingInput extends StaticPairingInput {
    * so a caller that already has the commit can answer from what it has.
    */
   readonly verifyUiCandidate?: VerifyUiCandidate
+  /**
+   * Reads the release checkout's commit, tree and lockfile digest.
+   *
+   * Injected so tests do not depend on the checkout being a git repository.
+   * Production uses `readUiArtifactIdentity`.
+   */
+  readonly readUiArtifact?: (
+    uiRoot: string,
+    expectedCommit: string,
+  ) => UiArtifactIdentity | undefined
   /**
    * The acceptance coverage contract this release must prove.
    *
@@ -272,6 +310,14 @@ export interface PairingResult {
   readonly ok: boolean
   readonly channel?: ReleaseChannel
   readonly record?: CorePairingRecord
+  /**
+   * The source identity the pair was checked against.
+   *
+   * Present for every online rc/latest release that reached the record stage.
+   * The report carries it so a squash-merged release states exactly which tree
+   * the Core record's commit resolved to.
+   */
+  readonly artifact?: UiArtifactBinding
   /** Present when the pair came from an amendment rather than the tagged record. */
   readonly amended?: {
     readonly tag: string
@@ -582,15 +628,17 @@ export function evaluatePairing(input: OnlinePairingInput): PairingResult {
   }
 
   /*
-   * No amendment exists, so the tagged record is authoritative: Core names the
-   * UI commit it paired with and the release must be that commit. This is what
-   * replaces the UI writing its own SHA into its own tree.
+   * No amendment exists, so the tagged record's versions and pins are the
+   * authority. It used to require the literal commit SHA, which made every
+   * squash merge fail: the commit named in Core can never be the commit GitHub
+   * creates when the pull request is squashed into main.
+   *
+   * The Core record's `uiCommit` is now a declaration. The artifact identity is
+   * the release tree plus its lockfile digest, and the registry verification
+   * carries that commit, tree and lockfile to every published tarball through
+   * integrity and SLSA provenance.
    */
-  if (parsed.uiCommit.toLowerCase() !== input.uiCommit.toLowerCase()) {
-    errors.push(
-      `Core record at v${coreVersion} names UI commit ${parsed.uiCommit}, but this release is ${input.uiCommit}`,
-    )
-  }
+  const artifact = bindUiArtifact(input, parsed, errors)
 
   return {
     ok: errors.length === 0,
@@ -598,7 +646,68 @@ export function evaluatePairing(input: OnlinePairingInput): PairingResult {
     coreTag,
     coreCommit: tagCommit,
     record: parsed,
+    ...(artifact ? { artifact } : {}),
     errors,
+  }
+}
+
+/**
+ * Records the source identity of the release checkout.
+ *
+ * The old gate required the literal commit from Core's immutable record. That
+ * cannot survive either of the two normal workflows: a squash merge changes the
+ * SHA, and a lockfile that resolves only after Core publishes necessarily lands
+ * in a later commit. The digest binding therefore applies to the release tree
+ * itself. The Core record's `uiCommit` remains a declaration and is reported,
+ * but the published tarballs are bound by their tree, lockfile digest and SLSA
+ * provenance instead.
+ */
+function bindUiArtifact(
+  input: OnlinePairingInput,
+  record: CorePairingRecord,
+  errors: string[],
+): UiArtifactBinding | undefined {
+  const declaredUiCommit = record.uiCommit
+  if (declaredUiCommit === null) return undefined
+
+  const readUiArtifact = input.readUiArtifact ?? readUiArtifactIdentity
+  const local = readUiArtifact(input.uiRoot, input.uiCommit)
+  if (local === undefined) {
+    errors.push(
+      `Could not read the release tree and pnpm-lock.yaml digest at ${input.uiRoot}; refusing to pair an artifact whose source identity is unknown`,
+    )
+    return undefined
+  }
+
+  if (!FULL_SHA.test(local.commit)) {
+    errors.push(
+      `Release checkout commit ${local.commit || '(missing)'} is not a full 40-character SHA`,
+    )
+  } else if (local.commit.toLowerCase() !== input.uiCommit.toLowerCase()) {
+    errors.push(
+      `Release checkout is ${local.commit}, but this release is ${input.uiCommit}; the checked tree must be the release commit`,
+    )
+  }
+  if (!FULL_SHA.test(local.tree)) {
+    errors.push(
+      `Release tree ${local.tree || '(missing)'} is not a full 40-character tree SHA`,
+    )
+  }
+  if (!/^[0-9a-f]{64}$/i.test(local.lockfileSha256)) {
+    errors.push(
+      'Release pnpm-lock.yaml digest is not a sha256 hex digest; the artifact identity is incomplete',
+    )
+  }
+
+  const commitMatchesDeclared =
+    declaredUiCommit.toLowerCase() === input.uiCommit.toLowerCase()
+
+  return {
+    commit: local.commit,
+    tree: local.tree,
+    lockfileSha256: local.lockfileSha256,
+    declaredUiCommit,
+    commitMatchesDeclared,
   }
 }
 
@@ -1321,6 +1430,43 @@ export function lookupUiCandidateOnGitHub(
   }
 }
 
+/**
+ * Reads the release checkout's commit, root tree and lockfile digest.
+ *
+ * `undefined` means the tree is not a git checkout, is missing a lockfile, or
+ * git refused the query. Callers treat that as a failure: an artifact whose
+ * source identity cannot be computed must not be paired.
+ */
+export function readUiArtifactIdentity(
+  uiRoot: string,
+): UiArtifactIdentity | undefined {
+  const root = path.resolve(uiRoot)
+  const git = (args: string[]): string =>
+    execFileSync('git', args, {
+      cwd: root,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+      timeout: 30_000,
+    }).trim()
+  try {
+    const commit = git(['rev-parse', 'HEAD'])
+    if (!FULL_SHA.test(commit)) return undefined
+    const tree = git(['rev-parse', 'HEAD^{tree}'])
+    if (!FULL_SHA.test(tree)) return undefined
+    const lockfile = path.join(root, 'pnpm-lock.yaml')
+    if (!existsSync(lockfile)) return undefined
+    return {
+      commit,
+      tree,
+      lockfileSha256: createHash('sha256')
+        .update(readFileSync(lockfile))
+        .digest('hex'),
+    }
+  } catch {
+    return undefined
+  }
+}
+
 export function resolveCoreTagOnGitHub(
   tag: string,
   repository = 'baicie/zeus',
@@ -1474,7 +1620,22 @@ export interface PairingReport {
    * involved. A report that misdescribes its own authority is worse than no
    * report.
    */
-  readonly pairingMode: 'direct' | 'bootstrap' | 'amendment'
+  readonly pairingMode: 'direct' | 'artifact' | 'bootstrap' | 'amendment'
+  /**
+   * The source and digest binding behind an `artifact` pair.
+   *
+   * `direct` reports may carry it too, because the same identity is useful
+   * evidence. `bootstrap` and `amendment` do not use this field: their pair is
+   * established by a separate protected record.
+   */
+  readonly artifact: {
+    readonly binding: 'tree+lockfile+slsa-provenance'
+    readonly commit: string
+    readonly tree: string
+    readonly lockfileSha256: string
+    readonly declaredUiCommit: string
+    readonly commitMatchesDeclared: boolean
+  } | null
   readonly amendment: {
     readonly tag: string
     readonly commit: string
@@ -1501,6 +1662,11 @@ export function buildPairingReport(
   input: WritePairingReportInput,
 ): PairingReport {
   const online = input.mode === 'online'
+  const record = input.result.record
+  const commitMatchesDeclared =
+    record?.uiCommit != null &&
+    input.uiCommit != null &&
+    record.uiCommit.toLowerCase() === input.uiCommit.toLowerCase()
   return {
     schema: PAIRING_REPORT_SCHEMA,
     mode: input.mode,
@@ -1558,9 +1724,22 @@ export function buildPairingReport(
     pairingMode:
       input.result.amended !== undefined
         ? 'amendment'
-        : input.result.record === undefined
+        : record === undefined || record.uiCommit === null
           ? 'bootstrap'
-          : 'direct',
+          : commitMatchesDeclared
+            ? 'direct'
+            : 'artifact',
+    artifact:
+      input.result.artifact === undefined
+        ? null
+        : {
+            binding: 'tree+lockfile+slsa-provenance',
+            commit: input.result.artifact.commit,
+            tree: input.result.artifact.tree,
+            lockfileSha256: input.result.artifact.lockfileSha256,
+            declaredUiCommit: input.result.artifact.declaredUiCommit,
+            commitMatchesDeclared: input.result.artifact.commitMatchesDeclared,
+          },
     amendment:
       input.result.amended === undefined
         ? null
