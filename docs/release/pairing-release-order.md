@@ -44,7 +44,8 @@ amendment 只保留给「已经被 direct pairing 记录、且替换 candidate �
 
 Artifact binding 仍然 fail-closed：
 
-- `uiVersion` 必须等于发布版本，`coreVersion` 必须等于 Core tag 版本；
+- `coreVersion` 必须等于 Core tag 版本；`uiVersion` 是 Core 记录中的声明值，
+  artifact 模式允许 UI follow-up 版本（报告记录 `declaredUiVersion`）；
 - 所有 `@zeus-js/*` pin 必须等于 `coreVersion`；
 - 发布 checkout 必须是 release SHA，且 `pnpm-lock.yaml` 必须存在；
 - pairing 报告必须写出根 tree 与 lockfile sha256；
