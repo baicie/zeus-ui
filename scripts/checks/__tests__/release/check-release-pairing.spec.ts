@@ -122,6 +122,21 @@ function onlineInput(
      */
     resolvePairTag: () => undefined,
     readCoreFile: () => coreRecord({ uiCommit }),
+    /*
+     * The release checkout is not necessarily a git repository in these
+     * fixtures. The artifact identity is injected so the comparison under test
+     * is the pairing rule, not the fixture's filesystem shape.
+     */
+    readUiArtifact: (_root, expected) => ({
+      commit: expected,
+      tree: 'a'.repeat(40),
+      lockfileSha256: 'b'.repeat(64),
+    }),
+    verifyUiCandidate: () => ({
+      state: 'FOUND',
+      tree: 'a'.repeat(40),
+      lockfileSha256: 'b'.repeat(64),
+    }),
     ...overrides,
   }
 }
@@ -219,14 +234,42 @@ describe('online pairing', () => {
     expect(result.ok).toBe(true)
   })
 
-  it('fails when Core names a different UI commit', () => {
+  it('accepts a squash-merged commit under artifact binding', () => {
     const result = evaluatePairing(
       onlineInput({
         readCoreFile: () => coreRecord({ uiCommit: 'e'.repeat(40) }),
       }),
     )
+    expect(result.errors).toEqual([])
+    expect(result.ok).toBe(true)
+    expect(result.artifact?.commitMatchesDeclared).toBe(false)
+    expect(result.artifact?.declaredUiCommit).toBe('e'.repeat(40))
+    expect(result.artifact?.tree).toBe('a'.repeat(40))
+    expect(result.artifact?.lockfileSha256).toBe('b'.repeat(64))
+  })
+
+  it('fails when the release checkout is not the release commit', () => {
+    const result = evaluatePairing(
+      onlineInput({
+        readUiArtifact: () => ({
+          commit: 'f'.repeat(40),
+          tree: 'a'.repeat(40),
+          lockfileSha256: 'b'.repeat(64),
+        }),
+      }),
+    )
     expect(result.ok).toBe(false)
-    expect(result.errors.join(' ')).toMatch(/names UI commit/)
+    expect(result.errors.join(' ')).toMatch(
+      /checked tree must be the release commit/,
+    )
+  })
+
+  it('fails when the source identity cannot be computed', () => {
+    const result = evaluatePairing(
+      onlineInput({ readUiArtifact: () => undefined }),
+    )
+    expect(result.ok).toBe(false)
+    expect(result.errors.join(' ')).toMatch(/source identity is unknown/)
   })
 
   it('fails when the Core tag cannot be resolved', () => {
@@ -372,6 +415,39 @@ describe('publishing dispatch Core commit', () => {
     expect(report.pairTag).toBeNull()
   })
 
+  it('marks a squash-merged release as an artifact pair', () => {
+    const result = evaluatePairing(
+      onlineInput({
+        readCoreFile: () => coreRecord({ uiCommit: 'e'.repeat(40) }),
+      }),
+    )
+    const report = buildPairingReport({
+      result,
+      mode: 'online',
+      version: VERSION,
+      coreVersion: VERSION,
+      uiCommit: 'c'.repeat(40),
+    })
+    expect(report.pairingMode).toBe('artifact')
+    expect(report.artifact?.binding).toBe('tree+lockfile+slsa-provenance')
+    expect(report.artifact?.commitMatchesDeclared).toBe(false)
+    expect(report.artifact?.tree).toBe('a'.repeat(40))
+    expect(report.artifact?.lockfileSha256).toBe('b'.repeat(64))
+  })
+
+  it('marks a literal commit match as a direct pair', () => {
+    const result = evaluatePairing(onlineInput())
+    const report = buildPairingReport({
+      result,
+      mode: 'online',
+      version: VERSION,
+      coreVersion: VERSION,
+      uiCommit: 'c'.repeat(40),
+    })
+    expect(report.pairingMode).toBe('direct')
+    expect(report.artifact?.commitMatchesDeclared).toBe(true)
+  })
+
   it('accepts the commit actually resolved from the Core tag', () => {
     expect(compareExpectedCoreCommit(verified, 'd'.repeat(40)).ok).toBe(true)
   })
@@ -464,6 +540,11 @@ describe('the protocol is constructible', () => {
          * reach GitHub.
          */
         resolvePairTag: () => undefined,
+        readUiArtifact: (_root, expected) => ({
+          commit: expected,
+          tree: 'a'.repeat(40),
+          lockfileSha256: 'b'.repeat(64),
+        }),
         readCoreFile: (commit, file) => {
           if (commit !== coreCommit) return undefined
           const absolute = path.join(coreRoot, file)
@@ -531,6 +612,11 @@ describe('the protocol is constructible', () => {
         resolveCoreTag: () => 'b'.repeat(40),
         /* No amendment: this pair is direct, so none is ever consulted. */
         resolvePairTag: () => undefined,
+        readUiArtifact: (_root, expected) => ({
+          commit: expected,
+          tree: 'a'.repeat(40),
+          lockfileSha256: 'b'.repeat(64),
+        }),
         readCoreFile: () =>
           fs.readFileSync(
             path.join(coreRoot, `release-pairing/v${VERSION}.json`),
@@ -542,10 +628,11 @@ describe('the protocol is constructible', () => {
   )
 
   /*
-   * The failure that motivated the remote-reachability check: a well-formed
-   * record naming a commit that only ever existed locally.
+   * The Core record's commit is a declaration. A candidate that was never
+   * pushed cannot be a release gate anymore: the published artifact is bound by
+   * its tree, lockfile and registry provenance instead.
    */
-  it('rejects a record naming a commit this repository does not have', () => {
+  it('records a declared commit that does not exist in this checkout', () => {
     const uiRoot = uiTree()
     const result = evaluatePairing({
       uiRoot,
@@ -555,10 +642,17 @@ describe('the protocol is constructible', () => {
       resolveCoreTag: () => 'b'.repeat(40),
       /* No amendment: this pair is direct, so none is ever consulted. */
       resolvePairTag: () => undefined,
+      readUiArtifact: (_root, expected) => ({
+        commit: expected,
+        tree: 'a'.repeat(40),
+        lockfileSha256: 'b'.repeat(64),
+      }),
       readCoreFile: () => coreRecord({ uiCommit: 'e'.repeat(40) }),
     })
-    expect(result.ok).toBe(false)
-    expect(result.errors.join(' ')).toMatch(/names UI commit/)
+    expect(result.errors).toEqual([])
+    expect(result.ok).toBe(true)
+    expect(result.artifact?.commitMatchesDeclared).toBe(false)
+    expect(result.artifact?.declaredUiCommit).toBe('e'.repeat(40))
   })
 })
 
@@ -889,7 +983,7 @@ describe('test inputs', () => {
       onlineInput({ readCoreFile: () => taggedRecordForGuard() }),
     )
     /* The point is that this returned at all; a resolver reaching `gh` hangs. */
-    expect(result.ok).toBe(false)
+    expect(result.artifact?.commitMatchesDeclared).toBe(false)
   })
 })
 
@@ -1147,8 +1241,13 @@ describe('pairing amendment', () => {
     expect(result.amended?.replacement).toBe(REPLACEMENT_UI)
   })
 
-  it('still refuses a mismatch when no amendment exists', () => {
-    /* The direct path must not become a fallback. */
+  it('accepts a different release commit when no amendment exists', () => {
+    /*
+     * This is the artifact mode: the Core record names the staging candidate,
+     * while the release is the final main commit. There is no amendment to
+     * supersede the record, so the release tree and lockfile digest identify
+     * the artifact that will be published.
+     */
     const result = evaluatePairing(
       onlineInput({
         uiCommit: REPLACEMENT_UI,
@@ -1156,8 +1255,9 @@ describe('pairing amendment', () => {
           file.includes('amendments') ? undefined : taggedRecord(),
       }),
     )
-    expect(result.ok).toBe(false)
-    expect(result.errors.join(' ')).toMatch(/names UI commit/)
+    expect(result.errors).toEqual([])
+    expect(result.ok).toBe(true)
+    expect(result.artifact?.commitMatchesDeclared).toBe(false)
   })
 
   it('refuses an amendment whose coreCommit is another commit', () => {
