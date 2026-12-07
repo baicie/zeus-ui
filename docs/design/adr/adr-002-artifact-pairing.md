@@ -24,11 +24,14 @@ rc/latest 的默认配对方式改为 **Artifact binding**：
 - Core tag 内的 `uiCommit` 仍然读取并记录，但只作为「候选声明」，不再要求与
   UI release SHA 相等。
 - 发布门禁继续强制：
-  - `uiVersion` 等于发布版本；
   - `coreVersion` 等于 Core tag 版本；
   - 所有 `@zeus-js/*` pin 等于 `coreVersion`；
   - 发布 checkout 等于 release SHA；
   - `pnpm-lock.yaml` 存在且可计算 sha256。
+- `uiVersion` 在 Core 记录中是声明值。direct 模式仍要求与发布版本相等；
+  artifact 模式允许 UI follow-up 版本（例如 Core rc.11 对应 UI rc.12），
+  报告记录 `declaredUiVersion`，实际制品由 tree、lockfile 和 registry
+  provenance 绑定。
 - pairing 报告写出：
   - release commit、根 tree、`pnpm-lock.yaml` sha256；
   - Core 记录的 `uiCommit` 与 `commitMatchesDeclared`；

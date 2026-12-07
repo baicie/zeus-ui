@@ -10,9 +10,9 @@ These files are copied verbatim from the A2UI specification at
   the upstream component tree)
 - `LICENSE`
 
-`generated/` contains Ajv standalone validators compiled at build time. They
-are checked in so the browser and WebView never compile schemas or evaluate
-generated code at runtime.
+`../src/schema/generated/` contains Ajv standalone validators compiled at build
+time. They are checked in so the browser and WebView never compile schemas or
+evaluate generated code at runtime.
 
 The validator generation script is `scripts/generate-genui-schema.cjs`. Run it
 from the repository root after changing a snapshot or catalog. The script

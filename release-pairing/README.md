@@ -56,9 +56,11 @@ unpaired Core bootstrap record (`uiCommit: null`) requires a later
    package exports, peer ranges, tests and the actual consumer build.
 3. For RC/stable, establish and verify the required Core record or protected
    pairing attestation. The Core record's `uiCommit` may differ from the final
-   squash commit; the release must still match its versions and pins, and the
-   pairing report records the release tree and lockfile digest. Beta needs the
-   Core tag but no separate pairing record.
+   squash commit, and its `uiVersion` may name an earlier UI candidate when a
+   follow-up UI version ships the same Core; the release must still match the
+   Core version and pins, and the pairing report records the release tree,
+   lockfile digest and `declaredUiVersion`. Beta needs the Core tag but no
+   separate pairing record.
 4. On **UI main**, run a read-only release dry-run with explicit UI version,
    Core version and dist-tag; inspect the generated reports and failures.
 5. Only with explicit approval, run the publishing release workflow. It must
