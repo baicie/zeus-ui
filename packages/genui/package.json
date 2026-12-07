@@ -1,7 +1,7 @@
 {
   "name": "@zeus-web/genui",
   "type": "module",
-  "version": "0.2.0-rc.8",
+  "version": "0.2.0-rc.11",
   "description": "A2UI 1.0 subset renderer for Zeus: trusted catalog factories, path bindings and an on-demand Web Component host.",
   "license": "MIT",
   "repository": {
