@@ -242,16 +242,19 @@ jobs:
           esac
 
           # How the pair was established. `direct` means the immutable Core
-          # tag's own record named this commit; `amendment` means a separate
-          # protected record superseded it. Both are valid pairings and they are
-          # not the same claim, so the value travels with the run rather than
-          # being inferred later from the absence of a field.
+          # tag's own record named this exact commit; `artifact` means it named
+          # a candidate whose tree and lockfile are byte-identical to this
+          # release (the normal squash-merge shape); `amendment` means a
+          # separate protected record superseded it. They are not the same
+          # claim, so the value travels with the run rather than being inferred
+          # later from the absence of a field.
           PAIRING_KIND=$(node -p "require('$PAIRING_REPORT').pairingMode ?? ''")
           AMENDMENT_TAG=$(node -p "require('$PAIRING_REPORT').amendment?.tag ?? ''")
           AMENDMENT_COMMIT=$(node -p "require('$PAIRING_REPORT').amendment?.commit ?? ''")
 
           case "$PAIRING_KIND" in
             direct) ;;
+            artifact) ;;
             amendment)
               # An amended pair is only as strong as the record that authorised
               # it. Refuse to dispatch one whose report cannot name both the tag
