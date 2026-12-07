@@ -171,6 +171,8 @@ export interface UiArtifactIdentity {
 export interface UiArtifactBinding extends UiArtifactIdentity {
   /** The UI commit named by the immutable Core record. */
   readonly declaredUiCommit: string
+  /** The UI version declared by the immutable Core record. */
+  readonly declaredUiVersion: string
   /**
    * Whether the release commit is literally the declared commit.
    *
@@ -557,11 +559,6 @@ export function evaluatePairing(input: OnlinePairingInput): PairingResult {
       `Core record ${recordPath} coreVersion ${parsed.coreVersion} != expected ${coreVersion}`,
     )
   }
-  if (parsed.uiVersion !== input.uiVersion) {
-    errors.push(
-      `Core record uiVersion ${parsed.uiVersion} != release version ${input.uiVersion}`,
-    )
-  }
   /*
    * Whether an amendment exists decides the whole shape of this check, so it is
    * asked *before* comparing commits rather than as a reaction to a mismatch.
@@ -639,6 +636,20 @@ export function evaluatePairing(input: OnlinePairingInput): PairingResult {
    * integrity and SLSA provenance.
    */
   const artifact = bindUiArtifact(input, parsed, errors)
+  /*
+   * Artifact mode deliberately permits a UI follow-up version (for example
+   * rc.12 publishing the package that rc.11 could not) against the same Core
+   * release. A direct pair still has to be the same version: there is no
+   * recovery reason for two versions to share an identical commit.
+   */
+  if (
+    artifact?.commitMatchesDeclared === true &&
+    parsed.uiVersion !== input.uiVersion
+  ) {
+    errors.push(
+      `Core record uiVersion ${parsed.uiVersion} != release version ${input.uiVersion}`,
+    )
+  }
 
   return {
     ok: errors.length === 0,
@@ -707,6 +718,7 @@ function bindUiArtifact(
     tree: local.tree,
     lockfileSha256: local.lockfileSha256,
     declaredUiCommit,
+    declaredUiVersion: record.uiVersion,
     commitMatchesDeclared,
   }
 }
@@ -1634,6 +1646,7 @@ export interface PairingReport {
     readonly tree: string
     readonly lockfileSha256: string
     readonly declaredUiCommit: string
+    readonly declaredUiVersion: string
     readonly commitMatchesDeclared: boolean
   } | null
   readonly amendment: {
@@ -1738,6 +1751,7 @@ export function buildPairingReport(
             tree: input.result.artifact.tree,
             lockfileSha256: input.result.artifact.lockfileSha256,
             declaredUiCommit: input.result.artifact.declaredUiCommit,
+            declaredUiVersion: input.result.artifact.declaredUiVersion,
             commitMatchesDeclared: input.result.artifact.commitMatchesDeclared,
           },
     amendment:

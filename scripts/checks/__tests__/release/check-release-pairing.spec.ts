@@ -332,11 +332,29 @@ describe('online pairing', () => {
     const result = evaluatePairing(
       onlineInput({
         readCoreFile: () =>
-          coreRecord({ uiVersion: '0.2.0', coreVersion: '0.2.0' }),
+          coreRecord({
+            uiCommit: 'c'.repeat(40),
+            uiVersion: '0.2.0',
+            coreVersion: '0.2.0',
+          }),
       }),
     )
     expect(result.ok).toBe(false)
     expect(result.errors.join(' ')).toMatch(/uiVersion/)
+  })
+
+  it('accepts a UI follow-up version in artifact mode', () => {
+    const result = evaluatePairing(
+      onlineInput({
+        uiVersion: '0.2.0-rc.12',
+        readCoreFile: () =>
+          coreRecord({ uiCommit: 'e'.repeat(40), uiVersion: VERSION }),
+      }),
+    )
+    expect(result.errors).toEqual([])
+    expect(result.ok).toBe(true)
+    expect(result.artifact?.commitMatchesDeclared).toBe(false)
+    expect(result.artifact?.declaredUiVersion).toBe(VERSION)
   })
 
   /*
@@ -433,6 +451,7 @@ describe('publishing dispatch Core commit', () => {
     expect(report.artifact?.commitMatchesDeclared).toBe(false)
     expect(report.artifact?.tree).toBe('a'.repeat(40))
     expect(report.artifact?.lockfileSha256).toBe('b'.repeat(64))
+    expect(report.artifact?.declaredUiVersion).toBe(VERSION)
   })
 
   it('marks a literal commit match as a direct pair', () => {

@@ -209,8 +209,8 @@ export default defineConfig(
       '**/*.md',
       // These are byte-for-byte upstream snapshots; their formatting is part
       // of the pinned input, not a local style choice.
-      'packages/genui/src/schema/*.json',
-      'packages/genui/src/schema/LICENSE',
+      'packages/genui/schema/*.json',
+      'packages/genui/schema/LICENSE',
       // Ajv standalone validators are generated single-line code; they are
       // checked into `src/schema/generated` so no runtime code generation is
       // needed in a CSP-constrained WebView. They are not hand-edited source.

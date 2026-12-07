@@ -12,10 +12,11 @@ const standalone = require(
   ),
 ).default
 
-const root = path.join(repoRoot, 'packages/genui/src/schema')
+const schemaRoot = path.join(repoRoot, 'packages/genui/schema')
+const generatedRoot = path.join(repoRoot, 'packages/genui/src/schema/generated')
 function read(name) {
   return stripDocumentation(
-    JSON.parse(fs.readFileSync(path.join(root, name), 'utf8')),
+    JSON.parse(fs.readFileSync(path.join(schemaRoot, name), 'utf8')),
   )
 }
 const common = read('common_types.json')
@@ -313,7 +314,7 @@ for (const name of names) {
   const code = standalone(ajv, validate, { esm: true })
   out[name] = code
 }
-fs.mkdirSync(path.join(root, 'generated'), { recursive: true })
+fs.mkdirSync(generatedRoot, { recursive: true })
 for (const [name, code] of Object.entries(out)) {
   const esm = code
     .replace(/^"use strict";/, '')
@@ -322,7 +323,7 @@ for (const [name, code] of Object.entries(out)) {
       'export default $1;',
     )
   fs.writeFileSync(
-    path.join(root, 'generated', `${name}.js`),
+    path.join(generatedRoot, `${name}.js`),
     inlineAjvRuntime(esm),
   )
 }
