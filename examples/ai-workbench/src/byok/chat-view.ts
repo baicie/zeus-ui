@@ -351,7 +351,7 @@ export function mountByokChat(options: ByokChatOptions): ByokChatView {
     options.onTitleChange?.(conversation?.title ?? '')
   }
 
-  function newConversation(): LocalConversation {
+  function addConversation(): LocalConversation {
     const profile = providerStore.active()
     const next = createConversation(
       profile?.id ?? '',
@@ -361,12 +361,16 @@ export function mountByokChat(options: ByokChatOptions): ByokChatView {
     conversationStore.add(next)
     void conversationStore.save(next)
     syncConversation()
-    // A new chat starts from an empty composer, as the reference does; the
-    // previous conversation's draft was never sent and must not leak here.
-    input.value = ''
-    autoGrow()
     options.onConversationsChange?.()
     return next
+  }
+
+  function newConversation(): void {
+    // Only an explicit new chat discards a draft. The initial IndexedDB
+    // read can finish after the user has already started typing.
+    input.value = ''
+    autoGrow()
+    addConversation()
   }
 
   function openConversation(id: string): void {
@@ -374,12 +378,6 @@ export function mountByokChat(options: ByokChatOptions): ByokChatView {
       syncConversation()
       options.onConversationsChange?.()
     }
-  }
-
-  function ensureConversation(): LocalConversation {
-    if (conversation) return conversation
-    const next = newConversation()
-    return next
   }
 
   /* ------------------------------------------------------------------ send */
@@ -426,7 +424,7 @@ export function mountByokChat(options: ByokChatOptions): ByokChatView {
       }
 
       clearError()
-      const active = ensureConversation()
+      const active = conversation ?? addConversation()
       const token = conversationToken
       if (active.turns.length === 0) {
         active.title = text.slice(0, 48)
@@ -615,7 +613,7 @@ export function mountByokChat(options: ByokChatOptions): ByokChatView {
 
   void conversationStore.load().then(() => {
     conversation = conversationStore.active()
-    if (!conversation) newConversation()
+    if (!conversation) addConversation()
     else syncConversation()
   })
   void providerStore.load()
