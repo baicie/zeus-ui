@@ -138,6 +138,30 @@ describe('uncontrolled dialog', () => {
     expect(changes).toEqual([true])
   })
 
+  it.each([
+    { isComposing: true, keyCode: 27 },
+    { isComposing: false, keyCode: 229 },
+  ])('leaves Escape to the IME during composition (%o)', async init => {
+    const { dialog, changes } = await mount({ defaultOpen: true })
+    const key = new KeyboardEvent('keydown', {
+      key: 'Escape',
+      bubbles: true,
+      cancelable: true,
+      isComposing: init.isComposing,
+      keyCode: init.keyCode,
+    })
+    dialog.dispatchEvent(key)
+    await tick()
+    expect(key.defaultPrevented).toBe(false)
+    expect(state(dialog)).toBe('open')
+    expect(changes).toEqual([])
+
+    pressEscape(dialog)
+    await tick()
+    expect(state(dialog)).toBe('closed')
+    expect(changes).toEqual([false])
+  })
+
   it('closes on Escape when it opened itself, and reopens afterwards', async () => {
     const { dialog, changes } = await mount()
     dialog.show()
@@ -241,6 +265,21 @@ describe('uncontrolled dialog', () => {
 })
 
 describe('controlled dialog', () => {
+  it('lets a nested control consume its own Escape before asking the dialog to close', async () => {
+    const { content, changes } = await mount({ open: true })
+    const button = content.querySelector('button')!
+    button.addEventListener('keydown', event => event.preventDefault(), {
+      once: true,
+    })
+    pressEscape(button)
+    await tick()
+    expect(changes).toEqual([])
+
+    pressEscape(button)
+    await tick()
+    expect(changes).toEqual([false])
+  })
+
   it('reports Escape but does not close itself', async () => {
     const { dialog, changes } = await mount({ open: false })
     dialog.open = true

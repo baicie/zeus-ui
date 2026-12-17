@@ -60,6 +60,23 @@ afterEach(() => {
 })
 
 describe('path-bound display fields', () => {
+  it('keeps the unit binding when readings disappear and return', async () => {
+    const { controller, container } = mount()
+    const selector = '[data-zw-genui="metric-unit"]'
+    const unit = container.querySelector(selector)
+    for (const reading of [null, 0, null, 4.6]) {
+      controller.updateData(SURFACE, '/reading', reading)
+      await Promise.resolve()
+      if (reading === null) {
+        controller.updateData(SURFACE, '/labels/unit', 'GiB')
+        await Promise.resolve()
+      }
+      expect(container.querySelector(selector)).toBe(unit)
+      expect(unit?.textContent).toBe(reading === null ? '' : 'GiB')
+    }
+    cleanup(controller)
+  })
+
   it('renders and updates Metric.unit through its binding', async () => {
     const { controller, container } = mount()
     const unit = container.querySelector(
