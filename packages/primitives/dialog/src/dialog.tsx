@@ -423,7 +423,8 @@ function setupDialog(
   }
 
   /*
-   * Escape and the Tab trap live on `document`, not on the panel.
+   * Keep the Tab trap on document capture. Escape waits until window bubble
+   * so a nested control (including delegated listeners) can consume it first.
    *
    * A listener on the panel only hears keys while focus is already inside it.
    * The cases that matter are exactly the ones where it is not: a modal that
@@ -435,7 +436,10 @@ function setupDialog(
    * Only the topmost dialog acts, and only a modal traps: a non-modal dialog
    * is meant to let focus leave.
    */
-  const handleDocumentKeyDown = (event: KeyboardEvent) => {
+  const handlesKey = (event: KeyboardEvent) => {
+    if (event.defaultPrevented || event.isComposing || event.keyCode === 229) {
+      return false
+    }
     /*
      * A detached root must not answer for a page it is no longer part of.
      *
@@ -445,15 +449,19 @@ function setupDialog(
      * trusted to the teardown alone. Without it, a rebuilt dialog keeps a stale
      * copy listening, and one Escape closes a layer the reader can still see.
      */
-    if (!host.isConnected || !getOpen() || !isTopmostDialog(token)) return
-    if (event.key === 'Escape') {
-      if (consumedEscapes.has(event)) return
-      consumedEscapes.add(event)
-      event.preventDefault()
-      context.setOpen(false, event)
-      return
-    }
-    if (event.key !== 'Tab' || !context.isModal()) return
+    return host.isConnected && getOpen() && isTopmostDialog(token)
+  }
+
+  const handleEscape = (event: KeyboardEvent) => {
+    if (event.key !== 'Escape' || !handlesKey(event)) return
+    if (consumedEscapes.has(event)) return
+    consumedEscapes.add(event)
+    event.preventDefault()
+    context.setOpen(false, event)
+  }
+
+  const handleDocumentKeyDown = (event: KeyboardEvent) => {
+    if (event.key !== 'Tab' || !handlesKey(event) || !context.isModal()) return
     const panel = contentElement
     if (!panel) return
     const active = document.activeElement
@@ -514,6 +522,7 @@ function setupDialog(
     if (documentListenersAttached) return
     document.addEventListener('pointerdown', handleOutsidePointerDown, true)
     document.addEventListener('keydown', handleDocumentKeyDown, true)
+    window.addEventListener('keydown', handleEscape)
     document.addEventListener('focusin', handleDocumentFocusIn, true)
     documentListenersAttached = true
   }
@@ -522,6 +531,7 @@ function setupDialog(
     if (!documentListenersAttached) return
     document.removeEventListener('pointerdown', handleOutsidePointerDown, true)
     document.removeEventListener('keydown', handleDocumentKeyDown, true)
+    window.removeEventListener('keydown', handleEscape)
     document.removeEventListener('focusin', handleDocumentFocusIn, true)
     documentListenersAttached = false
   }
