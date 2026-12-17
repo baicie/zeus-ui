@@ -5,7 +5,7 @@
 ## 启动
 
 ```bash
-cd /Users/liuzhiwei/Desktop/workspace/git-code/zeus-ui
+cd "$(git rev-parse --show-toplevel)"
 pnpm --filter @zeus-web/example-ai-showcase dev
 # 浏览器打开 http://127.0.0.1:5190/#/genui
 ```

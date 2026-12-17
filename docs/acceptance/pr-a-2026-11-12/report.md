@@ -168,7 +168,7 @@ NEW CHAT    visibleTextareas=1 byok，草稿清空
 ## 7. 复验命令
 
 ```bash
-export PATH=/Users/liuzhiwei/.nvm/versions/node/v24.16.0/bin:$PATH
+export PATH="$HOME"/.nvm/versions/node/v24.16.0/bin:$PATH
 export NODE_OPTIONS=--experimental-sqlite
 ZEUS_AI_WORKBENCH_BROWSERS=chromium,firefox,webkit pnpm check:ai-workbench-p0
 ZEUS_AI_WORKBENCH_BROWSERS=chromium,firefox,webkit pnpm check:ai-workbench-byok
