@@ -501,11 +501,14 @@ function createMetric(
   const instance = createBase(definition, parentId, 'metric', element, null)
 
   const bind = (next: NormalizedComponent): void => {
+    let missing = true
+    let unitText = ''
     const paint = (value: JsonValue | undefined): void => {
       const formatted = metricText(value)
+      missing = formatted.missing
       output.textContent = formatted.text
       element.setAttribute('data-missing', formatted.missing ? '' : 'false')
-      if (formatted.missing) unit.textContent = ''
+      unit.textContent = missing ? '' : unitText
     }
 
     instance.stops.push(
@@ -542,7 +545,8 @@ function createMetric(
           )
           return
         }
-        unit.textContent = value ?? ''
+        unitText = value ?? ''
+        unit.textContent = missing ? '' : unitText
       }),
     )
     instance.stops.push(
