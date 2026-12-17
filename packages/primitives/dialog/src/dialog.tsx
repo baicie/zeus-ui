@@ -453,11 +453,12 @@ function setupDialog(
   }
 
   const handleEscape = (event: KeyboardEvent) => {
-    if (event.key !== 'Escape' || !handlesKey(event)) return
-    if (consumedEscapes.has(event)) return
-    consumedEscapes.add(event)
-    event.preventDefault()
-    context.setOpen(false, event)
+    if (event.key === 'Escape' && handlesKey(event)) {
+      if (consumedEscapes.has(event)) return
+      consumedEscapes.add(event)
+      event.preventDefault()
+      context.setOpen(false, event)
+    }
   }
 
   const handleDocumentKeyDown = (event: KeyboardEvent) => {
