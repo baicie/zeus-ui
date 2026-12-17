@@ -8,6 +8,9 @@
     "node": "^22.18.0 || >=24.11.0"
   },
   "scripts": {
+    "check:privacy": "node scripts/privacy/check.mjs staged",
+    "test:privacy": "node --test scripts/privacy/verify-hooks.mjs",
+    "install:privacy": "node scripts/privacy/check.mjs install && simple-git-hooks",
     "dev": "pnpm -r --parallel --filter './packages/**' dev",
     "build": "tsx scripts/commands/build.ts",
     "clean": "rimraf --glob 'packages/**/dist' --glob 'apps/**/.vitepress/dist' --glob 'examples/**/dist' --glob 'examples/**/.next' temp node_modules/.cache",
@@ -57,7 +60,7 @@
     "version:packages": "tsx scripts/commands/version-packages.ts",
     "ci-publish": "tsx scripts/commands/publish.ts",
     "preinstall": "npx only-allow pnpm",
-    "postinstall": "simple-git-hooks",
+    "postinstall": "pnpm install:privacy",
     "docs:dev": "vitepress dev apps/docs",
     "docs:build": "vitepress build apps/docs",
     "docs:preview": "vitepress preview apps/docs",
@@ -173,8 +176,10 @@
     "yaml": "^2.9.0"
   },
   "simple-git-hooks": {
-    "pre-commit": "pnpm lint-staged && pnpm check",
-    "commit-msg": "node -e \"import('@baicie/scripts').then(m => m.verifyCommit(process.argv[1]))\" \"$1\""
+    "preserveUnused": true,
+    "pre-commit": "node \"$(git rev-parse --git-common-dir)/zeus-privacy.mjs\" staged && pnpm lint-staged && pnpm check",
+    "commit-msg": "node \"$(git rev-parse --git-common-dir)/zeus-privacy.mjs\" message \"$1\" && node -e \"import('@baicie/scripts').then(m => m.verifyCommit(process.argv[1]))\" \"$1\"",
+    "pre-push": "node \"$(git rev-parse --git-common-dir)/zeus-privacy.mjs\" push \"$1\""
   },
   "lint-staged": {
     "*.ts?(x)": [
