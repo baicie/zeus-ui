@@ -6,8 +6,8 @@
       "kind": "bundled",
       "location": "@zeus-web/registry",
       "name": "@zeus-web/registry",
-      "version": "0.1.0-beta.33",
-      "integrity": "bf4130a9da26dc354d277be4ff1227368eab8a0ca8de952ab8bea8802a5a5041"
+      "version": "0.2.0-rc.14",
+      "integrity": "fbe694d951d3514b5e88b3f7ce066af8f95929f08a71ed3f1cf8128250a1b1f1"
     }
   },
   "components": {

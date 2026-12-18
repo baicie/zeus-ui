@@ -279,6 +279,7 @@ function setupDialog(
    * reflected attribute and is not.
    */
   let selfWritten: boolean | undefined
+  let composing = false
   const token = Symbol('zw-dialog')
 
   createEffect(() => {
@@ -401,10 +402,14 @@ function setupDialog(
       return
     }
     removeDialog(token)
+    composing = false
     scheduleReturnFocus()
   })
 
-  onCleanup(() => removeDialog(token))
+  onCleanup(() => {
+    composing = false
+    removeDialog(token)
+  })
 
   const handleOutsidePointerDown = (event: PointerEvent) => {
     if (!host.isConnected) return
@@ -437,7 +442,12 @@ function setupDialog(
    * is meant to let focus leave.
    */
   const handlesKey = (event: KeyboardEvent) => {
-    if (event.defaultPrevented || event.isComposing || event.keyCode === 229) {
+    if (
+      composing ||
+      event.defaultPrevented ||
+      event.isComposing ||
+      event.keyCode === 229
+    ) {
       return false
     }
     /*
@@ -517,6 +527,21 @@ function setupDialog(
     focusFirstElement(panel)
   }
 
+  /*
+   * A browser reports IME composition through `compositionstart` /
+   * `compositionend` on the editable target. The Escape that cancels an IME
+   * candidate is sometimes delivered with neither `isComposing` nor keyCode
+   * 229, so the composition window itself is recorded instead of trusting the
+   * key event's flags alone.
+   */
+  const handleCompositionStart = () => {
+    composing = true
+  }
+
+  const handleCompositionEnd = () => {
+    composing = false
+  }
+
   let documentListenersAttached = false
 
   const attachDocumentListeners = () => {
@@ -525,6 +550,8 @@ function setupDialog(
     document.addEventListener('keydown', handleDocumentKeyDown, true)
     window.addEventListener('keydown', handleEscape)
     document.addEventListener('focusin', handleDocumentFocusIn, true)
+    document.addEventListener('compositionstart', handleCompositionStart, true)
+    document.addEventListener('compositionend', handleCompositionEnd, true)
     documentListenersAttached = true
   }
 
@@ -534,6 +561,12 @@ function setupDialog(
     document.removeEventListener('keydown', handleDocumentKeyDown, true)
     window.removeEventListener('keydown', handleEscape)
     document.removeEventListener('focusin', handleDocumentFocusIn, true)
+    document.removeEventListener(
+      'compositionstart',
+      handleCompositionStart,
+      true,
+    )
+    document.removeEventListener('compositionend', handleCompositionEnd, true)
     documentListenersAttached = false
   }
 

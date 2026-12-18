@@ -22,7 +22,36 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
-      - run: node --test scripts/privacy/verify-hooks.mjs
+      - run: node --test scripts/privacy/verify-hooks.mjs scripts/privacy/scan-artifacts.test.mjs
+      - name: Smoke test artifact privacy scan
+        run: |
+          workdir="$(mktemp -d)"
+          trap 'rm -rf "$workdir"' EXIT
+          mkdir -p "$workdir/pkg/dist"
+          printf '{"name":"privacy-fixture","version":"1.0.0"}\n' > "$workdir/pkg/package.json"
+          printf 'export const value = 1\n' > "$workdir/pkg/dist/index.js"
+          printf 'fictional-tenant-marker\n' > "$workdir/terms.txt"
+          (cd "$workdir/pkg" && npm pack --pack-destination "$workdir" >/dev/null)
+          node scripts/privacy/scan-artifacts.mjs \
+            --terms-file "$workdir/terms.txt" \
+            "$workdir/privacy-fixture-1.0.0.tgz"
+          printf 'export const value = "fictional-tenant-marker"\n' > "$workdir/pkg/dist/index.js"
+          rm -f "$workdir/privacy-fixture-1.0.0.tgz"
+          (cd "$workdir/pkg" && npm pack --pack-destination "$workdir" >/dev/null)
+          set +e
+          node scripts/privacy/scan-artifacts.mjs \
+            --terms-file "$workdir/terms.txt" \
+            "$workdir/privacy-fixture-1.0.0.tgz" > "$workdir/scan.out" 2>&1
+          status=$?
+          set -e
+          if [ "$status" -ne 1 ]; then
+            echo "expected artifact scan to block fixture (exit 1), got $status" >&2
+            exit 1
+          fi
+          if grep -q 'fictional-tenant-marker' "$workdir/scan.out"; then
+            echo "artifact scanner echoed the matched value" >&2
+            exit 1
+          fi
       - name: Check introduced commits and ref names
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}

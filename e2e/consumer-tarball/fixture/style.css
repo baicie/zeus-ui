@@ -1,0 +1,5 @@
+#app {
+  min-height: 100vh;
+  padding: 24px;
+  --consumer-fixture-marker: tarball-consumer-loaded;
+}

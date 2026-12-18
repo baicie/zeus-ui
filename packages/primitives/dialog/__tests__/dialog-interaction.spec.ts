@@ -30,6 +30,7 @@ const distPath = resolve(
 
 interface RuntimeDialog extends HTMLElement {
   open?: boolean
+  modal?: boolean
   show: () => void
   close: () => void
   componentOnReady: () => Promise<RuntimeDialog>
@@ -62,14 +63,19 @@ interface Mounted {
  * it: writing the property before the element is connected means "controlled".
  */
 async function mount(
-  options: { open?: boolean; defaultOpen?: boolean } = {},
+  options: { open?: boolean; defaultOpen?: boolean; modal?: boolean } = {},
+  parent: HTMLElement = document.body,
 ): Promise<Mounted> {
   await waitForParts()
   const dialog = document.createElement('zw-dialog') as RuntimeDialog
   if (options.open !== undefined) dialog.open = options.open
   if (options.defaultOpen) dialog.setAttribute('default-open', '')
-  document.body.append(dialog)
+  parent.append(dialog)
   await dialog.componentOnReady()
+  if (options.modal === false) {
+    dialog.modal = false
+    await tick()
+  }
 
   const content = document.createElement('zw-dialog-content') as HTMLElement & {
     componentOnReady?: () => Promise<unknown>
@@ -85,6 +91,7 @@ async function mount(
 
   const changes: boolean[] = []
   dialog.addEventListener('open-change', (event: Event) => {
+    if (event.target !== dialog) return
     changes.push((event as CustomEvent<{ open: boolean }>).detail.open)
   })
   return { dialog, content, changes }
@@ -110,7 +117,33 @@ function pressEscape(target: EventTarget = document.body): void {
   )
 }
 
-beforeAll(() => import(distPath))
+function pressKey(
+  target: EventTarget,
+  key: string,
+  init: KeyboardEventInit = {},
+): KeyboardEvent {
+  const event = new KeyboardEvent('keydown', {
+    key,
+    bubbles: true,
+    cancelable: true,
+    ...init,
+  })
+  target.dispatchEvent(event)
+  return event
+}
+
+beforeAll(async () => {
+  /*
+   * jsdom has no layout engine: every `getBoundingClientRect` /
+   * `getClientRects` call reports an empty box, so the dialog's reachability
+   * filter would drop every control. The browser gate runs the same rules
+   * against real layout; here the stub only gives jsdom's elements a box.
+   */
+  Element.prototype.getClientRects = function getClientRects() {
+    return [{ width: 1, height: 1 } as DOMRect] as unknown as DOMRectList
+  }
+  await import(distPath)
+})
 
 afterEach(async () => {
   document.body.replaceChildren()
@@ -318,5 +351,130 @@ describe('controlled dialog', () => {
     // A component that wrote `open` here would have made itself uncontrolled
     // mid-flight, and the owner's next render would fight it.
     expect(dialog.open).toBe(true)
+  })
+})
+
+describe('nested dialogs and the shared registry', () => {
+  interface DialogRegistry {
+    stack: symbol[]
+    consumed: WeakSet<Event>
+  }
+
+  function registry(): DialogRegistry {
+    const key = Symbol.for('@zeus-web/dialog/consumed-escapes')
+    return (
+      globalThis as typeof globalThis & {
+        [key]?: DialogRegistry
+      }
+    )[key]!
+  }
+
+  it('closes only the topmost dialog and unwinds its stack token', async () => {
+    const outer = await mount({ defaultOpen: true })
+    const inner = await mount({ defaultOpen: true }, outer.content)
+    expect(registry().stack).toHaveLength(2)
+
+    const firstEscape = pressKey(document.body, 'Escape')
+    await tick()
+
+    expect(state(inner.dialog)).toBe('closed')
+    expect(state(outer.dialog)).toBe('open')
+    expect(inner.changes).toEqual([false])
+    expect(outer.changes).toEqual([])
+    expect(registry().stack).toHaveLength(1)
+    expect(registry().consumed.has(firstEscape)).toBe(true)
+
+    const secondEscape = pressKey(document.body, 'Escape')
+    await tick()
+
+    expect(state(outer.dialog)).toBe('closed')
+    expect(outer.changes).toEqual([false])
+    expect(registry().stack).toEqual([])
+    expect(registry().consumed.has(secondEscape)).toBe(true)
+  })
+
+  it('removes a disconnected dialog token so the dialog underneath answers', async () => {
+    const outer = await mount({ defaultOpen: true })
+    const inner = await mount({ defaultOpen: true }, outer.content)
+    expect(registry().stack).toHaveLength(2)
+
+    inner.dialog.remove()
+    await tick()
+    expect(registry().stack).toHaveLength(1)
+
+    pressEscape()
+    await tick()
+    expect(state(outer.dialog)).toBe('closed')
+    expect(outer.changes).toEqual([false])
+    expect(registry().stack).toEqual([])
+  })
+})
+
+describe('dialog focus and composition', () => {
+  it('keeps a modal focused in its panel and wraps Tab and Shift+Tab', async () => {
+    const { dialog, content } = await mount({ defaultOpen: true })
+    const inside = content.querySelector('button')!
+    const close = content.querySelector('zw-dialog-close button')!
+    await tick()
+    await tick()
+
+    expect(document.activeElement).toBe(inside)
+
+    const backward = pressKey(inside, 'Tab', { shiftKey: true })
+    expect(backward.defaultPrevented).toBe(true)
+    expect(document.activeElement).toBe(close)
+
+    const forward = pressKey(close, 'Tab')
+    expect(forward.defaultPrevented).toBe(true)
+    expect(document.activeElement).toBe(inside)
+
+    const outside = document.createElement('button')
+    document.body.append(outside)
+    outside.focus()
+    expect(document.activeElement).toBe(inside)
+
+    pressEscape(outside)
+    await tick()
+    expect(state(dialog)).toBe('closed')
+  })
+
+  it('lets a non-modal dialog lose focus and does not trap Tab', async () => {
+    const { content } = await mount({ defaultOpen: true, modal: false })
+    const inside = content.querySelector('button')!
+    const outside = document.createElement('button')
+    document.body.append(outside)
+    await tick()
+    await tick()
+
+    expect(document.activeElement).toBe(inside)
+
+    outside.focus()
+    expect(document.activeElement).toBe(outside)
+
+    const event = pressKey(outside, 'Tab')
+    expect(event.defaultPrevented).toBe(false)
+    expect(document.activeElement).toBe(outside)
+  })
+
+  it('ignores Escape during composition and closes on the press after compositionend', async () => {
+    const { dialog, content, changes } = await mount({ defaultOpen: true })
+    const input = document.createElement('input')
+    content.append(input)
+    await tick()
+    input.focus()
+
+    input.dispatchEvent(new Event('compositionstart', { bubbles: true }))
+    const during = pressKey(input, 'Escape')
+    await tick()
+    expect(during.isComposing).toBe(false)
+    expect(during.defaultPrevented).toBe(false)
+    expect(state(dialog)).toBe('open')
+    expect(changes).toEqual([])
+
+    input.dispatchEvent(new Event('compositionend', { bubbles: true }))
+    pressEscape(input)
+    await tick()
+    expect(state(dialog)).toBe('closed')
+    expect(changes).toEqual([false])
   })
 })

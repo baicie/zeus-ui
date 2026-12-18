@@ -113,7 +113,8 @@ function createBase(
 ): ComponentInstance {
   element.setAttribute('data-zw-genui', kind)
   element.setAttribute('data-zw-genui-id', definition.id)
-  return {
+  let applyUpdate: (definition: NormalizedComponent) => void = () => {}
+  const instance: ComponentInstance = {
     id: definition.id,
     parentId,
     definition,
@@ -124,8 +125,23 @@ function createBase(
     interactive: false,
     disposed: false,
     kind,
-    update: () => {},
+    get update() {
+      return applyUpdate
+    },
+    set update(next: (definition: NormalizedComponent) => void) {
+      /*
+       * Every component replaces its own `update` during construction. Wrapping
+       * the assignment once means a reference kept past `disposeInstance` (an
+       * in-flight framework callback, for example) cannot re-bind signals or
+       * repaint a detached element after the owner has released it.
+       */
+      applyUpdate = definition => {
+        if (instance.disposed) return
+        next(definition)
+      }
+    },
   }
+  return instance
 }
 
 function createPlaceholder(
@@ -496,19 +512,26 @@ function createMetric(
   output.style.fontSize = '1.5rem'
   const unit = runtime.document.createElement('span')
   unit.setAttribute('data-zw-genui', 'metric-unit')
-  element.append(label, output, unit)
+  const unitSeparator = runtime.document.createTextNode('')
+  element.append(label, output, unitSeparator, unit)
 
   const instance = createBase(definition, parentId, 'metric', element, null)
 
   const bind = (next: NormalizedComponent): void => {
     let missing = true
     let unitText = ''
+    const paintUnit = (): void => {
+      unit.textContent = missing ? '' : unitText
+      // `%` sits against the number; every other unit is separated by a space.
+      unitSeparator.data =
+        missing || unitText === '' || unitText === '%' ? '' : ' '
+    }
     const paint = (value: JsonValue | undefined): void => {
       const formatted = metricText(value)
       missing = formatted.missing
       output.textContent = formatted.text
       element.setAttribute('data-missing', formatted.missing ? '' : 'false')
-      unit.textContent = missing ? '' : unitText
+      paintUnit()
     }
 
     instance.stops.push(
@@ -546,7 +569,7 @@ function createMetric(
           return
         }
         unitText = value ?? ''
-        unit.textContent = missing ? '' : unitText
+        paintUnit()
       }),
     )
     instance.stops.push(

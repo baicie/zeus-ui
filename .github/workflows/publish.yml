@@ -143,6 +143,9 @@ jobs:
       - name: Verify release tarballs
         run: pnpm release:verify:pack
 
+      - name: Scan release tarballs for private content
+        run: node scripts/privacy/scan-release-artifacts.mjs
+
       # A version string is not evidence of the Core candidate. The pairing
       # record committed for this exact version must name this UI commit, the
       # paired Core version and commit, the channel, and every @zeus-js/* pin
