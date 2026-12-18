@@ -1,4 +1,6 @@
+/* eslint-disable test/no-import-node-test, unicorn/number-literal-case */
 import assert from 'node:assert/strict'
+import { Buffer } from 'node:buffer'
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import {
@@ -16,16 +18,16 @@ import { fileURLToPath } from 'node:url'
 import { crc32, deflateSync, gzipSync } from 'node:zlib'
 
 import {
-  scanReleaseArtifacts,
   discoverPublishablePackages,
+  scanReleaseArtifacts,
 } from './scan-release-artifacts.mjs'
 import { normalize } from './zeus-privacy-rules.mjs'
 
 const scanner = fileURLToPath(new URL('./scan-artifacts.mjs', import.meta.url))
 const privateTerm = 'fixture' + 'tenant' + 'marker'
 const fakePhone = '1' + '38 0000 0000'
-const fakeToken = 'ghp_' + 'x'.repeat(24)
-const fakePassword = 'password: "' + 'a'.repeat(16) + '"'
+const fakeToken = `ghp_${'x'.repeat(24)}`
+const fakePassword = `password: "${'a'.repeat(16)}"`
 const markers = [privateTerm, fakePhone, fakeToken, fakePassword]
 
 function workspace(t) {
@@ -565,10 +567,12 @@ test('仅 LICENSE/COPYING 白名单版权行放行，其它邮箱与其它文件
     assert.equal(result.status, 0, `${name}: ${result.stderr}`)
   }
 
-  const fictionalEmail =
-    ['fixture', 'person'].join('.') +
-    '@' +
-    ['fictional', 'mail', 'example', 'org'].join('.')
+  const fictionalEmail = `${['fixture', 'person'].join('.')}@${[
+    'fictional',
+    'mail',
+    'example',
+    'org',
+  ].join('.')}`
   const licenseExtra = write(
     'with-extra/LICENSE',
     `${credits.join('\n')}\ncontact ${fictionalEmail}\n`,

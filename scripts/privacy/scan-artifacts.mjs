@@ -1,12 +1,14 @@
+/* eslint-disable unicorn/number-literal-case */
+import { Buffer } from 'node:buffer'
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import {
   closeSync,
   lstatSync,
   openSync,
+  readdirSync,
   readFileSync,
   readSync,
-  readdirSync,
 } from 'node:fs'
 import {
   basename,
@@ -396,7 +398,7 @@ function scanPng(state, bytes, label) {
     if (offset + 12 > bytes.length) fail(`${label} 的 PNG 数据截断`)
     const length = bytes.readUInt32BE(offset)
     const type = bytes.toString('latin1', offset + 4, offset + 8)
-    if (!/^[A-Za-z]{4}$/.test(type)) fail(`${label} 的 PNG 块类型无效`)
+    if (!/^[A-Z]{4}$/i.test(type)) fail(`${label} 的 PNG 块类型无效`)
     const dataStart = offset + 8
     const dataEnd = dataStart + length
     const next = dataEnd + 4
@@ -620,9 +622,11 @@ function parsePaxRecords(data) {
     if (equals <= 0) fail('PAX 头记录格式无效')
     const key = body.slice(0, equals)
     const value = body.slice(equals + 1)
-    if (key === 'path') records.path = value
-    else if (key === 'linkpath') records.linkpath = value
-    else if (key === 'size') {
+    if (key === 'path') {
+      records.path = value
+    } else if (key === 'linkpath') {
+      records.linkpath = value
+    } else if (key === 'size') {
       if (!/^\d+$/.test(value)) fail('PAX 头大小字段无效')
       records.size = Number(value)
     }
@@ -635,7 +639,7 @@ function normalizeEntryPath(name) {
   if (typeof name !== 'string' || !name) fail('归档条目路径为空')
   if (name.includes('\0')) fail('归档条目路径包含非法字符')
   if (name.includes('\\')) fail('归档条目路径包含反斜杠')
-  if (name.startsWith('/') || /^[a-zA-Z]:/.test(name)) {
+  if (name.startsWith('/') || /^[a-z]:/i.test(name)) {
     fail('归档条目路径为绝对路径，已拒绝')
   }
   const parts = []
@@ -653,7 +657,7 @@ function assertSafeRelativePath(value, what) {
   if (value.includes('\0') || value.includes('\\')) {
     fail(`${what}路径包含非法字符`)
   }
-  if (value.startsWith('/') || /^[a-zA-Z]:/.test(value)) {
+  if (value.startsWith('/') || /^[a-z]:/i.test(value)) {
     fail(`${what}路径为绝对路径，已拒绝`)
   }
   const parts = []
@@ -699,8 +703,8 @@ function scanTarBuffer(state, buffer, label, depth) {
     const prefix = magic.startsWith('ustar')
       ? readTarString(header, 345, 155)
       : ''
-    let type = header[156] === 0 ? '0' : String.fromCharCode(header[156])
-    let size = parseTarNumber(header, 124, 12)
+    const type = header[156] === 0 ? '0' : String.fromCharCode(header[156])
+    const size = parseTarNumber(header, 124, 12)
     if (!Number.isSafeInteger(size) || size < 0) {
       fail(`${label} 的 tar 条目大小无效`)
     }
@@ -737,7 +741,7 @@ function scanTarBuffer(state, buffer, label, depth) {
     if (type !== '0' && type !== '5') {
       fail(`${label} 含不支持的 tar 条目类型，已拒绝`)
     }
-    let fullName = pendingName ?? (prefix ? `${prefix}/${rawName}` : rawName)
+    const fullName = pendingName ?? (prefix ? `${prefix}/${rawName}` : rawName)
     const entrySize = pendingSize ?? size
     pendingName = null
     pendingSize = null
