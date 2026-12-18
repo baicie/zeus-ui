@@ -26,9 +26,12 @@ import {
   buildPairingReport,
   compareExpectedCoreCommit,
   CORE_PAIRING_SCHEMA,
+  evaluateCandidateToFinal,
+  evaluateCandidateToFinalFromGit,
   evaluatePairing,
   evaluateStatic,
   listCorePins,
+  runCli,
 } from '../../release/check-release-pairing'
 
 const VERSION = '0.2.0-rc.0'
@@ -1702,4 +1705,624 @@ describe('pairing amendment', () => {
       expect(result.ok).toBe(true)
     })
   })
+})
+
+describe('candidate to final path comparison', () => {
+  const CANDIDATE_COMMIT = '1'.repeat(40)
+  const FINAL_COMMIT = '2'.repeat(40)
+  const CANDIDATE_TREE = '3'.repeat(40)
+  const FINAL_TREE = '4'.repeat(40)
+  const LOCKFILE_DIGEST = 'a'.repeat(64)
+  const provenance = {
+    kind: 'registry-install' as const,
+    registry: 'https://registry.npmjs.org/',
+    command: 'pnpm install --no-frozen-lockfile',
+    lockfileSha256: LOCKFILE_DIGEST,
+  }
+  const differentTrees = {
+    candidate: { commit: CANDIDATE_COMMIT, tree: CANDIDATE_TREE },
+    final: { commit: FINAL_COMMIT, tree: FINAL_TREE },
+  }
+  const lockfileOnlyChanges = [
+    { status: 'modified' as const, path: 'pnpm-lock.yaml' },
+  ]
+
+  it('treats different commits with the same tree as equivalent', () => {
+    const result = evaluateCandidateToFinal({
+      candidate: { commit: CANDIDATE_COMMIT, tree: CANDIDATE_TREE },
+      final: { commit: FINAL_COMMIT, tree: CANDIDATE_TREE },
+    })
+    expect(result.ok).toBe(true)
+    expect(result.equivalentTree).toBe(true)
+    expect(result.requiresReReview).toBe(false)
+    expect(result.errors).toEqual([])
+  })
+
+  it('accepts a lockfile-only delta with explicit registry provenance', () => {
+    const result = evaluateCandidateToFinal({
+      ...differentTrees,
+      changes: lockfileOnlyChanges,
+      lockfileProvenance: provenance,
+      finalLockfileSha256: LOCKFILE_DIGEST,
+    })
+    expect(result.ok).toBe(true)
+    expect(result.equivalentTree).toBe(false)
+    expect(result.lockfileOnly).toBe(true)
+    expect(result.requiresReReview).toBe(false)
+    expect(result.errors).toEqual([])
+  })
+
+  it('accepts a lockfile-only delta through an injected final-lockfile reader', () => {
+    const result = evaluateCandidateToFinal({
+      ...differentTrees,
+      changes: lockfileOnlyChanges,
+      lockfileProvenance: provenance,
+      readFinalLockfileSha256: commit =>
+        commit === FINAL_COMMIT ? LOCKFILE_DIGEST : undefined,
+    })
+    expect(result.ok).toBe(true)
+    expect(result.lockfileOnly).toBe(true)
+    expect(result.errors).toEqual([])
+  })
+
+  it('refuses a lockfile-only delta without provenance', () => {
+    const result = evaluateCandidateToFinal({
+      ...differentTrees,
+      changes: lockfileOnlyChanges,
+      finalLockfileSha256: LOCKFILE_DIGEST,
+    })
+    expect(result.ok).toBe(false)
+    expect(result.errors.join(' ')).toMatch(/registry-install provenance/)
+  })
+
+  it('refuses when the final lockfile digest is missing', () => {
+    const result = evaluateCandidateToFinal({
+      ...differentTrees,
+      changes: lockfileOnlyChanges,
+      lockfileProvenance: provenance,
+    })
+    expect(result.ok).toBe(false)
+    expect(result.errors.join(' ')).toMatch(/neither supplied nor readable/)
+  })
+
+  it('refuses when the provenance digest does not match the final lockfile', () => {
+    const result = evaluateCandidateToFinal({
+      ...differentTrees,
+      changes: lockfileOnlyChanges,
+      lockfileProvenance: provenance,
+      finalLockfileSha256: 'b'.repeat(64),
+    })
+    expect(result.ok).toBe(false)
+    expect(result.errors.join(' ')).toMatch(
+      /!= final commit root pnpm-lock\.yaml/,
+    )
+  })
+
+  it('refuses provenance without a claimed lockfile digest', () => {
+    const result = evaluateCandidateToFinal({
+      ...differentTrees,
+      changes: lockfileOnlyChanges,
+      lockfileProvenance: {
+        ...provenance,
+        lockfileSha256: undefined as never,
+      },
+      finalLockfileSha256: LOCKFILE_DIGEST,
+    })
+    expect(result.ok).toBe(false)
+    expect(result.errors.join(' ')).toMatch(/64-character sha256/)
+  })
+
+  it('refuses an untrusted or malicious registry by default', () => {
+    const malicious: ReadonlyArray<readonly [string, RegExp]> = [
+      ['https://evil.example/', /not a trusted registry/],
+      ['https://registry.npmjs.org.evil.example/', /not a trusted registry/],
+      [
+        'https://registry.npmjs.org@evil.example/',
+        /must not embed credentials/,
+      ],
+    ]
+    for (const [registry, message] of malicious) {
+      const result = evaluateCandidateToFinal({
+        ...differentTrees,
+        changes: lockfileOnlyChanges,
+        lockfileProvenance: { ...provenance, registry },
+        finalLockfileSha256: LOCKFILE_DIGEST,
+      })
+      expect(result.ok, registry).toBe(false)
+      expect(result.errors.join(' ')).toMatch(message)
+    }
+  })
+
+  it('accepts another registry only when it is explicitly allowlisted', () => {
+    const otherRegistry = {
+      ...provenance,
+      registry: 'https://registry.example.com/',
+    }
+    const refused = evaluateCandidateToFinal({
+      ...differentTrees,
+      changes: lockfileOnlyChanges,
+      lockfileProvenance: otherRegistry,
+      finalLockfileSha256: LOCKFILE_DIGEST,
+    })
+    expect(refused.ok).toBe(false)
+    expect(refused.errors.join(' ')).toMatch(/not a trusted registry/)
+
+    const allowed = evaluateCandidateToFinal({
+      ...differentTrees,
+      changes: lockfileOnlyChanges,
+      lockfileProvenance: otherRegistry,
+      finalLockfileSha256: LOCKFILE_DIGEST,
+      trustedRegistries: ['https://registry.example.com/'],
+    })
+    expect(allowed.ok).toBe(true)
+    expect(allowed.lockfileOnly).toBe(true)
+  })
+
+  it('requires a command or generation method in provenance', () => {
+    for (const command of [undefined, '', '   ']) {
+      const result = evaluateCandidateToFinal({
+        ...differentTrees,
+        changes: lockfileOnlyChanges,
+        lockfileProvenance: { ...provenance, command: command as never },
+        finalLockfileSha256: LOCKFILE_DIGEST,
+      })
+      expect(result.ok).toBe(false)
+      expect(result.errors.join(' ')).toMatch(/non-empty command/)
+    }
+  })
+
+  it('fails closed when lockfile provenance is malformed or not a registry install', () => {
+    const invalid: unknown[] = [
+      { ...provenance, kind: 'workspace' },
+      { ...provenance, kind: 'local' },
+      { kind: 'registry-install' },
+      { ...provenance, registry: '' },
+      { ...provenance, registry: 'not a url' },
+      { ...provenance, registry: 'http://registry.npmjs.org/' },
+      { ...provenance, registry: 'https://localhost:4873/' },
+      {
+        ...provenance,
+        registry: [
+          'https://',
+          'user',
+          ':',
+          'pass',
+          '@',
+          'registry.npmjs.org/',
+        ].join(''),
+      },
+      'registry-install',
+    ]
+    for (const lockfileProvenance of invalid) {
+      const result = evaluateCandidateToFinal({
+        ...differentTrees,
+        changes: lockfileOnlyChanges,
+        lockfileProvenance: lockfileProvenance as never,
+        finalLockfileSha256: LOCKFILE_DIGEST,
+      })
+      expect(result.ok, JSON.stringify(lockfileProvenance)).toBe(false)
+      expect(result.errors.length).toBeGreaterThan(0)
+    }
+  })
+
+  it('rejects source changes and requires re-review', () => {
+    const result = evaluateCandidateToFinal({
+      ...differentTrees,
+      changes: [
+        {
+          status: 'modified',
+          path: 'packages/primitives/button/src/index.ts',
+        },
+      ],
+    })
+    expect(result.ok).toBe(false)
+    expect(result.requiresReReview).toBe(true)
+    expect(result.rejectedPaths).toEqual([
+      'packages/primitives/button/src/index.ts',
+    ])
+    expect(result.errors.join(' ')).toMatch(/re-review/)
+  })
+
+  it('rejects build configuration changes', () => {
+    for (const changed of [
+      'vite.config.ts',
+      'rolldown.config.ts',
+      'tsconfig.json',
+      'pnpm-workspace.yaml',
+      'scripts/release/config.ts',
+    ]) {
+      const result = evaluateCandidateToFinal({
+        ...differentTrees,
+        changes: [{ status: 'modified', path: changed }],
+      })
+      expect(result.ok, changed).toBe(false)
+      expect(result.requiresReReview).toBe(true)
+      expect(result.rejectedPaths).toEqual([changed])
+      expect(result.errors.join(' ')).toMatch(/re-review/)
+    }
+  })
+
+  it('rejects package.json dependency and lifecycle-script changes', () => {
+    for (const changed of [
+      'package.json',
+      'packages/primitives/button/package.json',
+    ]) {
+      const result = evaluateCandidateToFinal({
+        ...differentTrees,
+        changes: [{ status: 'modified', path: changed }],
+      })
+      expect(result.ok, changed).toBe(false)
+      expect(result.requiresReReview).toBe(true)
+      expect(result.errors.join(' ')).toMatch(
+        /dependency ranges or lifecycle scripts/,
+      )
+    }
+  })
+
+  it('rejects a lockfile delta mixed with source changes even with provenance', () => {
+    const result = evaluateCandidateToFinal({
+      ...differentTrees,
+      changes: [
+        { status: 'modified', path: 'pnpm-lock.yaml' },
+        { status: 'modified', path: 'src/main.ts' },
+      ],
+      lockfileProvenance: provenance,
+      finalLockfileSha256: LOCKFILE_DIGEST,
+    })
+    expect(result.ok).toBe(false)
+    expect(result.lockfileOnly).toBe(false)
+    expect(result.requiresReReview).toBe(true)
+    expect(result.rejectedPaths).toEqual(['src/main.ts'])
+  })
+
+  it('rejects nested lockfiles and lockfile deletions', () => {
+    const nested = evaluateCandidateToFinal({
+      ...differentTrees,
+      changes: [{ status: 'modified', path: 'examples/app/pnpm-lock.yaml' }],
+      lockfileProvenance: provenance,
+    })
+    expect(nested.ok).toBe(false)
+    expect(nested.errors.join(' ')).toMatch(/nested lockfile/)
+
+    const deleted = evaluateCandidateToFinal({
+      ...differentTrees,
+      changes: [{ status: 'deleted', path: 'pnpm-lock.yaml' }],
+      lockfileProvenance: provenance,
+    })
+    expect(deleted.ok).toBe(false)
+    expect(deleted.errors.join(' ')).toMatch(/not an allowed modification/)
+  })
+
+  it('refuses a differing tree with no path-level diff', () => {
+    const result = evaluateCandidateToFinal(differentTrees)
+    expect(result.ok).toBe(false)
+    expect(result.errors.join(' ')).toMatch(/no path-level diff/)
+  })
+
+  it('refuses contradictory or malformed diff input', () => {
+    const sameTreeWithChanges = evaluateCandidateToFinal({
+      candidate: { commit: CANDIDATE_COMMIT, tree: CANDIDATE_TREE },
+      final: { commit: FINAL_COMMIT, tree: CANDIDATE_TREE },
+      changes: [{ status: 'modified', path: 'src/main.ts' }],
+    })
+    expect(sameTreeWithChanges.ok).toBe(false)
+    expect(sameTreeWithChanges.errors.join(' ')).toMatch(/contradictory/)
+
+    const unknownStatus = evaluateCandidateToFinal({
+      ...differentTrees,
+      changes: [{ status: 'unknown-status', path: 'src/main.ts' } as never],
+    })
+    expect(unknownStatus.ok).toBe(false)
+
+    const traversal = evaluateCandidateToFinal({
+      ...differentTrees,
+      changes: [{ status: 'modified', path: '../outside.ts' }],
+    })
+    expect(traversal.ok).toBe(false)
+  })
+
+  it(
+    'reads path-level diffs from real git commits and applies the rule',
+    { timeout: 120_000 },
+    () => {
+      const root = temporary('zeus-ui-candidate-final-')
+      initRepo(root)
+      fs.mkdirSync(path.join(root, 'packages/a/src'), { recursive: true })
+      fs.writeFileSync(
+        path.join(root, 'packages/a/src/index.ts'),
+        'export const a = 1\n',
+      )
+      const candidateLockfile = 'lockfileVersion: 9.0\n'
+      fs.writeFileSync(path.join(root, 'pnpm-lock.yaml'), candidateLockfile)
+      git(root, ['add', '-A'])
+      git(root, ['commit', '-qm', 'candidate'])
+      const candidate = git(root, ['rev-parse', 'HEAD'])
+
+      git(root, ['commit', '--allow-empty', '-qm', 'equivalent tree'])
+      const equivalent = git(root, ['rev-parse', 'HEAD'])
+      const sameTree = evaluateCandidateToFinalFromGit({
+        uiRoot: root,
+        candidateCommit: candidate,
+        finalCommit: equivalent,
+      })
+      expect(sameTree.ok).toBe(true)
+      expect(sameTree.equivalentTree).toBe(true)
+
+      const finalLockfile = 'lockfileVersion: 9.0\n# registry install\n'
+      fs.writeFileSync(path.join(root, 'pnpm-lock.yaml'), finalLockfile)
+      const finalDigest = createHash('sha256')
+        .update(finalLockfile)
+        .digest('hex')
+      const gitProvenance = {
+        ...provenance,
+        lockfileSha256: finalDigest,
+      }
+      git(root, ['add', 'pnpm-lock.yaml'])
+      git(root, ['commit', '-qm', 'lockfile only'])
+      const lockfileOnly = git(root, ['rev-parse', 'HEAD'])
+      const noProvenance = evaluateCandidateToFinalFromGit({
+        uiRoot: root,
+        candidateCommit: candidate,
+        finalCommit: lockfileOnly,
+      })
+      expect(noProvenance.ok).toBe(false)
+      const wrongDigest = evaluateCandidateToFinalFromGit({
+        uiRoot: root,
+        candidateCommit: candidate,
+        finalCommit: lockfileOnly,
+        lockfileProvenance: provenance,
+      })
+      expect(wrongDigest.ok).toBe(false)
+      expect(wrongDigest.errors.join(' ')).toMatch(
+        /!= final commit root pnpm-lock\.yaml/,
+      )
+      const lockfileAllowed = evaluateCandidateToFinalFromGit({
+        uiRoot: root,
+        candidateCommit: candidate,
+        finalCommit: lockfileOnly,
+        lockfileProvenance: gitProvenance,
+      })
+      expect(lockfileAllowed.ok).toBe(true)
+      expect(lockfileAllowed.lockfileOnly).toBe(true)
+
+      fs.writeFileSync(
+        path.join(root, 'packages/a/src/index.ts'),
+        'export const a = 2\n',
+      )
+      git(root, ['add', '-A'])
+      git(root, ['commit', '-qm', 'source change'])
+      const sourceChanged = git(root, ['rev-parse', 'HEAD'])
+      const rejected = evaluateCandidateToFinalFromGit({
+        uiRoot: root,
+        candidateCommit: candidate,
+        finalCommit: sourceChanged,
+        lockfileProvenance: gitProvenance,
+      })
+      expect(rejected.ok).toBe(false)
+      expect(rejected.requiresReReview).toBe(true)
+      expect(rejected.rejectedPaths).toEqual(['packages/a/src/index.ts'])
+
+      git(root, ['mv', 'packages/a/src/index.ts', 'packages/a/src/main.ts'])
+      git(root, ['commit', '-qm', 'rename source'])
+      const renamed = git(root, ['rev-parse', 'HEAD'])
+      const renameResult = evaluateCandidateToFinalFromGit({
+        uiRoot: root,
+        candidateCommit: sourceChanged,
+        finalCommit: renamed,
+      })
+      expect(renameResult.ok).toBe(false)
+      expect(renameResult.requiresReReview).toBe(true)
+      expect(renameResult.rejectedPaths).toEqual(['packages/a/src/main.ts'])
+      expect(renameResult.errors.join(' ')).toMatch(
+        /from packages\/a\/src\/index\.ts/,
+      )
+
+      const missing = evaluateCandidateToFinalFromGit({
+        uiRoot: root,
+        candidateCommit: 'f'.repeat(40),
+        finalCommit: equivalent,
+      })
+      expect(missing.ok).toBe(false)
+      expect(missing.errors.join(' ')).toMatch(/could not compare/)
+    },
+  )
+})
+
+describe('candidate to final CLI', () => {
+  function capture(argv: string[]): {
+    readonly exitCode: number
+    readonly stdout: string
+    readonly stderr: string
+  } {
+    const stdout: string[] = []
+    const stderr: string[] = []
+    const exitCode = runCli(argv, {
+      stdout: line => stdout.push(line),
+      stderr: line => stderr.push(line),
+    })
+    return {
+      exitCode,
+      stdout: stdout.join('\n'),
+      stderr: stderr.join('\n'),
+    }
+  }
+
+  it(
+    'parses candidate-final flags, writes the report and returns exit codes',
+    { timeout: 120_000 },
+    () => {
+      const root = temporary('zeus-ui-candidate-final-cli-')
+      initRepo(root)
+      fs.mkdirSync(path.join(root, 'packages/a/src'), { recursive: true })
+      fs.writeFileSync(
+        path.join(root, 'packages/a/src/index.ts'),
+        'export const a = 1\n',
+      )
+      fs.writeFileSync(
+        path.join(root, 'pnpm-lock.yaml'),
+        'lockfileVersion: 9.0\n',
+      )
+      git(root, ['add', '-A'])
+      git(root, ['commit', '-qm', 'candidate'])
+      const candidate = git(root, ['rev-parse', 'HEAD'])
+
+      const finalLockfile = 'lockfileVersion: 9.0\n# registry install\n'
+      fs.writeFileSync(path.join(root, 'pnpm-lock.yaml'), finalLockfile)
+      git(root, ['add', 'pnpm-lock.yaml'])
+      git(root, ['commit', '-qm', 'lockfile only'])
+      const finalLockfileCommit = git(root, ['rev-parse', 'HEAD'])
+      const digest = createHash('sha256').update(finalLockfile).digest('hex')
+      const provenance = {
+        kind: 'registry-install',
+        registry: 'https://registry.npmjs.org/',
+        command: 'pnpm install --no-frozen-lockfile',
+        lockfileSha256: digest,
+      }
+      const provenanceJson = JSON.stringify(provenance)
+
+      const partial = capture([
+        '--candidate-commit',
+        candidate,
+        '--ui-root',
+        root,
+      ])
+      expect(partial.exitCode).toBe(2)
+      expect(partial.stderr).toMatch(/must be provided together/)
+
+      const badJson = capture([
+        '--candidate-commit',
+        candidate,
+        '--final-commit',
+        finalLockfileCommit,
+        '--lockfile-provenance',
+        '{bad',
+        '--ui-root',
+        root,
+      ])
+      expect(badJson.exitCode).toBe(2)
+      expect(badJson.stderr).toMatch(/valid JSON/)
+
+      const missingDiff = capture([
+        '--candidate-commit',
+        candidate,
+        '--final-commit',
+        'f'.repeat(40),
+        '--ui-root',
+        root,
+      ])
+      expect(missingDiff.exitCode).toBe(1)
+
+      const noProvenance = capture([
+        '--candidate-commit',
+        candidate,
+        '--final-commit',
+        finalLockfileCommit,
+        '--ui-root',
+        root,
+      ])
+      expect(noProvenance.exitCode).toBe(1)
+      expect(noProvenance.stderr).toMatch(/registry-install provenance/)
+
+      const malicious = capture([
+        '--candidate-commit',
+        candidate,
+        '--final-commit',
+        finalLockfileCommit,
+        '--ui-root',
+        root,
+        '--lockfile-provenance',
+        JSON.stringify({ ...provenance, registry: 'https://evil.example/' }),
+      ])
+      expect(malicious.exitCode).toBe(1)
+      expect(malicious.stderr).toMatch(/not a trusted registry/)
+
+      const internalProvenance = JSON.stringify({
+        ...provenance,
+        registry: 'https://registry.example.com/',
+      })
+      const internalRefused = capture([
+        '--candidate-commit',
+        candidate,
+        '--final-commit',
+        finalLockfileCommit,
+        '--ui-root',
+        root,
+        '--lockfile-provenance',
+        internalProvenance,
+      ])
+      expect(internalRefused.exitCode).toBe(1)
+      expect(internalRefused.stderr).toMatch(/not a trusted registry/)
+
+      const internalAllowed = capture([
+        '--candidate-commit',
+        candidate,
+        '--final-commit',
+        finalLockfileCommit,
+        '--ui-root',
+        root,
+        '--lockfile-provenance',
+        internalProvenance,
+        '--trusted-registry',
+        'https://registry.example.com/',
+      ])
+      expect(internalAllowed.exitCode).toBe(0)
+
+      const out = path.join(root, 'temp/candidate-final.json')
+      const ok = capture([
+        '--candidate-commit',
+        candidate,
+        '--final-commit',
+        finalLockfileCommit,
+        '--lockfile-provenance',
+        provenanceJson,
+        '--version',
+        '0.0.0-test',
+        '--out',
+        out,
+        '--ui-root',
+        root,
+      ])
+      expect(ok.exitCode).toBe(0)
+      expect(ok.stdout).toMatch(/passed \(root pnpm-lock\.yaml only/)
+      const report = JSON.parse(fs.readFileSync(out, 'utf8')) as Record<
+        string,
+        unknown
+      >
+      expect(report.schema).toBe('zeus.ui-candidate-final-report/v1')
+      expect(report.mode).toBe('candidate-final')
+      expect(report.ok).toBe(true)
+      expect(report.version).toBe('0.0.0-test')
+      expect(report.lockfileOnly).toBe(true)
+      expect(report.candidateCommit).toBe(candidate)
+
+      fs.writeFileSync(
+        path.join(root, 'packages/a/src/index.ts'),
+        'export const a = 2\n',
+      )
+      git(root, ['add', '-A'])
+      git(root, ['commit', '-qm', 'source change'])
+      const sourceCommit = git(root, ['rev-parse', 'HEAD'])
+      const rejectedOut = path.join(root, 'temp/candidate-final-rejected.json')
+      const rejected = capture([
+        '--candidate-commit',
+        candidate,
+        '--final-commit',
+        sourceCommit,
+        '--lockfile-provenance',
+        provenanceJson,
+        '--out',
+        rejectedOut,
+        '--ui-root',
+        root,
+      ])
+      expect(rejected.exitCode).toBe(1)
+      expect(rejected.stderr).toMatch(/re-review/)
+      const rejectedReport = JSON.parse(
+        fs.readFileSync(rejectedOut, 'utf8'),
+      ) as Record<string, unknown>
+      expect(rejectedReport.ok).toBe(false)
+      expect(rejectedReport.requiresReReview).toBe(true)
+      expect(rejectedReport.rejectedPaths).toContain('packages/a/src/index.ts')
+    },
+  )
 })

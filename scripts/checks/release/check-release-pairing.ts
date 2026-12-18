@@ -4,6 +4,10 @@ import type {
   PairingAmendment,
   TagLookup,
 } from '../../release/pairing-amendment'
+import type {
+  CandidateFinalResult,
+  RegistryLockfileProvenance,
+} from './candidate-final'
 /**
  * Immutable Core/UI pairing for a Zeus UI release — Core-anchored.
  *
@@ -60,6 +64,7 @@ import type {
 import { Buffer } from 'node:buffer'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
+
 import {
   existsSync,
   mkdirSync,
@@ -69,7 +74,6 @@ import {
 } from 'node:fs'
 
 import path from 'node:path'
-
 import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
 import pc from 'picocolors'
@@ -84,6 +88,27 @@ import {
 import { planPairing } from '../../release/release-protocol'
 import { resolveWorkspaceZeusVersion } from '../../release/zeus-alignment-contract'
 import { listZeusDependencyManifests } from '../../release/zeus-dependency-manifests'
+import {
+  evaluateCandidateToFinal,
+  readLockfileSha256AtCommit,
+  readUiCandidateDiff,
+} from './candidate-final'
+
+export {
+  evaluateCandidateToFinal,
+  evaluateCandidateToFinalFromGit,
+  readLockfileSha256AtCommit,
+  readUiCandidateDiff,
+} from './candidate-final'
+export type {
+  CandidateFinalInput,
+  CandidateFinalResult,
+  RegistryLockfileProvenance,
+  UiCandidateDiffLookup,
+  UiCommitSnapshot,
+  UiTreeChange,
+  UiTreeChangeStatus,
+} from './candidate-final'
 
 /**
  * The shape of **Core's** record, which is the authority.
@@ -1924,34 +1949,220 @@ function readCoreSource(
   return value as (typeof CORE_SOURCES)[number]
 }
 
-function main(): void {
-  const { values } = parseArgs({
-    options: {
-      'ui-root': { type: 'string', default: process.cwd() },
-      version: { type: 'string' },
-      'core-version': { type: 'string' },
-      'expected-core-commit': { type: 'string' },
-      'release-sha': { type: 'string' },
-      online: { type: 'boolean', default: false },
-      out: { type: 'string' },
-      /*
-       * Which repository an amendment's replacement commit must exist on.
-       * Defaults to the canonical UI repository; named here so a fork or a
-       * renamed repository reads correctly rather than silently checking the
-       * wrong place.
-       */
-      'ui-repository': { type: 'string' },
-      /*
-       * The acceptance coverage contract, as JSON.
-       *
-       * A file rather than flags: the template list and package inventory are
-       * generated from the release tree, and typing them on a command line is
-       * how one of them silently goes missing.
-       */
-      coverage: { type: 'string' },
-      'core-source': { type: 'string' },
-    },
-  })
+export const CANDIDATE_FINAL_REPORT_SCHEMA = 'zeus.ui-candidate-final-report/v1'
+
+export interface CandidateFinalReport {
+  readonly schema: typeof CANDIDATE_FINAL_REPORT_SCHEMA
+  readonly mode: 'candidate-final'
+  readonly ok: boolean
+  readonly version: string | null
+  readonly candidateCommit: string
+  readonly finalCommit: string
+  readonly equivalentTree: boolean
+  readonly lockfileOnly: boolean
+  readonly requiresReReview: boolean
+  readonly rejectedPaths: readonly string[]
+  readonly errors: readonly string[]
+  readonly verifiedAt: string
+}
+
+export interface CliIo {
+  readonly stdout: (line: string) => void
+  readonly stderr: (line: string) => void
+}
+
+const DEFAULT_CLI_IO: CliIo = {
+  stdout: line => console.log(line),
+  stderr: line => console.error(line),
+}
+
+function parseCliArgs(argv: readonly string[], io: CliIo) {
+  try {
+    return parseArgs({
+      args: [...argv],
+      options: {
+        'ui-root': { type: 'string', default: process.cwd() },
+        version: { type: 'string' },
+        'core-version': { type: 'string' },
+        'expected-core-commit': { type: 'string' },
+        'release-sha': { type: 'string' },
+        online: { type: 'boolean', default: false },
+        out: { type: 'string' },
+        'candidate-commit': { type: 'string' },
+        'final-commit': { type: 'string' },
+        'lockfile-provenance': { type: 'string' },
+        'trusted-registry': { type: 'string', multiple: true },
+        /*
+         * Which repository an amendment's replacement commit must exist on.
+         * Defaults to the canonical UI repository; named here so a fork or a
+         * renamed repository reads correctly rather than silently checking the
+         * wrong place.
+         */
+        'ui-repository': { type: 'string' },
+        /*
+         * The acceptance coverage contract, as JSON.
+         *
+         * A file rather than flags: the template list and package inventory are
+         * generated from the release tree, and typing them on a command line is
+         * how one of them silently goes missing.
+         */
+        coverage: { type: 'string' },
+        'core-source': { type: 'string' },
+      },
+    })
+  } catch (error) {
+    io.stderr(
+      `invalid arguments: ${error instanceof Error ? error.message : String(error)}`,
+    )
+    return undefined
+  }
+}
+
+function runCandidateFinalCheck(input: {
+  readonly uiRoot: string
+  readonly candidateCommit: string
+  readonly finalCommit: string
+  readonly lockfileProvenanceRaw: string | undefined
+  readonly trustedRegistries: readonly string[] | undefined
+  readonly uiVersion: string | undefined
+  readonly out: string | undefined
+  readonly io: CliIo
+}): number {
+  let lockfileProvenance: RegistryLockfileProvenance | undefined
+  if (input.lockfileProvenanceRaw !== undefined) {
+    let parsed: unknown
+    try {
+      parsed = JSON.parse(input.lockfileProvenanceRaw)
+    } catch (error) {
+      input.io.stderr(
+        `--lockfile-provenance must be valid JSON: ${error instanceof Error ? error.message : String(error)}`,
+      )
+      return 2
+    }
+    lockfileProvenance = parsed as RegistryLockfileProvenance
+  }
+
+  const lookup = readUiCandidateDiff(
+    input.uiRoot,
+    input.candidateCommit,
+    input.finalCommit,
+  )
+  let result: CandidateFinalResult
+  if (lookup.state !== 'FOUND') {
+    result = {
+      ok: false,
+      equivalentTree: false,
+      lockfileOnly: false,
+      requiresReReview: false,
+      rejectedPaths: [],
+      errors: [
+        `could not compare candidate ${input.candidateCommit} to final ${input.finalCommit}: ${lookup.message}`,
+      ],
+    }
+  } else {
+    result = evaluateCandidateToFinal({
+      candidate: lookup.candidate,
+      final: lookup.final,
+      changes: lookup.changes,
+      ...(lockfileProvenance === undefined ? {} : { lockfileProvenance }),
+      ...(input.trustedRegistries === undefined
+        ? {}
+        : { trustedRegistries: input.trustedRegistries }),
+      readFinalLockfileSha256: commit =>
+        readLockfileSha256AtCommit(input.uiRoot, commit),
+    })
+  }
+
+  for (const error of result.errors) input.io.stderr(pc.red(error))
+
+  if (input.out !== undefined) {
+    const report: CandidateFinalReport = {
+      schema: CANDIDATE_FINAL_REPORT_SCHEMA,
+      mode: 'candidate-final',
+      ok: result.ok,
+      version: input.uiVersion ?? null,
+      candidateCommit: input.candidateCommit,
+      finalCommit: input.finalCommit,
+      equivalentTree: result.equivalentTree,
+      lockfileOnly: result.lockfileOnly,
+      requiresReReview: result.requiresReReview,
+      rejectedPaths: result.rejectedPaths,
+      errors: result.errors,
+      verifiedAt: new Date().toISOString(),
+    }
+    mkdirSync(path.dirname(input.out), { recursive: true })
+    writeFileSync(input.out, `${JSON.stringify(report, null, 2)}\n`)
+    input.io.stdout(
+      pc.dim(`wrote ${input.out} (candidate-final, ok=${report.ok})`),
+    )
+  }
+
+  if (result.ok) {
+    input.io.stdout(
+      pc.green(
+        `UI candidate ${input.candidateCommit} -> final ${input.finalCommit} passed (${
+          result.equivalentTree
+            ? 'equivalent tree'
+            : 'root pnpm-lock.yaml only; registry provenance bound to final lockfile digest'
+        })`,
+      ),
+    )
+    return 0
+  }
+  return 1
+}
+
+export function runCli(
+  argv: readonly string[],
+  io: CliIo = DEFAULT_CLI_IO,
+): number {
+  const parsed = parseCliArgs(argv, io)
+  if (parsed === undefined) return 2
+  const { values } = parsed
+
+  const candidateCommit = values['candidate-commit']
+  const finalCommit = values['final-commit']
+  if ((candidateCommit === undefined) !== (finalCommit === undefined)) {
+    io.stderr(
+      'usage: --candidate-commit and --final-commit must be provided together',
+    )
+    return 2
+  }
+  if (candidateCommit !== undefined && finalCommit !== undefined) {
+    if (
+      values.online ||
+      values['release-sha'] !== undefined ||
+      values['expected-core-commit'] !== undefined
+    ) {
+      io.stderr(
+        '--candidate-commit/--final-commit cannot be combined with --online, --release-sha or --expected-core-commit',
+      )
+      return 2
+    }
+    return runCandidateFinalCheck({
+      uiRoot: path.resolve(values['ui-root'] ?? '.'),
+      candidateCommit,
+      finalCommit,
+      lockfileProvenanceRaw: values['lockfile-provenance'],
+      trustedRegistries: values['trusted-registry'],
+      uiVersion: values.version,
+      out: values.out,
+      io,
+    })
+  }
+  if (values['lockfile-provenance'] !== undefined) {
+    io.stderr(
+      '--lockfile-provenance requires --candidate-commit and --final-commit',
+    )
+    return 2
+  }
+  if (values['trusted-registry'] !== undefined) {
+    io.stderr(
+      '--trusted-registry requires --candidate-commit and --final-commit',
+    )
+    return 2
+  }
+
   /*
    * Both versions default to the workspace, so `pnpm check:release-pairing`
    * works from the precheck with no arguments. Requiring them made the
@@ -1969,11 +2180,10 @@ function main(): void {
     resolveWorkspaceCoreVersion(path.resolve(values['ui-root'] ?? '.'))
 
   if (!uiVersion) {
-    console.error(
+    io.stderr(
       'usage: check-release-pairing --version <v> [--core-version <v>] [--ui-root <path>] [--online --release-sha <sha>] [--out <file>]',
     )
-    process.exitCode = 2
-    return
+    return 2
   }
   if (values.online && !values['release-sha']) {
     /*
@@ -1982,15 +2192,13 @@ function main(): void {
      * disagrees with `''` produces a confusing message. Refusing here names the
      * omission instead.
      */
-    console.error('usage: --online requires --release-sha <40-character SHA>')
-    process.exitCode = 2
-    return
+    io.stderr('usage: --online requires --release-sha <40-character SHA>')
+    return 2
   }
 
   if (values['expected-core-commit'] !== undefined && !values.online) {
-    console.error('--expected-core-commit requires --online')
-    process.exitCode = 2
-    return
+    io.stderr('--expected-core-commit requires --online')
+    return 2
   }
 
   const uiRoot = path.resolve(values['ui-root'] ?? '.')
@@ -2003,21 +2211,19 @@ function main(): void {
   const tags = distTagPins(uiRoot)
   if (tags.length > 0 && values['core-version'] === undefined) {
     const specs = [...new Set(tags.map(tag => tag.spec))].sort()
-    console.error(
+    io.stderr(
       `The workspace pins ${tags.length} @zeus-js package(s) to a dist-tag (${specs.join(', ')}), ` +
         'which names no release to pair against. Pass --core-version with the exact version ' +
         'this tree was verified against, or pin the workspace to that version.',
     )
-    process.exitCode = 2
-    return
+    return 2
   }
 
   if (!coreVersion) {
-    console.error(
+    io.stderr(
       'No Core version could be resolved from the workspace pins; pass --core-version',
     )
-    process.exitCode = 2
-    return
+    return 2
   }
 
   const coverage = readCoverage(values.coverage)
@@ -2051,7 +2257,7 @@ function main(): void {
       ? evaluated
       : compareExpectedCoreCommit(evaluated, values['expected-core-commit'])
 
-  for (const error of result.errors) console.error(pc.red(error))
+  for (const error of result.errors) io.stderr(pc.red(error))
 
   if (values.out) {
     /*
@@ -2079,18 +2285,22 @@ function main(): void {
         : {}),
     })
     writePairingReport(values.out, report)
-    console.log(pc.dim(`wrote ${values.out} (${report.mode}, ok=${report.ok})`))
+    io.stdout(pc.dim(`wrote ${values.out} (${report.mode}, ok=${report.ok})`))
   }
 
   if (result.ok) {
-    console.log(
+    io.stdout(
       pc.green(
         `UI release pairing ${uiVersion} passed (${result.channel}${values.online ? ', online' : ', static'})`,
       ),
     )
-  } else {
-    process.exitCode = 1
+    return 0
   }
+  return 1
+}
+
+function main(): void {
+  process.exitCode = runCli(process.argv.slice(2))
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {

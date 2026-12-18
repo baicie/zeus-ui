@@ -43,38 +43,38 @@ importers:
         specifier: ^6.0.7
         version: 6.0.7(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/bundler-plugin':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(rolldown@1.1.2)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(rolldown@1.1.2)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/compiler':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/component-analyzer':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/component-dts':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/output-icons':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(react@18.3.1)(rolldown@1.1.2)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(react@18.3.1)(rolldown@1.1.2)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/output-react-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(rolldown@1.1.2)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(rolldown@1.1.2)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/output-vue-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.1.2)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.1.2)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/output-wc':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(rolldown@1.1.2)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(rolldown@1.1.2)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/runtime-dom':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/signal':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       axe-core:
         specifier: 4.14.0
         version: 4.14.0
@@ -373,11 +373,11 @@ importers:
   examples/ai-workbench:
     dependencies:
       '@zeus-js/runtime-dom':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-web/ai-adapters':
         specifier: workspace:*
         version: link:../../packages/ai-adapters
@@ -432,20 +432,20 @@ importers:
   examples/headless:
     dependencies:
       '@zeus-js/output-react-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/output-vue-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/runtime-dom':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/web-c-runtime':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       react:
         specifier: '>=18 || >=19'
         version: 19.2.7
@@ -463,14 +463,14 @@ importers:
         specifier: ^6.0.7
         version: 6.0.7(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/component-dts':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/vite-plugin':
         specifier: 0.0.5
         version: 0.0.5(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/web-c':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(lightningcss@1.33.0)(postcss-load-config@6.0.1(jiti@2.7.0)(postcss@8.5.31)(tsx@4.22.4)(yaml@2.9.0))(postcss@8.5.31)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(lightningcss@1.33.0)(postcss-load-config@6.0.1(jiti@2.7.0)(postcss@8.5.31)(tsx@4.22.4)(yaml@2.9.0))(postcss@8.5.31)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       rollup:
         specifier: ^4.62.2
         version: 4.62.2
@@ -484,14 +484,14 @@ importers:
   examples/headless-demo:
     dependencies:
       '@zeus-js/runtime-dom':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/web-c-runtime':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-ui/headless':
         specifier: workspace:*
         version: link:../headless
@@ -1124,20 +1124,20 @@ importers:
   packages/advanced/agent-console:
     dependencies:
       '@zeus-js/output-react-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/output-vue-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/runtime-dom':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/web-c-runtime':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-web/chat':
         specifier: workspace:*
         version: link:../chat
@@ -1160,20 +1160,20 @@ importers:
   packages/advanced/chat:
     dependencies:
       '@zeus-js/output-react-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/output-vue-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/runtime-dom':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/web-c-runtime':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-web/virtual':
         specifier: workspace:*
         version: link:../virtual
@@ -1190,20 +1190,20 @@ importers:
   packages/advanced/data-grid:
     dependencies:
       '@zeus-js/output-react-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/output-vue-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/runtime-dom':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/web-c-runtime':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-web/virtual':
         specifier: workspace:*
         version: link:../virtual
@@ -1227,20 +1227,20 @@ importers:
   packages/advanced/revogrid-adapter:
     dependencies:
       '@zeus-js/output-react-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/output-vue-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/runtime-dom':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/web-c-runtime':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-web/data-grid':
         specifier: workspace:*
         version: link:../data-grid
@@ -1257,20 +1257,20 @@ importers:
   packages/advanced/virtual:
     dependencies:
       '@zeus-js/output-react-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/output-vue-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/runtime-dom':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/web-c-runtime':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-web/zeus-compat':
         specifier: workspace:*
         version: link:../../zeus-compat
@@ -1471,8 +1471,8 @@ importers:
   packages/icons:
     dependencies:
       '@zeus-js/output-icons':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       react:
         specifier: '>=18 || >=19'
         version: 19.2.7
@@ -1483,20 +1483,20 @@ importers:
   packages/primitives/accordion:
     dependencies:
       '@zeus-js/output-react-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/output-vue-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/runtime-dom':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/web-c-runtime':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-web/zeus-compat':
         specifier: workspace:*
         version: link:../../zeus-compat
@@ -1510,20 +1510,20 @@ importers:
   packages/primitives/alert:
     dependencies:
       '@zeus-js/output-react-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/output-vue-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/runtime-dom':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/web-c-runtime':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-web/zeus-compat':
         specifier: workspace:*
         version: link:../../zeus-compat
@@ -1537,20 +1537,20 @@ importers:
   packages/primitives/avatar:
     dependencies:
       '@zeus-js/output-react-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/output-vue-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/runtime-dom':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/web-c-runtime':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-web/zeus-compat':
         specifier: workspace:*
         version: link:../../zeus-compat
@@ -1564,20 +1564,20 @@ importers:
   packages/primitives/badge:
     dependencies:
       '@zeus-js/output-react-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/output-vue-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/runtime-dom':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/web-c-runtime':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-web/zeus-compat':
         specifier: workspace:*
         version: link:../../zeus-compat
@@ -1591,20 +1591,20 @@ importers:
   packages/primitives/button:
     dependencies:
       '@zeus-js/output-react-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/output-vue-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/runtime-dom':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/web-c-runtime':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-web/zeus-compat':
         specifier: workspace:*
         version: link:../../zeus-compat
@@ -1618,20 +1618,20 @@ importers:
   packages/primitives/card:
     dependencies:
       '@zeus-js/output-react-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/output-vue-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/runtime-dom':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/web-c-runtime':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-web/zeus-compat':
         specifier: workspace:*
         version: link:../../zeus-compat
@@ -1645,20 +1645,20 @@ importers:
   packages/primitives/checkbox:
     dependencies:
       '@zeus-js/output-react-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/output-vue-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/runtime-dom':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/web-c-runtime':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-web/zeus-compat':
         specifier: workspace:*
         version: link:../../zeus-compat
@@ -1672,20 +1672,20 @@ importers:
   packages/primitives/collapsible:
     dependencies:
       '@zeus-js/output-react-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/output-vue-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/runtime-dom':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/web-c-runtime':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-web/zeus-compat':
         specifier: workspace:*
         version: link:../../zeus-compat
@@ -1699,20 +1699,20 @@ importers:
   packages/primitives/dialog:
     dependencies:
       '@zeus-js/output-react-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/output-vue-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/runtime-dom':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/web-c-runtime':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-web/zeus-compat':
         specifier: workspace:*
         version: link:../../zeus-compat
@@ -1726,20 +1726,20 @@ importers:
   packages/primitives/dropdown-menu:
     dependencies:
       '@zeus-js/output-react-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/output-vue-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/runtime-dom':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/web-c-runtime':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-web/zeus-compat':
         specifier: workspace:*
         version: link:../../zeus-compat
@@ -1753,20 +1753,20 @@ importers:
   packages/primitives/form-field:
     dependencies:
       '@zeus-js/output-react-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/output-vue-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/runtime-dom':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/web-c-runtime':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-web/zeus-compat':
         specifier: workspace:*
         version: link:../../zeus-compat
@@ -1780,20 +1780,20 @@ importers:
   packages/primitives/input:
     dependencies:
       '@zeus-js/output-react-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/output-vue-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/runtime-dom':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/web-c-runtime':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-web/zeus-compat':
         specifier: workspace:*
         version: link:../../zeus-compat
@@ -1807,20 +1807,20 @@ importers:
   packages/primitives/label:
     dependencies:
       '@zeus-js/output-react-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/output-vue-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/runtime-dom':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/web-c-runtime':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-web/zeus-compat':
         specifier: workspace:*
         version: link:../../zeus-compat
@@ -1834,20 +1834,20 @@ importers:
   packages/primitives/popover:
     dependencies:
       '@zeus-js/output-react-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/output-vue-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/runtime-dom':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/web-c-runtime':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-web/zeus-compat':
         specifier: workspace:*
         version: link:../../zeus-compat
@@ -1861,20 +1861,20 @@ importers:
   packages/primitives/progress:
     dependencies:
       '@zeus-js/output-react-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/output-vue-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/runtime-dom':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/web-c-runtime':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-web/zeus-compat':
         specifier: workspace:*
         version: link:../../zeus-compat
@@ -1888,20 +1888,20 @@ importers:
   packages/primitives/radio-group:
     dependencies:
       '@zeus-js/output-react-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/output-vue-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/runtime-dom':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/web-c-runtime':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-web/zeus-compat':
         specifier: workspace:*
         version: link:../../zeus-compat
@@ -1915,20 +1915,20 @@ importers:
   packages/primitives/select:
     dependencies:
       '@zeus-js/output-react-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/output-vue-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/runtime-dom':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/web-c-runtime':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-web/zeus-compat':
         specifier: workspace:*
         version: link:../../zeus-compat
@@ -1942,20 +1942,20 @@ importers:
   packages/primitives/separator:
     dependencies:
       '@zeus-js/output-react-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/output-vue-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/runtime-dom':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/web-c-runtime':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-web/zeus-compat':
         specifier: workspace:*
         version: link:../../zeus-compat
@@ -1969,20 +1969,20 @@ importers:
   packages/primitives/skeleton:
     dependencies:
       '@zeus-js/output-react-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/output-vue-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/runtime-dom':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/web-c-runtime':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-web/zeus-compat':
         specifier: workspace:*
         version: link:../../zeus-compat
@@ -1996,20 +1996,20 @@ importers:
   packages/primitives/switch:
     dependencies:
       '@zeus-js/output-react-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/output-vue-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/runtime-dom':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/web-c-runtime':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-web/zeus-compat':
         specifier: workspace:*
         version: link:../../zeus-compat
@@ -2023,20 +2023,20 @@ importers:
   packages/primitives/tabs:
     dependencies:
       '@zeus-js/output-react-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/output-vue-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/runtime-dom':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/web-c-runtime':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-web/zeus-compat':
         specifier: workspace:*
         version: link:../../zeus-compat
@@ -2050,20 +2050,20 @@ importers:
   packages/primitives/textarea:
     dependencies:
       '@zeus-js/output-react-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/output-vue-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/runtime-dom':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/web-c-runtime':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-web/zeus-compat':
         specifier: workspace:*
         version: link:../../zeus-compat
@@ -2077,20 +2077,20 @@ importers:
   packages/primitives/toast:
     dependencies:
       '@zeus-js/output-react-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/output-vue-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/runtime-dom':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/web-c-runtime':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-web/zeus-compat':
         specifier: workspace:*
         version: link:../../zeus-compat
@@ -2104,20 +2104,20 @@ importers:
   packages/primitives/tooltip:
     dependencies:
       '@zeus-js/output-react-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
       '@zeus-js/output-vue-wrapper':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
       '@zeus-js/runtime-dom':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/web-c-runtime':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
       '@zeus-web/zeus-compat':
         specifier: workspace:*
         version: link:../../zeus-compat
@@ -2325,8 +2325,8 @@ importers:
   packages/zeus-compat:
     dependencies:
       '@zeus-js/zeus':
-        specifier: 0.2.0-rc.12
-        version: 0.2.0-rc.12
+        specifier: 0.2.0-rc.15
+        version: 0.2.0-rc.15
 
   scripts/benchmarks/web-c-instances:
     dependencies:
@@ -4664,8 +4664,8 @@ packages:
   '@vueuse/shared@12.8.2':
     resolution: {integrity: sha512-dznP38YzxZoNloI0qpEfpkms8knDtaoQ6Y/sfS0L7Yki4zh40LFHEhur0odJC6xTHG5dxWVPiUWBXn+wCG2s5w==}
 
-  '@zeus-js/bundler-plugin@0.2.0-rc.12':
-    resolution: {integrity: sha512-ro+MzU2l3F252yVhoLSW/7+ecG3GbaGrLLi2vL+tNVX+oNT9qgo6EwY7UJyg3Zo2QQsWEssGJv02fSv+exnEYQ==}
+  '@zeus-js/bundler-plugin@0.2.0-rc.15':
+    resolution: {integrity: sha512-9LTxCmRhNyJJ1MHJ7jwjvCvhpdi2RXKKVevvyMijFk+kzCAv7ySnF2/4wmQzMzNgNuqM1ldEdUHgKnxQlaDYYw==}
     engines: {node: ^22.18.0 || >=24.11.0}
     peerDependencies:
       rolldown: ^1.0.0
@@ -4685,8 +4685,8 @@ packages:
     cpu: [arm64]
     os: [darwin]
 
-  '@zeus-js/compiler-native-darwin-arm64@0.2.0-rc.12':
-    resolution: {integrity: sha512-pxPIaa870l/RhdxWjv0YjP589Lp/FOYQZqHVO8Q1XpAwgKlxyit+7hrQGNVdM9wi64vfMNIxEUuwamVHZQGCXA==}
+  '@zeus-js/compiler-native-darwin-arm64@0.2.0-rc.15':
+    resolution: {integrity: sha512-qXTwQ0eeu8oOQbFj42e39xqjRb0tNt/d/W0tMpZ68jwRvMhMszvRTI4pfSUmxTpkZfAAEk+UTuXOZo6dJD58tw==}
     engines: {node: ^22.18.0 || >=24.11.0}
     cpu: [arm64]
     os: [darwin]
@@ -4697,8 +4697,8 @@ packages:
     cpu: [x64]
     os: [darwin]
 
-  '@zeus-js/compiler-native-darwin-x64@0.2.0-rc.12':
-    resolution: {integrity: sha512-/YbcvPogxXFgcWeFjaZxlBN98AhtjPF8TwLI/hCNPMCozWsBtEHNU+6VICRT4GKPHdzJ8Ni2yDtI45fcKjT/bQ==}
+  '@zeus-js/compiler-native-darwin-x64@0.2.0-rc.15':
+    resolution: {integrity: sha512-cQC6bz86iuWCj3zJu8lj6jliJTi4vOnBIs367QIYntptaeH4NhMGS5LXfe1tAOk9lw+8X2/hnqj95wRkY0Mgqg==}
     engines: {node: ^22.18.0 || >=24.11.0}
     cpu: [x64]
     os: [darwin]
@@ -4710,8 +4710,8 @@ packages:
     os: [linux]
     libc: [glibc]
 
-  '@zeus-js/compiler-native-linux-arm64-gnu@0.2.0-rc.12':
-    resolution: {integrity: sha512-DEhYveyN2TmTKTW3Ij5MbIaZnzjDqvKawmXeGeGru1+bzrhyIi+SBtqTX4fBU82m1jw/L2MRWdWaYTzbgOMywg==}
+  '@zeus-js/compiler-native-linux-arm64-gnu@0.2.0-rc.15':
+    resolution: {integrity: sha512-pWr0/Jd+/j6qpRJTxejiUZjrnH7F6aqzEV+FT0nw8kntDDTebv0WWjHF9TS9Mjh+YfRTCej0EVbuLqqq78PHNw==}
     engines: {node: ^22.18.0 || >=24.11.0}
     cpu: [arm64]
     os: [linux]
@@ -4724,8 +4724,8 @@ packages:
     os: [linux]
     libc: [glibc]
 
-  '@zeus-js/compiler-native-linux-x64-gnu@0.2.0-rc.12':
-    resolution: {integrity: sha512-ilgDSQaZN1ZX/RImAEi1HAEnXvu3fh97BcDeaWVDveu3KewdXyLnESrBspwItfUAtHwAQQPKRoMia7y3bFmzlg==}
+  '@zeus-js/compiler-native-linux-x64-gnu@0.2.0-rc.15':
+    resolution: {integrity: sha512-DVUVtzOHeFOApiQJEn7+3LbRe1EIVayjNJlEiuPDiJRLGXLNcj4q5NbHr8tCsNinZrdIYL1aX+hZ8Rgy5yDlMw==}
     engines: {node: ^22.18.0 || >=24.11.0}
     cpu: [x64]
     os: [linux]
@@ -4738,8 +4738,8 @@ packages:
     os: [linux]
     libc: [musl]
 
-  '@zeus-js/compiler-native-linux-x64-musl@0.2.0-rc.12':
-    resolution: {integrity: sha512-QlUVAEIdEAYM/ezlKQkKOxEmV/f9Oplgr7v8MZS9iuk/mr0Kh89/VadNiAisLzJtjoLlUGz6GRiQN5qe/i63cQ==}
+  '@zeus-js/compiler-native-linux-x64-musl@0.2.0-rc.15':
+    resolution: {integrity: sha512-ELDIhUwbiPAnVM6MAyct+9Pf/1/FaNDwJi1Jrn3sGY0c45Np1JjhdYjpgqqBuQC4BR60YH9tEOvIk/p3ST72Sw==}
     engines: {node: ^22.18.0 || >=24.11.0}
     cpu: [x64]
     os: [linux]
@@ -4751,8 +4751,8 @@ packages:
     cpu: [arm64]
     os: [win32]
 
-  '@zeus-js/compiler-native-win32-arm64-msvc@0.2.0-rc.12':
-    resolution: {integrity: sha512-0FU7uoeV9aBzSZvW8pGVp40+VDcABR4roD4bEUOmhsf9X2xlaesHdYNwu4qsRTWgjuUiBIWGoIXcZOMMCovclg==}
+  '@zeus-js/compiler-native-win32-arm64-msvc@0.2.0-rc.15':
+    resolution: {integrity: sha512-u9P+BaHR6dwl3CFv6FH7Ic8n1AAByavKoDz3yu26Zb5cSAwweUJBtLIHlImDPI7M/TCdBjtCJ5S0lsKzUkt2HA==}
     engines: {node: ^22.18.0 || >=24.11.0}
     cpu: [arm64]
     os: [win32]
@@ -4763,8 +4763,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@zeus-js/compiler-native-win32-x64-msvc@0.2.0-rc.12':
-    resolution: {integrity: sha512-7fy2Te4DWhZGZlFC9IshjA/F9VlldlcHcBxw5iNZv6DYBJaRsKR6va66Eugh0KOQNFUF53OB3kDaQC/svar2SA==}
+  '@zeus-js/compiler-native-win32-x64-msvc@0.2.0-rc.15':
+    resolution: {integrity: sha512-0FHgmCOYTwPnIR0HwMk8uKtOh7kF5Ch2Hif7xj4r6K+YMv2MXRpRPywYpGnpgtHOM73i9MOu1EYn1M8Rnk7F4g==}
     engines: {node: ^22.18.0 || >=24.11.0}
     cpu: [x64]
     os: [win32]
@@ -4773,23 +4773,23 @@ packages:
     resolution: {integrity: sha512-sRMOtFJqgnVA0nlK+oUg1IJnruY3D5r+CoMjcr8opW3b6FzWwmyMRTLdnCAyoMr2/m0Pq1z4HZ2zXpcf+CMUfw==}
     engines: {node: ^22.18.0 || >=24.11.0}
 
-  '@zeus-js/compiler-native@0.2.0-rc.12':
-    resolution: {integrity: sha512-y5ORrHUbc6D1JMtGDwKP0Xs7paX5CLFal7FP3P8i9rdiI4uX87PbCusIcTj6mwvza7341RIgrqmw1hCMHSXzrg==}
+  '@zeus-js/compiler-native@0.2.0-rc.15':
+    resolution: {integrity: sha512-TYzMEwV3JxK+6DFwWpGut1dX/Ln9kedCxR5mOhVQSPz/cm00bTRplc8zudWC5qbnZXfUncYp4YCNsnIhevY8rg==}
     engines: {node: ^22.18.0 || >=24.11.0}
 
-  '@zeus-js/compiler@0.2.0-rc.12':
-    resolution: {integrity: sha512-G8vbuh04nVXgaO3N3ZuJqSQrPwtswYvzMgZ8j84/YF43xjBREb+YWqXLtRWfY/6RuTZ6GLNqkFO6jUttBuNGWQ==}
+  '@zeus-js/compiler@0.2.0-rc.15':
+    resolution: {integrity: sha512-tdFwXh79zItJK5Zonocp8OWNix3Ofu2cWf59OIXCz/nhn5i41VGoOaKb0KDam1WAUlnS+07Ae7heIGhcxt96dw==}
     engines: {node: ^22.18.0 || >=24.11.0}
 
-  '@zeus-js/component-analyzer@0.2.0-rc.12':
-    resolution: {integrity: sha512-ku5Fmj7D4eVySmr+rhqrn4i/yTynoFtzLnGe7WlEgQkP1+BBcukmtypwweEfmOBmoKvi8vmKqPINeqI+H5y11w==}
+  '@zeus-js/component-analyzer@0.2.0-rc.15':
+    resolution: {integrity: sha512-CQ/hy7Z81CYxI2RJHo4qAifWmX1wytI2hhi6ZEXbMA7oH9CQt1GvwZ4h6pZfPAJjaAN+yyv/Rb57g7LQv/cdMQ==}
     engines: {node: ^22.18.0 || >=24.11.0}
 
-  '@zeus-js/component-dts@0.2.0-rc.12':
-    resolution: {integrity: sha512-n6rb6VHAKrtOxiOius/agBj68TiGGWaj2mY/PICgBr9nxjtD8ShTZFcXy3B/kaTCGwGWVltOYPBPm+nyR+tfQw==}
+  '@zeus-js/component-dts@0.2.0-rc.15':
+    resolution: {integrity: sha512-EiZTsH4Q0TZ9qlTD+NvVffFVqkGHD0e9p7g1pL2wXfizTtFqIzWM7JDNvbLqj4BO5bnjGieoCg1W/gNaOOTozA==}
 
-  '@zeus-js/output-css@0.2.0-rc.12':
-    resolution: {integrity: sha512-tIrwQuQcrZOaI0/8VR7W9uwwtTkquG3Gf2mlRycJ/ZU07TiIxNko9U6afExDNx2YyqWpbMdrAsQm/toZ1jP3jQ==}
+  '@zeus-js/output-css@0.2.0-rc.15':
+    resolution: {integrity: sha512-zHDF76f9kyL12vIDm/VQKQDWd0/5/6P2mY+CubrpfiuhDQbx2+/1Z281ZqxaBdF0pEmdx4bNq0Wcx1N+dOZ7hg==}
     peerDependencies:
       less: ^4.9.0
       lightningcss: ^1.29.0
@@ -4811,8 +4811,8 @@ packages:
       sass:
         optional: true
 
-  '@zeus-js/output-icons@0.2.0-rc.12':
-    resolution: {integrity: sha512-6PMUGCpq5w7gnTLOTk80f0Ef5TZAqPseTNJTMvFPyijph1tV2waAdPieIHuztMNCKtYhi6GURqPfLlLKs/+muw==}
+  '@zeus-js/output-icons@0.2.0-rc.15':
+    resolution: {integrity: sha512-W20ynckgNqALqD4JRiyv4pEmvxNTlQfPssGZJhGcVm0rHPGab/+tywk5ijMb0fmETiLXyT30nY0QcCCtNGmT5A==}
     peerDependencies:
       react: '>=18 || >=19'
       vue: 3.5.38
@@ -4822,11 +4822,11 @@ packages:
       vue:
         optional: true
 
-  '@zeus-js/output-react-wrapper@0.2.0-rc.12':
-    resolution: {integrity: sha512-YGQZU+s3sl8HtErees72Lru6xfpU6L4rk+YZJI+QQPuIvtBV9OHuUa+ILf7odeKq09EcKkkW5CLC26HDQ3yQCg==}
+  '@zeus-js/output-react-wrapper@0.2.0-rc.15':
+    resolution: {integrity: sha512-NbCRSYd5zacNf2Mts8jYRKpO7DlngQa2xGAy/uZnBAQBsV4eXYxDyN7jFdjZpWY63snhcUDLcoro30iGjsSYUQ==}
     peerDependencies:
       '@types/react': 17 || 18 || 19
-      '@zeus-js/web-c-runtime': 0.2.0-rc.12
+      '@zeus-js/web-c-runtime': 0.2.0-rc.15
       react: '>=18'
       react-dom: '>=18'
     peerDependenciesMeta:
@@ -4839,10 +4839,10 @@ packages:
       react-dom:
         optional: true
 
-  '@zeus-js/output-vue-wrapper@0.2.0-rc.12':
-    resolution: {integrity: sha512-IGBm+BYIm/HBoMVLebp2rDi0i9EOKj/Fi+PNo5RIxFCZF57cNPfJ1eLJu9KJiv5WCaYZX64Ksp0uUu74Az/e1g==}
+  '@zeus-js/output-vue-wrapper@0.2.0-rc.15':
+    resolution: {integrity: sha512-LRHTS4ZW84YgdlG3/UPC5ri1LCYgMkrpFa8k2luV6GmqrAKhTFKF0W8UWxToIcaH/dehlS/X3/EZBmrhThAV1A==}
     peerDependencies:
-      '@zeus-js/web-c-runtime': 0.2.0-rc.12
+      '@zeus-js/web-c-runtime': 0.2.0-rc.15
       vue: 3.5.38
     peerDependenciesMeta:
       '@zeus-js/web-c-runtime':
@@ -4850,26 +4850,26 @@ packages:
       vue:
         optional: true
 
-  '@zeus-js/output-wc@0.2.0-rc.12':
-    resolution: {integrity: sha512-2OOJ0wVqA2jkNpmmP8NDwst0Y8MY1nide7FEHgvm7vyNGN3tybfI2bCE73eLIOZ3LcL5GjzDYvN1Hs4/Bj5AGA==}
+  '@zeus-js/output-wc@0.2.0-rc.15':
+    resolution: {integrity: sha512-wHLWPR0q3TDTN/ngmFy8tcv35J4pafeBhIudwiP1ohO+92aILYl20G/KNt+/a/9Nhm/0paQyRgwJxW2wPnwzxw==}
     peerDependencies:
       rollup: ^4.0.0
     peerDependenciesMeta:
       rollup:
         optional: true
 
-  '@zeus-js/runtime-dom@0.2.0-rc.12':
-    resolution: {integrity: sha512-0ViQ6FFHHU1KiL2u/KvXDk6P22aMY4c3qgafA1FcX+qx9lcFdx74aEZ4ijNoTicdx654S69goZN7xKXtWw7yZg==}
+  '@zeus-js/runtime-dom@0.2.0-rc.15':
+    resolution: {integrity: sha512-l50qpUg75R0VbeIkbxipK4ywZJ60wkfW+ortOg/yOdcYtB/qacTUoNDFGsDGZCTmv8XmIVRIlT2QTFiSKgytjw==}
 
-  '@zeus-js/runtime-ssr@0.2.0-rc.12':
-    resolution: {integrity: sha512-wHoxbT8IEF3i6nV2Nj0Z2ZtFTUk8Skk9jonejXpAG5crtDrIGzU+SErLia5xWGYPMYMHJdaYXdWKp2tHbhY1+w==}
+  '@zeus-js/runtime-ssr@0.2.0-rc.15':
+    resolution: {integrity: sha512-q5uvrAcAmcXo2TgitzE58PnKbjq1/jwgKETq3I5yI7oj1AlpnD8eNPuCA8F41oV0CuLBS1tHiRh8l6Qm/3l9qQ==}
     engines: {node: ^22.18.0 || >=24.11.0}
 
-  '@zeus-js/shared@0.2.0-rc.12':
-    resolution: {integrity: sha512-ROCrEzoD/3ZBNuH5KY3uF7sj5g/e4rB0ELW1z5PhYRLRYGEJyiow37BgR9PZjSOpAkhdmyEm7T5aRCEBvho01Q==}
+  '@zeus-js/shared@0.2.0-rc.15':
+    resolution: {integrity: sha512-uK59PWRICEG8wiR9RoTzdxdwn5JkWAKa389Qp7xjU6D4DQLGxBlh3rE+T8oyqzsmzhmvuRl2i8G8wg6wXyrEOQ==}
 
-  '@zeus-js/signal@0.2.0-rc.12':
-    resolution: {integrity: sha512-omPyLq0QDAWbF//caEbRoOURvgM55qrjL76TGhs6lWGfr30owef3v7Rv25qu8Ovj/VfaVxS3Zmhu1tgW9Mayvg==}
+  '@zeus-js/signal@0.2.0-rc.15':
+    resolution: {integrity: sha512-4oYlZ/RNfNJJ2cUvmaG/rM9FGFBhhmfhvQfaSSSX9EuNS44ASeHRUf0N36EKRmBW4hBNyei6zyr04XHMd+0QGQ==}
 
   '@zeus-js/vite-plugin@0.0.5':
     resolution: {integrity: sha512-jOdFGP/GO5Hs7cxldnHbKD2w7dITysSLAjSEYt/K4aXna7ClAL7c6Dh2XP9MLcITDaAHXmFbI4oliODS0dFq+Q==}
@@ -4877,11 +4877,11 @@ packages:
     peerDependencies:
       vite: ^8.2.1
 
-  '@zeus-js/web-c-runtime@0.2.0-rc.12':
-    resolution: {integrity: sha512-1daFAlqoHsJ3VzOHEHYIZIRtGkdxvWPNVES24VePxyFf+VnTfJshVqDbnGUcCsAJI2qnDH2qXqoxUjxGNqhjnQ==}
+  '@zeus-js/web-c-runtime@0.2.0-rc.15':
+    resolution: {integrity: sha512-ImpcrrPuyVCQcbWHHP0h747XIeB5buZVdI580rRqcCg6F3vzLFVBHuM+emUCSpUs/nNVcjeRzOiglomaHyOgrA==}
 
-  '@zeus-js/web-c@0.2.0-rc.12':
-    resolution: {integrity: sha512-5lrrcMz6oVybRJeGYJqssE7mGwVO8QyrFdI32aZ+qqdSgdvrytkD20oPJqQWue2CDYdfbgIRzX1zQ8Wkrp7E3Q==}
+  '@zeus-js/web-c@0.2.0-rc.15':
+    resolution: {integrity: sha512-S1ewBOgSpkwucAm5HExos1KqQnoE/LwfWIGa5W38NhxtV0OI3JyX5TEn7lDUG3AXajdRK9vTydSbxpKO40bQhg==}
     peerDependencies:
       rolldown: ^1.0.0
       rollup: ^4.0.0
@@ -4894,8 +4894,8 @@ packages:
       vite:
         optional: true
 
-  '@zeus-js/zeus@0.2.0-rc.12':
-    resolution: {integrity: sha512-VG5V4kIizsI0rKGDt0uOn5C6lh56bjBVCI6BYrg6GYXst19+WdXLkFWTJiaJuBTQqlzWglCr3JPBQq9ZsREo7A==}
+  '@zeus-js/zeus@0.2.0-rc.15':
+    resolution: {integrity: sha512-NaXAjB5b06Ijt6wD1v8WCZFRrn9+WeISZkCVAoOk6dofbgGQLz9LA9Joxf7J7mF4xWhdUvq3dk351YZ7/UmReg==}
 
   abbrev@2.0.0:
     resolution: {integrity: sha512-6/mh1E2u2YgEsCHdY0Yx5oW+61gZU+1vXaoiHHrpKeuRNNgFvS+/jrwHiQhB5apAf5oB7UB7E19ol2R2LKH8hQ==}
@@ -9482,12 +9482,12 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  '@zeus-js/bundler-plugin@0.2.0-rc.12(rolldown@1.1.2)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))':
+  '@zeus-js/bundler-plugin@0.2.0-rc.15(rolldown@1.1.2)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))':
     dependencies:
       '@jridgewell/gen-mapping': 0.3.13
       '@jridgewell/trace-mapping': 0.3.31
-      '@zeus-js/compiler-native': 0.2.0-rc.12
-      '@zeus-js/component-analyzer': 0.2.0-rc.12
+      '@zeus-js/compiler-native': 0.2.0-rc.15
+      '@zeus-js/component-analyzer': 0.2.0-rc.15
       fast-glob: 3.3.3
       picomatch: 4.0.7
       typescript: 6.0.3
@@ -9496,12 +9496,12 @@ snapshots:
       rollup: 4.62.2
       vite: 8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0)
 
-  '@zeus-js/bundler-plugin@0.2.0-rc.12(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))':
+  '@zeus-js/bundler-plugin@0.2.0-rc.15(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))':
     dependencies:
       '@jridgewell/gen-mapping': 0.3.13
       '@jridgewell/trace-mapping': 0.3.31
-      '@zeus-js/compiler-native': 0.2.0-rc.12
-      '@zeus-js/component-analyzer': 0.2.0-rc.12
+      '@zeus-js/compiler-native': 0.2.0-rc.15
+      '@zeus-js/component-analyzer': 0.2.0-rc.15
       fast-glob: 3.3.3
       picomatch: 4.0.7
       typescript: 6.0.3
@@ -9513,43 +9513,43 @@ snapshots:
   '@zeus-js/compiler-native-darwin-arm64@0.1.1-beta.20':
     optional: true
 
-  '@zeus-js/compiler-native-darwin-arm64@0.2.0-rc.12':
+  '@zeus-js/compiler-native-darwin-arm64@0.2.0-rc.15':
     optional: true
 
   '@zeus-js/compiler-native-darwin-x64@0.1.1-beta.20':
     optional: true
 
-  '@zeus-js/compiler-native-darwin-x64@0.2.0-rc.12':
+  '@zeus-js/compiler-native-darwin-x64@0.2.0-rc.15':
     optional: true
 
   '@zeus-js/compiler-native-linux-arm64-gnu@0.1.1-beta.20':
     optional: true
 
-  '@zeus-js/compiler-native-linux-arm64-gnu@0.2.0-rc.12':
+  '@zeus-js/compiler-native-linux-arm64-gnu@0.2.0-rc.15':
     optional: true
 
   '@zeus-js/compiler-native-linux-x64-gnu@0.1.1-beta.20':
     optional: true
 
-  '@zeus-js/compiler-native-linux-x64-gnu@0.2.0-rc.12':
+  '@zeus-js/compiler-native-linux-x64-gnu@0.2.0-rc.15':
     optional: true
 
   '@zeus-js/compiler-native-linux-x64-musl@0.1.1-beta.20':
     optional: true
 
-  '@zeus-js/compiler-native-linux-x64-musl@0.2.0-rc.12':
+  '@zeus-js/compiler-native-linux-x64-musl@0.2.0-rc.15':
     optional: true
 
   '@zeus-js/compiler-native-win32-arm64-msvc@0.1.1-beta.20':
     optional: true
 
-  '@zeus-js/compiler-native-win32-arm64-msvc@0.2.0-rc.12':
+  '@zeus-js/compiler-native-win32-arm64-msvc@0.2.0-rc.15':
     optional: true
 
   '@zeus-js/compiler-native-win32-x64-msvc@0.1.1-beta.20':
     optional: true
 
-  '@zeus-js/compiler-native-win32-x64-msvc@0.2.0-rc.12':
+  '@zeus-js/compiler-native-win32-x64-msvc@0.2.0-rc.15':
     optional: true
 
   '@zeus-js/compiler-native@0.1.1-beta.20':
@@ -9562,40 +9562,40 @@ snapshots:
       '@zeus-js/compiler-native-win32-arm64-msvc': 0.1.1-beta.20
       '@zeus-js/compiler-native-win32-x64-msvc': 0.1.1-beta.20
 
-  '@zeus-js/compiler-native@0.2.0-rc.12':
+  '@zeus-js/compiler-native@0.2.0-rc.15':
     optionalDependencies:
-      '@zeus-js/compiler-native-darwin-arm64': 0.2.0-rc.12
-      '@zeus-js/compiler-native-darwin-x64': 0.2.0-rc.12
-      '@zeus-js/compiler-native-linux-arm64-gnu': 0.2.0-rc.12
-      '@zeus-js/compiler-native-linux-x64-gnu': 0.2.0-rc.12
-      '@zeus-js/compiler-native-linux-x64-musl': 0.2.0-rc.12
-      '@zeus-js/compiler-native-win32-arm64-msvc': 0.2.0-rc.12
-      '@zeus-js/compiler-native-win32-x64-msvc': 0.2.0-rc.12
+      '@zeus-js/compiler-native-darwin-arm64': 0.2.0-rc.15
+      '@zeus-js/compiler-native-darwin-x64': 0.2.0-rc.15
+      '@zeus-js/compiler-native-linux-arm64-gnu': 0.2.0-rc.15
+      '@zeus-js/compiler-native-linux-x64-gnu': 0.2.0-rc.15
+      '@zeus-js/compiler-native-linux-x64-musl': 0.2.0-rc.15
+      '@zeus-js/compiler-native-win32-arm64-msvc': 0.2.0-rc.15
+      '@zeus-js/compiler-native-win32-x64-msvc': 0.2.0-rc.15
 
-  '@zeus-js/compiler@0.2.0-rc.12':
+  '@zeus-js/compiler@0.2.0-rc.15':
     dependencies:
-      '@zeus-js/compiler-native': 0.2.0-rc.12
+      '@zeus-js/compiler-native': 0.2.0-rc.15
 
-  '@zeus-js/component-analyzer@0.2.0-rc.12':
+  '@zeus-js/component-analyzer@0.2.0-rc.15':
     dependencies:
       '@babel/parser': 8.0.0
       '@babel/types': 8.0.0
       fast-glob: 3.3.3
 
-  '@zeus-js/component-dts@0.2.0-rc.12':
+  '@zeus-js/component-dts@0.2.0-rc.15':
     dependencies:
-      '@zeus-js/component-analyzer': 0.2.0-rc.12
+      '@zeus-js/component-analyzer': 0.2.0-rc.15
 
-  '@zeus-js/output-css@0.2.0-rc.12(lightningcss@1.33.0)(postcss-load-config@6.0.1(jiti@2.7.0)(postcss@8.5.31)(tsx@4.22.4)(yaml@2.9.0))(postcss@8.5.31)(rollup@4.62.2)':
+  '@zeus-js/output-css@0.2.0-rc.15(lightningcss@1.33.0)(postcss-load-config@6.0.1(jiti@2.7.0)(postcss@8.5.31)(tsx@4.22.4)(yaml@2.9.0))(postcss@8.5.31)(rollup@4.62.2)':
     optionalDependencies:
       lightningcss: 1.33.0
       postcss: 8.5.31
       postcss-load-config: 6.0.1(jiti@2.7.0)(postcss@8.5.31)(tsx@4.22.4)(yaml@2.9.0)
       rollup: 4.62.2
 
-  '@zeus-js/output-icons@0.2.0-rc.12(react@18.3.1)(rolldown@1.1.2)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))':
+  '@zeus-js/output-icons@0.2.0-rc.15(react@18.3.1)(rolldown@1.1.2)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))':
     dependencies:
-      '@zeus-js/bundler-plugin': 0.2.0-rc.12(rolldown@1.1.2)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+      '@zeus-js/bundler-plugin': 0.2.0-rc.15(rolldown@1.1.2)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
     optionalDependencies:
       react: 18.3.1
       vue: 3.5.38(typescript@6.0.3)
@@ -9604,9 +9604,9 @@ snapshots:
       - rollup
       - vite
 
-  '@zeus-js/output-icons@0.2.0-rc.12(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))':
+  '@zeus-js/output-icons@0.2.0-rc.15(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))':
     dependencies:
-      '@zeus-js/bundler-plugin': 0.2.0-rc.12(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+      '@zeus-js/bundler-plugin': 0.2.0-rc.15(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
     optionalDependencies:
       react: 19.2.7
       vue: 3.5.38(typescript@6.0.3)
@@ -9615,14 +9615,14 @@ snapshots:
       - rollup
       - vite
 
-  '@zeus-js/output-react-wrapper@0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(rolldown@1.1.2)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))':
+  '@zeus-js/output-react-wrapper@0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(rolldown@1.1.2)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))':
     dependencies:
-      '@zeus-js/bundler-plugin': 0.2.0-rc.12(rolldown@1.1.2)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
-      '@zeus-js/component-analyzer': 0.2.0-rc.12
-      '@zeus-js/component-dts': 0.2.0-rc.12
+      '@zeus-js/bundler-plugin': 0.2.0-rc.15(rolldown@1.1.2)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+      '@zeus-js/component-analyzer': 0.2.0-rc.15
+      '@zeus-js/component-dts': 0.2.0-rc.15
     optionalDependencies:
       '@types/react': 19.2.17
-      '@zeus-js/web-c-runtime': 0.2.0-rc.12
+      '@zeus-js/web-c-runtime': 0.2.0-rc.15
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
     transitivePeerDependencies:
@@ -9630,14 +9630,14 @@ snapshots:
       - rollup
       - vite
 
-  '@zeus-js/output-react-wrapper@0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))':
+  '@zeus-js/output-react-wrapper@0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))':
     dependencies:
-      '@zeus-js/bundler-plugin': 0.2.0-rc.12(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
-      '@zeus-js/component-analyzer': 0.2.0-rc.12
-      '@zeus-js/component-dts': 0.2.0-rc.12
+      '@zeus-js/bundler-plugin': 0.2.0-rc.15(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+      '@zeus-js/component-analyzer': 0.2.0-rc.15
+      '@zeus-js/component-dts': 0.2.0-rc.15
     optionalDependencies:
       '@types/react': 19.2.17
-      '@zeus-js/web-c-runtime': 0.2.0-rc.12
+      '@zeus-js/web-c-runtime': 0.2.0-rc.15
       react: 19.2.7
       react-dom: 19.2.7(react@19.2.7)
     transitivePeerDependencies:
@@ -9645,72 +9645,72 @@ snapshots:
       - rollup
       - vite
 
-  '@zeus-js/output-vue-wrapper@0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.1.2)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))':
+  '@zeus-js/output-vue-wrapper@0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.1.2)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))':
     dependencies:
-      '@zeus-js/bundler-plugin': 0.2.0-rc.12(rolldown@1.1.2)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
-      '@zeus-js/component-analyzer': 0.2.0-rc.12
-      '@zeus-js/component-dts': 0.2.0-rc.12
+      '@zeus-js/bundler-plugin': 0.2.0-rc.15(rolldown@1.1.2)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+      '@zeus-js/component-analyzer': 0.2.0-rc.15
+      '@zeus-js/component-dts': 0.2.0-rc.15
     optionalDependencies:
-      '@zeus-js/web-c-runtime': 0.2.0-rc.12
+      '@zeus-js/web-c-runtime': 0.2.0-rc.15
       vue: 3.5.38(typescript@6.0.3)
     transitivePeerDependencies:
       - rolldown
       - rollup
       - vite
 
-  '@zeus-js/output-vue-wrapper@0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))':
+  '@zeus-js/output-vue-wrapper@0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))':
     dependencies:
-      '@zeus-js/bundler-plugin': 0.2.0-rc.12(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
-      '@zeus-js/component-analyzer': 0.2.0-rc.12
-      '@zeus-js/component-dts': 0.2.0-rc.12
+      '@zeus-js/bundler-plugin': 0.2.0-rc.15(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+      '@zeus-js/component-analyzer': 0.2.0-rc.15
+      '@zeus-js/component-dts': 0.2.0-rc.15
     optionalDependencies:
-      '@zeus-js/web-c-runtime': 0.2.0-rc.12
+      '@zeus-js/web-c-runtime': 0.2.0-rc.15
       vue: 3.5.38(typescript@6.0.3)
     transitivePeerDependencies:
       - rolldown
       - rollup
       - vite
 
-  '@zeus-js/output-wc@0.2.0-rc.12(rolldown@1.1.2)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))':
+  '@zeus-js/output-wc@0.2.0-rc.15(rolldown@1.1.2)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))':
     dependencies:
-      '@zeus-js/bundler-plugin': 0.2.0-rc.12(rolldown@1.1.2)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
-      '@zeus-js/component-analyzer': 0.2.0-rc.12
-      '@zeus-js/component-dts': 0.2.0-rc.12
-      '@zeus-js/runtime-dom': 0.2.0-rc.12
-      '@zeus-js/web-c-runtime': 0.2.0-rc.12
+      '@zeus-js/bundler-plugin': 0.2.0-rc.15(rolldown@1.1.2)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+      '@zeus-js/component-analyzer': 0.2.0-rc.15
+      '@zeus-js/component-dts': 0.2.0-rc.15
+      '@zeus-js/runtime-dom': 0.2.0-rc.15
+      '@zeus-js/web-c-runtime': 0.2.0-rc.15
     optionalDependencies:
       rollup: 4.62.2
     transitivePeerDependencies:
       - rolldown
       - vite
 
-  '@zeus-js/output-wc@0.2.0-rc.12(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))':
+  '@zeus-js/output-wc@0.2.0-rc.15(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))':
     dependencies:
-      '@zeus-js/bundler-plugin': 0.2.0-rc.12(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
-      '@zeus-js/component-analyzer': 0.2.0-rc.12
-      '@zeus-js/component-dts': 0.2.0-rc.12
-      '@zeus-js/runtime-dom': 0.2.0-rc.12
-      '@zeus-js/web-c-runtime': 0.2.0-rc.12
+      '@zeus-js/bundler-plugin': 0.2.0-rc.15(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+      '@zeus-js/component-analyzer': 0.2.0-rc.15
+      '@zeus-js/component-dts': 0.2.0-rc.15
+      '@zeus-js/runtime-dom': 0.2.0-rc.15
+      '@zeus-js/web-c-runtime': 0.2.0-rc.15
     optionalDependencies:
       rollup: 4.62.2
     transitivePeerDependencies:
       - rolldown
       - vite
 
-  '@zeus-js/runtime-dom@0.2.0-rc.12':
+  '@zeus-js/runtime-dom@0.2.0-rc.15':
     dependencies:
-      '@zeus-js/signal': 0.2.0-rc.12
+      '@zeus-js/signal': 0.2.0-rc.15
 
-  '@zeus-js/runtime-ssr@0.2.0-rc.12':
+  '@zeus-js/runtime-ssr@0.2.0-rc.15':
     dependencies:
-      '@zeus-js/shared': 0.2.0-rc.12
-      '@zeus-js/signal': 0.2.0-rc.12
+      '@zeus-js/shared': 0.2.0-rc.15
+      '@zeus-js/signal': 0.2.0-rc.15
 
-  '@zeus-js/shared@0.2.0-rc.12': {}
+  '@zeus-js/shared@0.2.0-rc.15': {}
 
-  '@zeus-js/signal@0.2.0-rc.12':
+  '@zeus-js/signal@0.2.0-rc.15':
     dependencies:
-      '@zeus-js/shared': 0.2.0-rc.12
+      '@zeus-js/shared': 0.2.0-rc.15
 
   '@zeus-js/vite-plugin@0.0.5(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))':
     dependencies:
@@ -9718,20 +9718,20 @@ snapshots:
       '@zeus-js/compiler-native': 0.1.1-beta.20
       vite: 8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0)
 
-  '@zeus-js/web-c-runtime@0.2.0-rc.12':
+  '@zeus-js/web-c-runtime@0.2.0-rc.15':
     dependencies:
-      '@zeus-js/runtime-dom': 0.2.0-rc.12
+      '@zeus-js/runtime-dom': 0.2.0-rc.15
 
-  '@zeus-js/web-c@0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(lightningcss@1.33.0)(postcss-load-config@6.0.1(jiti@2.7.0)(postcss@8.5.31)(tsx@4.22.4)(yaml@2.9.0))(postcss@8.5.31)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))':
+  '@zeus-js/web-c@0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(lightningcss@1.33.0)(postcss-load-config@6.0.1(jiti@2.7.0)(postcss@8.5.31)(tsx@4.22.4)(yaml@2.9.0))(postcss@8.5.31)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))':
     dependencies:
-      '@zeus-js/bundler-plugin': 0.2.0-rc.12(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
-      '@zeus-js/component-analyzer': 0.2.0-rc.12
-      '@zeus-js/component-dts': 0.2.0-rc.12
-      '@zeus-js/output-css': 0.2.0-rc.12(lightningcss@1.33.0)(postcss-load-config@6.0.1(jiti@2.7.0)(postcss@8.5.31)(tsx@4.22.4)(yaml@2.9.0))(postcss@8.5.31)(rollup@4.62.2)
-      '@zeus-js/output-icons': 0.2.0-rc.12(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
-      '@zeus-js/output-react-wrapper': 0.2.0-rc.12(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.12)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
-      '@zeus-js/output-vue-wrapper': 0.2.0-rc.12(@zeus-js/web-c-runtime@0.2.0-rc.12)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
-      '@zeus-js/output-wc': 0.2.0-rc.12(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+      '@zeus-js/bundler-plugin': 0.2.0-rc.15(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+      '@zeus-js/component-analyzer': 0.2.0-rc.15
+      '@zeus-js/component-dts': 0.2.0-rc.15
+      '@zeus-js/output-css': 0.2.0-rc.15(lightningcss@1.33.0)(postcss-load-config@6.0.1(jiti@2.7.0)(postcss@8.5.31)(tsx@4.22.4)(yaml@2.9.0))(postcss@8.5.31)(rollup@4.62.2)
+      '@zeus-js/output-icons': 0.2.0-rc.15(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+      '@zeus-js/output-react-wrapper': 0.2.0-rc.15(@types/react@19.2.17)(@zeus-js/web-c-runtime@0.2.0-rc.15)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
+      '@zeus-js/output-vue-wrapper': 0.2.0-rc.15(@zeus-js/web-c-runtime@0.2.0-rc.15)(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))(vue@3.5.38(typescript@6.0.3))
+      '@zeus-js/output-wc': 0.2.0-rc.15(rolldown@1.2.14)(rollup@4.62.2)(vite@8.3.4(@types/node@26.0.0)(esbuild@0.28.1)(jiti@2.7.0)(tsx@4.22.4)(yaml@2.9.0))
     optionalDependencies:
       rolldown: 1.2.14
       rollup: 4.62.2
@@ -9748,11 +9748,11 @@ snapshots:
       - sass
       - vue
 
-  '@zeus-js/zeus@0.2.0-rc.12':
+  '@zeus-js/zeus@0.2.0-rc.15':
     dependencies:
-      '@zeus-js/runtime-dom': 0.2.0-rc.12
-      '@zeus-js/runtime-ssr': 0.2.0-rc.12
-      '@zeus-js/signal': 0.2.0-rc.12
+      '@zeus-js/runtime-dom': 0.2.0-rc.15
+      '@zeus-js/runtime-ssr': 0.2.0-rc.15
+      '@zeus-js/signal': 0.2.0-rc.15
 
   abbrev@2.0.0: {}
 
